@@ -65,7 +65,7 @@ def header(active):
       <img src="../assets/img/brand/emblem-dark.png" alt="" width="34" height="34">
       <span>{SITE_NAME}</span>
     </a>
-    <nav class="nav-primary" data-open="false" aria-label="Primary">
+    <nav class="nav-primary" id="primary-nav" data-open="false" aria-label="Primary">
       <ul>
         {links_html}
       </ul>

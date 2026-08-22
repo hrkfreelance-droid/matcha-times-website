@@ -39,10 +39,22 @@
   position: sticky;
   top: 0;
   z-index: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease-editorial);
+}
+/* The blur lives on a ::before, not on .site-header itself, because
+   backdrop-filter/filter on an ancestor turns it into the containing
+   block for position:fixed descendants (like .nav-primary on mobile),
+   which broke the full-screen mobile menu. See git history for the
+   before/after. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: color-mix(in srgb, var(--mt-paper) 92%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s var(--ease-editorial), background 0.3s var(--ease-editorial);
+  transition: background 0.3s var(--ease-editorial);
 }
 .site-header[data-scrolled="true"] {
   border-bottom-color: var(--mt-line);

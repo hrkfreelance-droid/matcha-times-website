@@ -44,6 +44,16 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navPrimary.dataset.open === "true") closeNav();
     });
+    // If the viewport is resized past the mobile breakpoint while the
+    // drawer is open (e.g. rotating a tablet, or a desktop dev-tools
+    // resize), the drawer's own media query stops applying but the
+    // JS-driven state (body scroll lock, aria-expanded) would
+    // otherwise be left stuck open with no visible way to close it.
+    const mobileNavQuery = window.matchMedia("(max-width: 900px)");
+    const resetIfDesktop = () => {
+      if (!mobileNavQuery.matches && navPrimary.dataset.open === "true") closeNav();
+    };
+    window.addEventListener("resize", resetIfDesktop);
   }
 
   /* ---------------- Reveal on scroll ---------------- */
