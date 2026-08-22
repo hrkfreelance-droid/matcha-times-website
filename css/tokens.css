@@ -1,0 +1,60 @@
+/*
+  MATCHA TIMES — Design Tokens
+  Palette derived from brand guide (MATCHA TIMES Logo & color.ai):
+  Dark Green #042615, White #FFFFFF. Accent hues extend that palette for
+  fruit / warmth without departing from the brand's own ink.
+*/
+
+:root {
+  /* ---- Core brand ---- */
+  --mt-ink: #042615;          /* brand dark green, primary ink */
+  --mt-ink-soft: #123826;
+  --mt-paper: #faf6ec;        /* warm paper background */
+  --mt-paper-dim: #f2ecdc;
+  --mt-cream: #fffdf7;
+  --mt-white: #ffffff;
+
+  /* ---- Matcha greens ---- */
+  --mt-matcha-500: #5b8a3a;
+  --mt-matcha-400: #7ba450;
+  --mt-matcha-100: #e4ecd6;
+
+  /* ---- Fruit / warmth accents (used sparingly) ---- */
+  --mt-clay: #c46a35;         /* taiyaki / hojicha warmth */
+  --mt-berry: #a3313a;        /* strawberry / fruit tea */
+  --mt-yuzu: #d9a441;         /* yuzu / gold hairline */
+
+  /* ---- Line & structure ---- */
+  --mt-line: rgba(4, 38, 21, 0.14);
+  --mt-line-strong: rgba(4, 38, 21, 0.34);
+  --mt-shadow: 0 20px 60px rgba(4, 38, 21, 0.16);
+
+  /* ---- Type ---- */
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+
+  /* ---- Rhythm ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 2.75rem;
+  --space-5: 4.5rem;
+  --space-6: 7.5rem;
+
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+
+  --radius-s: 2px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --mt-paper: #0b1d14;
+  --mt-paper-dim: #0f2419;
+  --mt-cream: #10241a;
+  --mt-ink: #f2ecdc;
+  --mt-ink-soft: #d9d2bd;
+  --mt-line: rgba(242, 236, 220, 0.16);
+  --mt-line-strong: rgba(242, 236, 220, 0.34);
+  --mt-matcha-100: #1c2f1e;
+}

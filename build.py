@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""
+MATCHA TIMES static site builder.
+Stitches shared head/header/footer around each page's body content and
+writes plain, dependency-free static HTML into /en/. No server or runtime
+templating is required to host the output — this script only runs once,
+locally, at authoring time.
+"""
+import os
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(ROOT, "en")
+
+NAV = [
+    ("index.html", "Home"),
+    ("about.html", "About"),
+    ("menu.html", "Menu"),
+    ("gallery.html", "Gallery"),
+    ("fc.html", "Franchise"),
+    ("contacts.html", "Contact"),
+]
+
+SITE_NAME = "MATCHA TIMES"
+SITE_TAGLINE = "Thank you so matcha."
+
+
+def head(title, description, path):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {SITE_NAME}</title>
+<meta name="description" content="{description}">
+<link rel="icon" type="image/png" href="../assets/img/brand/emblem-dark.png">
+<link rel="apple-touch-icon" href="../assets/img/brand/emblem-dark.png">
+<meta name="theme-color" content="#042615">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/pages.css">
+<meta property="og:title" content="{title} · {SITE_NAME}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="website">
+</head>
+"""
+
+
+def header(active):
+    links = []
+    for href, label in NAV:
+        current = ' aria-current="page"' if href == active else ""
+        links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
+    links_html = "\n        ".join(links)
+    return f"""<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-scrolled="false">
+  <div class="container">
+    <a href="index.html" class="brand-mark">
+      <img src="../assets/img/brand/emblem-dark.png" alt="" width="34" height="34">
+      <span>{SITE_NAME}</span>
+    </a>
+    <nav class="nav-primary" data-open="false" aria-label="Primary">
+      <ul>
+        {links_html}
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="fc.html">For Partners</a>
+        <a class="btn btn-primary" href="contacts.html">Contact</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<div class="nav-scrim" data-open="false"></div>
+"""
+
+
+def footer():
+    return f"""<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/img/brand/wordmark-white.png" alt="{SITE_NAME}" height="40">
+        <p>Authentic Japanese matcha, poured with a little more fun — every cup rooted in tradition, styled for everyday life.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Business</h4>
+        <ul>
+          <li><a href="fc.html">Franchise</a></li>
+          <li><a href="contacts.html">Media &amp; Press</a></li>
+          <li><a href="contacts.html">Collaborations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Say hello</h4>
+        <ul>
+          <li><a href="contacts.html">Contact form</a></li>
+          <li><a href="contacts.html">Find a store</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {SITE_NAME}. Founded on matcha from Hamachaen, Japan — established 1865.</span>
+      <span>{SITE_TAGLINE}</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
+"""
+
+
+def page(active, title, description, body):
+    path = active
+    return head(title, description, path) + "<body>\n" + header(active) + f'<main id="main">\n{body}\n</main>\n' + footer()
+
+
+def write(filename, content):
+    path = os.path.join(OUT_DIR, filename)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    print("wrote", path)
+
+
+# Page bodies are imported from pages_content to keep this file readable.
+from pages_content import PAGES  # noqa: E402
+
+if __name__ == "__main__":
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for slug, (title, description, body) in PAGES.items():
+        write(slug, page(slug, title, description, body))
+    print("Build complete.")
