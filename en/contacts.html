@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · MATCHA TIMES</title>
 <meta name="description" content="Get in touch with MATCHA TIMES about products, media, collaborations, or franchising.">
+<link rel="canonical" href="https://www.matchatimes.example/en/contacts.html">
 <link rel="icon" type="image/png" href="../assets/img/brand/emblem-dark.png">
 <link rel="apple-touch-icon" href="../assets/img/brand/emblem-dark.png">
 <meta name="theme-color" content="#042615">
@@ -14,12 +15,15 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/pages.css">
 <meta property="og:title" content="Contact · MATCHA TIMES">
 <meta property="og:description" content="Get in touch with MATCHA TIMES about products, media, collaborations, or franchising.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-scrolled="false">
   <div class="container">
@@ -30,14 +34,14 @@
     <nav class="nav-primary" data-open="false" aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="menu.html">Menu</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="story.html">Story</a></li>
+        <li><a href="locations.html">Locations</a></li>
         <li><a href="fc.html">Franchise</a></li>
         <li><a href="contacts.html" aria-current="page">Contact</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="fc.html">For Partners</a>
+        <span class="lang-indicator" aria-label="Site language: English">EN</span>
         <a class="btn btn-primary" href="contacts.html">Contact</a>
       </div>
     </nav>
@@ -53,23 +57,19 @@
   <div class="container">
     <span class="eyebrow">Contact</span>
     <h1>Let's talk matcha.</h1>
-    <p class="lede">Whatever brings you here — a product question, a press request, a collaboration idea, or franchise interest — pick the topic below and send us a note.</p>
+    <p class="lede">For product questions, media inquiries, collaboration requests, or franchise inquiries — send us a note below. Replies can take a little longer depending on the topic.</p>
   </div>
 </section>
 
 <section class="container">
   <div class="contact-tabs" data-contact-tabs role="tablist" aria-label="Contact topic">
-    <button class="contact-tab" role="tab" aria-selected="true" data-topic-value="product" data-topic-intro="Ask about a drink, an ingredient, or a store you visited.">
-      <span class="tab-label">Product</span>
-      <span class="tab-sub">Menu, ingredients, feedback</span>
+    <button class="contact-tab" role="tab" aria-selected="true" data-topic-value="general" data-topic-intro="Questions about a drink, a store visit, or anything else.">
+      <span class="tab-label">General</span>
+      <span class="tab-sub">Product &amp; general questions</span>
     </button>
-    <button class="contact-tab" role="tab" aria-selected="false" data-topic-value="media" data-topic-intro="Press, media, or interview requests — tell us your outlet and deadline.">
-      <span class="tab-label">Media</span>
-      <span class="tab-sub">Press &amp; interview requests</span>
-    </button>
-    <button class="contact-tab" role="tab" aria-selected="false" data-topic-value="collaboration" data-topic-intro="Brand partnerships, events, and collaboration ideas.">
-      <span class="tab-label">Collaboration</span>
-      <span class="tab-sub">Partnerships &amp; events</span>
+    <button class="contact-tab" role="tab" aria-selected="false" data-topic-value="media" data-topic-intro="Press, media, or collaboration ideas — tell us your outlet or concept.">
+      <span class="tab-label">Media &amp; Collaboration</span>
+      <span class="tab-sub">Press &amp; partnerships</span>
     </button>
     <button class="contact-tab" role="tab" aria-selected="false" data-topic-value="franchise" data-topic-intro="Interested in opening a MATCHA TIMES? Tell us about your market.">
       <span class="tab-label">Franchise</span>
@@ -80,20 +80,22 @@
   <div class="contact-layout">
     <div class="contact-info">
       <h3>Before you write in</h3>
-      <p data-topic-intro>Ask about a drink, an ingredient, or a store you visited.</p>
+      <p data-topic-intro>Questions about a drink, a store visit, or anything else.</p>
       <hr class="rule">
-      <h3>Response time</h3>
-      <p>We read every message and aim to reply within a few business days.</p>
+      <h3>MATCHA TIMES Co., Ltd.</h3>
+      <address>
+        2-4-11 Honcho, Nakano-ku, Tokyo 164-0012, Japan<br>
+        <a href="mailto:info@matcha-times.com">info@matcha-times.com</a>
+      </address>
     </div>
 
     <div>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" action="https://matcha-times.com/PHPMailer-master/send_mail.php?lang=en" method="post" novalidate>
         <div class="field">
           <label for="topic">Topic</label>
           <select id="topic" name="topic">
-            <option value="product">Product</option>
-            <option value="media">Media</option>
-            <option value="collaboration">Collaboration</option>
+            <option value="general">General</option>
+            <option value="media">Media &amp; Collaboration</option>
             <option value="franchise">Franchise</option>
           </select>
         </div>
@@ -109,9 +111,9 @@
         </div>
         <div class="field">
           <label for="message">Message</label>
-          <textarea id="message" name="message" required></textarea>
+          <textarea id="message" name="messagge" required></textarea>
         </div>
-        <button class="btn btn-primary" type="submit">Send message</button>
+        <button class="btn btn-primary magnetic" type="submit">Send message</button>
         <p class="form-note">By sending this, you're okay with us replying to the email above.</p>
       </form>
       <div data-form-confirm hidden tabindex="-1">
@@ -128,14 +130,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="../assets/img/brand/wordmark-white.png" alt="MATCHA TIMES" height="40">
-        <p>Authentic Japanese matcha, poured with a little more fun — every cup rooted in tradition, styled for everyday life.</p>
+        <p>Authentic Japanese matcha, poured for everyday life.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
           <li><a href="menu.html">Menu</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story.html">Story</a></li>
+          <li><a href="locations.html">Locations</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -150,16 +152,18 @@
         <h4>Say hello</h4>
         <ul>
           <li><a href="contacts.html">Contact form</a></li>
-          <li><a href="contacts.html">Find a store</a></li>
+          <li><a href="locations.html">Find a store</a></li>
+          <li><a href="https://www.instagram.com/matchatimes.jp/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© MATCHA TIMES. Founded on matcha from Hamachaen, Japan — established 1865.</span>
+      <span>© MATCHA TIMES Co., Ltd. · 2-4-11 Honcho, Nakano-ku, Tokyo 164-0012, Japan</span>
       <span>Thank you so matcha.</span>
     </div>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/motion.js"></script>
 </body>
 </html>

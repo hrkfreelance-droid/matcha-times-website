@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu · MATCHA TIMES</title>
-<meta name="description" content="Drinks, ice cream & snacks, and matcha goods from MATCHA TIMES.">
+<meta name="description" content="Drinks, ice cream & snacks, and matcha & related products from MATCHA TIMES.">
+<link rel="canonical" href="https://www.matchatimes.example/en/menu.html">
 <link rel="icon" type="image/png" href="../assets/img/brand/emblem-dark.png">
 <link rel="apple-touch-icon" href="../assets/img/brand/emblem-dark.png">
 <meta name="theme-color" content="#042615">
@@ -14,12 +15,15 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/pages.css">
 <meta property="og:title" content="Menu · MATCHA TIMES">
-<meta property="og:description" content="Drinks, ice cream & snacks, and matcha goods from MATCHA TIMES.">
+<meta property="og:description" content="Drinks, ice cream & snacks, and matcha & related products from MATCHA TIMES.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-scrolled="false">
   <div class="container">
@@ -30,14 +34,14 @@
     <nav class="nav-primary" data-open="false" aria-label="Primary">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="menu.html" aria-current="page">Menu</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="story.html">Story</a></li>
+        <li><a href="locations.html">Locations</a></li>
         <li><a href="fc.html">Franchise</a></li>
         <li><a href="contacts.html">Contact</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="fc.html">For Partners</a>
+        <span class="lang-indicator" aria-label="Site language: English">EN</span>
         <a class="btn btn-primary" href="contacts.html">Contact</a>
       </div>
     </nav>
@@ -52,8 +56,8 @@
 <section class="page-intro">
   <div class="container">
     <span class="eyebrow">Menu</span>
-    <h1>Matcha, styled a few different ways.</h1>
-    <p class="lede">Everything starts with the same stone-ground Japanese matcha. Where it goes from there is up to you.</p>
+    <h1>The same leaf, a few different ways.</h1>
+    <p class="lede">Menu and pricing can vary by store — ask in person for what's local to you.</p>
   </div>
 </section>
 
@@ -61,8 +65,8 @@
   <div class="container" style="display:flex;gap:0.6rem;flex-wrap:wrap;padding-inline:0;width:100%;">
     <button class="filter-chip" aria-pressed="true" data-target="all">All</button>
     <button class="filter-chip" aria-pressed="false" data-target="drinks">Drinks</button>
-    <button class="filter-chip" aria-pressed="false" data-target="snacks">Ice Cream &amp; Snacks</button>
-    <button class="filter-chip" aria-pressed="false" data-target="goods">Matcha &amp; Related Products</button>
+    <button class="filter-chip" aria-pressed="false" data-target="sweets">Ice Cream &amp; Snacks</button>
+    <button class="filter-chip" aria-pressed="false" data-target="products">Matcha &amp; Related Products</button>
   </div>
 </div>
 
@@ -70,150 +74,240 @@
   <div class="menu-category" id="drinks" data-category="drinks">
     <div class="menu-category-head">
       <span class="eyebrow">Drinks</span>
-      <h2>Hot, iced, and everything between</h2>
-      <p class="lede">Matcha lattes built the traditional way, plus roasted hojicha and a few playful refreshers.</p>
+      <h2>Enjoy a sunny day with MATCHA TIMES</h2>
     </div>
     <div class="menu-items">
       <div class="menu-item">
-          <div class="menu-item-media"><img src="../assets/images/product/counter-three-drinks.jpg" alt="Iced matcha latte in a MATCHA TIMES cup." loading="lazy"></div>
+          <div class="menu-item-media"><img src="../assets/images/live/two-drinks-taiyaki-topper.jpg" alt="Iced matcha latte in a MATCHA TIMES cup." loading="lazy"></div>
           <div>
-            <div class="menu-item-name">Matcha Latte Signature</div>
-            <p class="menu-item-desc">Our house matcha whisked with milk, served over ice or hot.</p>
-            <div class="menu-item-tags"><span>Matcha</span><span>Iced or Hot</span></div>
+            <div class="menu-item-name">Matcha Latte</div>
+            <p class="menu-item-desc">A classic cup combining fragrant matcha with creamy milk.</p>
+            <div class="menu-item-tags"><span>Matcha</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Matcha Latte Single Origin</div>
-            <p class="menu-item-desc">A slower, single-origin matcha for a more focused, grassy cup.</p>
-            <div class="menu-item-tags"><span>Matcha</span><span>Single Origin</span></div>
+            <div class="menu-item-name">Strawberry Matcha Latte</div>
+            <p class="menu-item-desc">A vibrant flavor combining sweet and sour strawberries with matcha.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Fruit</span></div>
           </div>
         </div>
       <div class="menu-item">
-          <div class="menu-item-media"><img src="../assets/images/product/cups-taiyaki-topper.jpg" alt="Two lidded cups on a wooden counter, one holding a roasted tea latte." loading="lazy"></div>
+          <div class="menu-item-media"><img src="../assets/images/live/mango-matcha-graphic.jpg" alt="Mango matcha latte, a tropical matcha drink." loading="lazy"></div>
           <div>
-            <div class="menu-item-name">Hojicha Latte Bold</div>
-            <p class="menu-item-desc">Roasted green tea, deep and toasty, light on sweetness.</p>
-            <div class="menu-item-tags"><span>Hojicha</span><span>Iced or Hot</span></div>
+            <div class="menu-item-name">Mango Matcha Latte</div>
+            <p class="menu-item-desc">A tropical blend of sweet mango and the depth of matcha.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Fruit</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Matcha Cloud</div>
-            <p class="menu-item-desc">Matcha topped with a soft, airy milk foam cloud.</p>
-            <div class="menu-item-tags"><span>Matcha</span><span>Iced</span></div>
+            <div class="menu-item-name">Chocolate Matcha Latte</div>
+            <p class="menu-item-desc">A rich marriage of chocolate and matcha, sweet with a slight bitterness.</p>
+            <div class="menu-item-tags"><span>Matcha</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Sakura Sky Cup Matcha</div>
-            <p class="menu-item-desc">A seasonal matcha cup layered for a softer, sweeter finish.</p>
-            <div class="menu-item-tags"><span>Matcha</span><span>Seasonal</span></div>
+            <div class="menu-item-name">Coconut Matcha Latte</div>
+            <p class="menu-item-desc">A mellow harmony of coconut and matcha, with a tropical feel.</p>
+            <div class="menu-item-tags"><span>Matcha</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Thai Tea Matcha</div>
-            <p class="menu-item-desc">Matcha meets Thai tea for a two-tone, two-flavor cup.</p>
-            <div class="menu-item-tags"><span>Matcha</span><span>Fusion</span></div>
+            <div class="menu-item-name">Yuzu Matcha Soda</div>
+            <p class="menu-item-desc">A refreshing drink pairing matcha with yuzu aroma and mild carbonation.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Refresher</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Caffe Latte</div>
-            <p class="menu-item-desc">For the table's one non-matcha order.</p>
-            <div class="menu-item-tags"><span>Coffee</span></div>
+            <div class="menu-item-name">Espresso Matcha</div>
+            <p class="menu-item-desc">A luxurious blend of strong espresso and matcha, for grown-up tastes.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Coffee</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Japanese Yuzu Refresher</div>
-            <p class="menu-item-desc">Bright, citrusy, and built for a hot afternoon.</p>
-            <div class="menu-item-tags"><span>Refresher</span><span>Iced</span></div>
+            <div class="menu-item-name">Matcha Melon Latte</div>
+            <p class="menu-item-desc">A refreshing, nostalgic melon sweetness paired with matcha.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Fruit</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Coconut Tonic</div>
-            <p class="menu-item-desc">Light, fizzy, and coconut-forward.</p>
-            <div class="menu-item-tags"><span>Refresher</span><span>Iced</span></div>
+            <div class="menu-item-name">Peach Matcha Latte</div>
+            <p class="menu-item-desc">A gentle flavor combining juicy peach sweetness with matcha.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Fruit</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Azuki Matcha Latte</div>
+            <p class="menu-item-desc">A traditional cup balancing plump azuki bean sweetness with matcha.</p>
+            <div class="menu-item-tags"><span>Matcha</span></div>
           </div>
         </div>
     </div>
   </div>
 
-  <div class="menu-category" id="snacks" data-category="snacks">
+  <div class="menu-category" id="sweets" data-category="sweets">
     <div class="menu-category-head">
       <span class="eyebrow">Ice Cream &amp; Snacks</span>
-      <h2>Something to go with your cup</h2>
-      <p class="lede">Fish-shaped taiyaki, matcha soft serve, and a few sweets built to share.</p>
+      <h2>Matcha sweets, done properly</h2>
     </div>
     <div class="menu-items">
       <div class="menu-item">
-          <div class="menu-item-media"><img src="../assets/images/product/cups-taiyaki-topper.jpg" alt="A taiyaki fish-shaped cake resting on top of a matcha cup." loading="lazy"></div>
+          <div class="menu-item-media"><img src="../assets/images/live/taiyaki-closeup.jpg" alt="Matcha Taiyaki, a fish-shaped Japanese sweet with matcha cream filling." loading="lazy"></div>
           <div>
             <div class="menu-item-name">Matcha Taiyaki</div>
-            <p class="menu-item-desc">Our fish-shaped taiyaki with a matcha custard filling.</p>
+            <p class="menu-item-desc">Crispy outside, melty matcha cream inside — a popular traditional sweet.</p>
             <div class="menu-item-tags"><span>Snack</span><span>Matcha</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Original Taiyaki</div>
-            <p class="menu-item-desc">The classic version, sweet red bean inside a crisp shell.</p>
-            <div class="menu-item-tags"><span>Snack</span></div>
-          </div>
-        </div>
-      <div class="menu-item no-photo">
-          <div>
             <div class="menu-item-name">Matcha Soft Serve</div>
-            <p class="menu-item-desc">Stone-ground matcha, churned soft and served straight up.</p>
+            <p class="menu-item-desc">Rich matcha flavor with a smooth texture and refreshing finish.</p>
             <div class="menu-item-tags"><span>Ice Cream</span><span>Matcha</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Matcha Oreo</div>
-            <p class="menu-item-desc">Matcha soft serve layered with crushed Oreo.</p>
-            <div class="menu-item-tags"><span>Ice Cream</span></div>
+            <div class="menu-item-name">Honey Roasted Sweet Potato</div>
+            <p class="menu-item-desc">A nostalgic, sweet side that pairs well with any matcha drink.</p>
+            <div class="menu-item-tags"><span>Snack</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Matcha Cream Cheese Tiramisu</div>
-            <p class="menu-item-desc">A matcha take on tiramisu, layered with cream cheese.</p>
-            <div class="menu-item-tags"><span>Dessert</span><span>Matcha</span></div>
+            <div class="menu-item-name">Matcha Roll Cake</div>
+            <p class="menu-item-desc">Fluffy matcha sponge wrapped around gentle matcha cream.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Daifuku</div>
+            <p class="menu-item-desc">Soft mochi filled with matcha paste and cream.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Dorayaki</div>
+            <p class="menu-item-desc">Soft cake layered with matcha cream, a traditional snack.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Yokan</div>
+            <p class="menu-item-desc">A firm, classic sweet with a deep matcha aroma.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Warabi Mochi</div>
+            <p class="menu-item-desc">Chewy warabi mochi served with matcha powder and syrup.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Cookies</div>
+            <p class="menu-item-desc">Crispy, fragrant, and easy to bring home as a gift.</p>
+            <div class="menu-item-tags"><span>Snack</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Matcha Tiramisu</div>
+            <p class="menu-item-desc">Layers of matcha mascarpone cream for a refined dessert.</p>
+            <div class="menu-item-tags"><span>Dessert</span></div>
           </div>
         </div>
     </div>
   </div>
 
-  <div class="menu-category" id="goods" data-category="goods">
+  <div class="menu-category" id="products" data-category="products">
     <div class="menu-category-head">
       <span class="eyebrow">Matcha &amp; Related Products</span>
-      <h2>Take the ritual home</h2>
-      <p class="lede">Ceremonial-grade matcha and the traditional tools to prepare it yourself.</p>
+      <h2>Everyday, everywhere with matcha</h2>
     </div>
     <div class="menu-items">
       <div class="menu-item">
-          <div class="menu-item-media"><img src="../assets/images/store/retail-shelf-matcha-goods.jpg" alt="Matcha tins and bamboo whisks displayed on a shelf." loading="lazy"></div>
+          <div class="menu-item-media"><img src="../assets/images/live/ceremonial-tins-shizuoka-uji.jpg" alt="Ceremonial matcha tins from Shizuoka and Uji." loading="lazy"></div>
           <div>
-            <div class="menu-item-name">Ceremonial Matcha Tin</div>
-            <p class="menu-item-desc">Stone-ground ceremonial matcha from Hamachaen, ready to whisk at home.</p>
+            <div class="menu-item-name">Ceremonial Matcha Can — Uji, Kyoto</div>
+            <p class="menu-item-desc">Premium Uji matcha with a fragrant, refined taste.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Retail</span></div>
+          </div>
+        </div>
+      <div class="menu-item">
+          <div class="menu-item-media"><img src="../assets/images/live/ceremonial-tins-label-detail.jpg" alt="Ceremonial matcha can label detail." loading="lazy"></div>
+          <div>
+            <div class="menu-item-name">Ceremonial Matcha Can — Shizuoka</div>
+            <p class="menu-item-desc">Soft astringency and a refreshing aroma from Shizuoka tea.</p>
             <div class="menu-item-tags"><span>Matcha</span><span>Retail</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">Bamboo Chasen Whisk</div>
-            <p class="menu-item-desc">A traditional hand-tied bamboo whisk for preparing matcha at home.</p>
-            <div class="menu-item-tags"><span>Tool</span><span>Retail</span></div>
+            <div class="menu-item-name">Ceremonial Matcha Can — Nishio, Aichi</div>
+            <p class="menu-item-desc">Rich and mellow, from traditional Nishio matcha craftsmanship.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Retail</span></div>
           </div>
         </div>
       <div class="menu-item no-photo">
           <div>
-            <div class="menu-item-name">MATCHA TIMES Merch</div>
-            <p class="menu-item-desc">Totes, caps, and small goods for everyday matcha carrying.</p>
+            <div class="menu-item-name">Original Matcha Can</div>
+            <p class="menu-item-desc">High-quality, reasonably priced matcha selected by MATCHA TIMES.</p>
+            <div class="menu-item-tags"><span>Matcha</span><span>Retail</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Tea Bowl</div>
+            <p class="menu-item-desc">A comfortable, rounded Japanese-modern bowl for enjoying matcha.</p>
+            <div class="menu-item-tags"><span>Tool</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Chasen (Bamboo Whisk)</div>
+            <p class="menu-item-desc">A flexible bamboo whisk for frothing matcha and drawing out its aroma.</p>
+            <div class="menu-item-tags"><span>Tool</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">Chasen Holder</div>
+            <p class="menu-item-desc">A Japanese-style holder for your bamboo whisk.</p>
+            <div class="menu-item-tags"><span>Tool</span></div>
+          </div>
+        </div>
+      <div class="menu-item">
+          <div class="menu-item-media"><img src="../assets/images/live/tote-bags-product.jpg" alt="MATCHA TIMES original tote bags." loading="lazy"></div>
+          <div>
+            <div class="menu-item-name">MATCHA TIMES Original Bag</div>
+            <p class="menu-item-desc">An eco-friendly tote in natural fabric with our green logo.</p>
+            <div class="menu-item-tags"><span>Retail</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">MATCHA TIMES Pin Badge</div>
+            <p class="menu-item-desc">Small original designs, including a "Matcha Lover" badge.</p>
+            <div class="menu-item-tags"><span>Retail</span></div>
+          </div>
+        </div>
+      <div class="menu-item no-photo">
+          <div>
+            <div class="menu-item-name">MATCHA TIMES Gift Box</div>
+            <p class="menu-item-desc">A limited set with matcha cans, chasen, and badges — ready to give.</p>
             <div class="menu-item-tags"><span>Retail</span></div>
           </div>
         </div>
@@ -226,7 +320,7 @@
     <span class="eyebrow">Craving one already?</span>
     <h2>Find your nearest MATCHA TIMES.</h2>
     <div class="hero-actions" style="justify-content:center;margin-top:var(--space-3);">
-      <a class="btn btn-primary" href="contacts.html">Find a store</a>
+      <a class="btn btn-primary magnetic" href="locations.html">Find a store</a>
     </div>
   </div>
 </section>
@@ -237,14 +331,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="../assets/img/brand/wordmark-white.png" alt="MATCHA TIMES" height="40">
-        <p>Authentic Japanese matcha, poured with a little more fun — every cup rooted in tradition, styled for everyday life.</p>
+        <p>Authentic Japanese matcha, poured for everyday life.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
           <li><a href="menu.html">Menu</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story.html">Story</a></li>
+          <li><a href="locations.html">Locations</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -259,16 +353,18 @@
         <h4>Say hello</h4>
         <ul>
           <li><a href="contacts.html">Contact form</a></li>
-          <li><a href="contacts.html">Find a store</a></li>
+          <li><a href="locations.html">Find a store</a></li>
+          <li><a href="https://www.instagram.com/matchatimes.jp/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© MATCHA TIMES. Founded on matcha from Hamachaen, Japan — established 1865.</span>
+      <span>© MATCHA TIMES Co., Ltd. · 2-4-11 Honcho, Nakano-ku, Tokyo 164-0012, Japan</span>
       <span>Thank you so matcha.</span>
     </div>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/motion.js"></script>
 </body>
 </html>

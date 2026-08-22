@@ -30,7 +30,12 @@
 .hero-media::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(0deg, rgba(4,38,21,0.82) 0%, rgba(4,38,21,0.28) 46%, rgba(4,38,21,0.12) 100%);
+  background: linear-gradient(0deg, rgba(4,38,21,0.92) 0%, rgba(4,38,21,0.75) 30%, rgba(4,38,21,0.32) 58%, rgba(4,38,21,0.14) 100%);
+}
+@media (max-width: 700px) {
+  .hero-media::after {
+    background: linear-gradient(0deg, rgba(4,38,21,0.95) 0%, rgba(4,38,21,0.86) 42%, rgba(4,38,21,0.4) 66%, rgba(4,38,21,0.16) 100%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-media img { animation: none; opacity: 1; transform: none; }
@@ -447,7 +452,7 @@
 /* ============ Contact page ============ */
 .contact-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--mt-line);
   border: 1px solid var(--mt-line);
@@ -466,7 +471,7 @@
 .contact-tab .tab-sub { font-size: 0.78rem; color: var(--mt-ink-soft); }
 .contact-tab[aria-selected="true"] { background: var(--mt-ink); color: var(--mt-paper); }
 .contact-tab[aria-selected="true"] .tab-sub { color: rgba(250,246,236,0.7); }
-@media (max-width: 760px) { .contact-tabs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .contact-tabs { grid-template-columns: 1fr; } }
 
 .contact-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-5); align-items: start; }
 .contact-info { position: sticky; top: 120px; }

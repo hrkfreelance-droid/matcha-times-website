@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-MATCHA TIMES static site builder.
+MATCHA TIMES static site builder (V2).
 Stitches shared head/header/footer around each page's body content and
-writes plain, dependency-free static HTML into /en/. No server or runtime
-templating is required to host the output — this script only runs once,
-locally, at authoring time.
+writes plain, dependency-free static HTML into /en/. One-time local
+build step — the output requires no server-side runtime to host.
 """
 import os
 
@@ -13,9 +12,9 @@ OUT_DIR = os.path.join(ROOT, "en")
 
 NAV = [
     ("index.html", "Home"),
-    ("about.html", "About"),
     ("menu.html", "Menu"),
-    ("gallery.html", "Gallery"),
+    ("story.html", "Story"),
+    ("locations.html", "Locations"),
     ("fc.html", "Franchise"),
     ("contacts.html", "Contact"),
 ]
@@ -24,7 +23,7 @@ SITE_NAME = "MATCHA TIMES"
 SITE_TAGLINE = "Thank you so matcha."
 
 
-def head(title, description, path):
+def head(title, description, canonical):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -32,6 +31,7 @@ def head(title, description, path):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {SITE_NAME}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="https://www.matchatimes.example/en/{canonical}">
 <link rel="icon" type="image/png" href="../assets/img/brand/emblem-dark.png">
 <link rel="apple-touch-icon" href="../assets/img/brand/emblem-dark.png">
 <meta name="theme-color" content="#042615">
@@ -41,10 +41,12 @@ def head(title, description, path):
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/pages.css">
 <meta property="og:title" content="{title} · {SITE_NAME}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 </head>
 """
 
@@ -55,7 +57,8 @@ def header(active):
         current = ' aria-current="page"' if href == active else ""
         links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     links_html = "\n        ".join(links)
-    return f"""<a class="skip-link" href="#main">Skip to content</a>
+    return f"""<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-scrolled="false">
   <div class="container">
     <a href="index.html" class="brand-mark">
@@ -67,7 +70,7 @@ def header(active):
         {links_html}
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="fc.html">For Partners</a>
+        <span class="lang-indicator" aria-label="Site language: English">EN</span>
         <a class="btn btn-primary" href="contacts.html">Contact</a>
       </div>
     </nav>
@@ -86,14 +89,14 @@ def footer():
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="../assets/img/brand/wordmark-white.png" alt="{SITE_NAME}" height="40">
-        <p>Authentic Japanese matcha, poured with a little more fun — every cup rooted in tradition, styled for everyday life.</p>
+        <p>Authentic Japanese matcha, poured for everyday life.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
           <li><a href="menu.html">Menu</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story.html">Story</a></li>
+          <li><a href="locations.html">Locations</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -108,25 +111,41 @@ def footer():
         <h4>Say hello</h4>
         <ul>
           <li><a href="contacts.html">Contact form</a></li>
-          <li><a href="contacts.html">Find a store</a></li>
+          <li><a href="locations.html">Find a store</a></li>
+          <li><a href="https://www.instagram.com/matchatimes.jp/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {SITE_NAME}. Founded on matcha from Hamachaen, Japan — established 1865.</span>
+      <span>© {SITE_NAME} Co., Ltd. · 2-4-11 Honcho, Nakano-ku, Tokyo 164-0012, Japan</span>
       <span>{SITE_TAGLINE}</span>
     </div>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/motion.js"></script>
 </body>
 </html>
 """
 
 
 def page(active, title, description, body):
-    path = active
-    return head(title, description, path) + "<body>\n" + header(active) + f'<main id="main">\n{body}\n</main>\n' + footer()
+    return head(title, description, active) + "<body>\n" + header(active) + f'<main id="main">\n{body}\n</main>\n' + footer()
+
+
+REDIRECT_TMPL = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{target}">
+<title>{title} · MATCHA TIMES</title>
+</head>
+<body>
+<p>This page has moved. <a href="{target}">Continue to {label}</a>.</p>
+</body>
+</html>
+"""
 
 
 def write(filename, content):
@@ -136,11 +155,18 @@ def write(filename, content):
     print("wrote", path)
 
 
-# Page bodies are imported from pages_content to keep this file readable.
 from pages_content import PAGES  # noqa: E402
+
+# Legacy URLs preserved as redirects into the new information architecture.
+REDIRECTS = {
+    "about.html": ("story.html", "the Story page"),
+    "gallery.html": ("story.html#photo-story", "the Story page"),
+}
 
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     for slug, (title, description, body) in PAGES.items():
         write(slug, page(slug, title, description, body))
+    for old, (target, label) in REDIRECTS.items():
+        write(old, REDIRECT_TMPL.format(target=target, title="Moved", label=label))
     print("Build complete.")

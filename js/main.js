@@ -199,22 +199,15 @@
     });
   }
 
-  /* ---------------- Contact form (client-side stub) ----------------
-     No backend endpoint exists yet for this new site, so submission is
-     intercepted to show an inline confirmation instead of failing.
-     Replace this with a real form action (Formspree, Netlify Forms,
-     your CRM, etc.) before launch. */
+  /* ---------------- Contact form ----------------
+     Submits to the existing MATCHA TIMES PHPMailer endpoint
+     (see form action in contacts.html) — behaviour and field names
+     (including the existing "messagge" field) are preserved exactly
+     as found on the live site so the backend keeps working unchanged. */
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    const confirmEl = document.querySelector("[data-form-confirm]");
     contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      contactForm.hidden = true;
-      if (confirmEl) {
-        confirmEl.hidden = false;
-        confirmEl.focus();
-      }
+      if (!contactForm.reportValidity()) e.preventDefault();
     });
   }
 })();
