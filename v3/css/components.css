@@ -1466,39 +1466,31 @@ section.band-close { padding-block: var(--space-4); }
 
 /* ==================================================================
    FLAVOUR LINEUP
-   Ten real flavours from the brand's own menu. Not an equal ten-up
-   product grid: one is set large as the reference cup, the rest run
-   smaller on an alternating baseline so the row reads as a shelf
-   rather than a catalogue page.
+   Ten real flavours from the brand's own menu, shown as one even
+   shelf — same size, same treatment, no single image set up as the
+   hero and the rest as thumbnails. Pure leads the row only because
+   it's the one to start with.
    ================================================================== */
-.lineup-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  gap: clamp(var(--space-3), 4vw, var(--space-5));
-  align-items: center;
-  margin-bottom: var(--space-4);
-}
-@media (max-width: 760px) { .lineup-lead { grid-template-columns: 1fr; } }
-.lineup-hero-cup { justify-self: center; width: min(230px, 60%); }
-.lineup-hero-cup img { width: 100%; filter: drop-shadow(0 24px 32px rgba(var(--scrim-rgb), 0.26)); }
+.lineup-head { margin-bottom: var(--space-4); max-width: 56ch; }
 
+/* Ten flavours, one even shelf. Pure leads the row because it's the
+   one to start with, not because it is rendered larger or separately
+   from the other nine — every item here gets the same size and the
+   same treatment. A gentle two-row wrap on desktop, an even grid on
+   mobile: never one hero image plus nine thumbnails. */
 .lineup {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-3) 0;
-  padding-top: var(--space-2);
+  gap: var(--space-4) var(--space-3);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
 .lineup-item {
-  flex: 0 0 auto;
-  width: calc(100% / 9 - 0.4rem);
-  min-width: 78px;
+  flex: 1 1 calc(20% - var(--space-3));
+  min-width: 130px;
+  max-width: 190px;
   text-align: center;
 }
-/* Alternating baseline: the shelf is not a ruler. */
-.lineup-item:nth-child(even) { transform: translateY(clamp(10px, 1.6vw, 22px)); }
 .lineup-item img {
   width: 100%;
   height: auto;
@@ -1514,33 +1506,33 @@ section.band-close { padding-block: var(--space-4); }
   color: var(--ink-soft);
 }
 @media (max-width: 900px) {
-  .lineup { justify-content: flex-start; gap: var(--space-3) var(--space-2); }
-  .lineup-item { width: calc(100% / 5 - 0.8rem); }
+  .lineup-item { flex: 1 1 calc(33.333% - var(--space-3)); min-width: 100px; }
 }
-@media (max-width: 520px) {
-  .lineup-item { width: calc(100% / 3 - 0.7rem); min-width: 0; }
+@media (max-width: 560px) {
+  .lineup { gap: var(--space-3) var(--space-2); }
+  .lineup-item { flex: 1 1 calc(50% - var(--space-2)); min-width: 0; max-width: none; }
 }
 
-/* Also on the counter — sweets and tins, told in one quiet row. */
-.counter-row {
+/* Desserts / Gifts — two plain categories, not a mixed shelf. Same
+   grid shape on both sides so neither reads as the "main" one. */
+.offerings-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+@media (max-width: 760px) { .offerings-grid { grid-template-columns: 1fr; gap: var(--space-5); } }
+.offerings-col h3 { margin-bottom: 0.3rem; }
+.offerings-col > p { font-size: var(--fs-small); color: var(--ink-soft); margin: 0 0 var(--space-3); }
+.offerings-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
-  margin-top: var(--space-5);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
 }
-@media (max-width: 760px) { .counter-row { grid-template-columns: 1fr; gap: var(--space-4); } }
-/* Three parallel things, but not three identical tiles: the middle one
-   drops and runs taller, so the row reads as a shelf rather than a grid. */
-.counter-row img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-s); margin-bottom: var(--space-2); }
-@media (min-width: 761px) {
-  .counter-row > div:nth-child(2) { transform: translateY(var(--space-4)); }
-  .counter-row > div:nth-child(2) img { aspect-ratio: 3/4; }
-  .counter-row > div:nth-child(3) img { aspect-ratio: 1/1; }
-}
-.counter-row h3 { margin-bottom: 0.3rem; }
-.counter-row p { font-size: var(--fs-small); margin: 0; }
+@media (max-width: 480px) { .offerings-items { grid-template-columns: 1fr; } }
+.offerings-items figure { margin: 0; }
+.offerings-items img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-s); display: block; }
+.offerings-items figcaption { margin-top: var(--space-2); font-weight: 600; font-size: 0.95rem; }
+.offerings-items figcaption span { display: block; margin-top: 0.2rem; font-weight: 400; font-size: var(--fs-small); color: var(--ink-soft); }
 
 /* The four steps restated on the Franchise page as a business fact
    rather than a customer journey — same content, different job, no
