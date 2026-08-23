@@ -149,6 +149,7 @@
 
     function openFc() {
       fcLastFocused = document.activeElement;
+      fcOverlay.hidden = false;
       fcOverlay.classList.add("is-open");
       fcModal.classList.add("is-open");
       fcModal.setAttribute("aria-hidden", "false");
@@ -161,6 +162,7 @@
       fcModal.classList.remove("is-open");
       fcModal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      window.setTimeout(function () { fcOverlay.hidden = true; }, 300);
       if (fcLastFocused) fcLastFocused.focus();
     }
     fcTriggers.forEach(function (t) { t.addEventListener("click", openFc); });
