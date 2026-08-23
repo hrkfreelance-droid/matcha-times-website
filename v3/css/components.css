@@ -52,6 +52,47 @@
 }
 .link-underline:hover { opacity: 0.7; }
 
+/* Arrow link — the default CTA outside of the one or two true buttons on a
+   page (Contact, Apply). No pill, no border: an underline with a small
+   arrow that moves on hover. Used for secondary/tertiary actions so the
+   pill button isn't repeated for every call to action on the site. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.15rem;
+  transition: border-color var(--dur-fast) var(--ease-editorial), gap var(--dur-fast) var(--ease-editorial);
+}
+.link-arrow svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-editorial); }
+.link-arrow:hover { border-color: var(--ink); gap: 0.6rem; }
+.link-arrow:hover svg { transform: translateX(2px); }
+.btn-on-dark.link-arrow { color: var(--paper); border-color: rgba(250,247,240,0.4); }
+.btn-on-dark.link-arrow:hover { border-color: var(--paper); }
+
+/* Rectangular, non-pill primary action — used where a form CTA needs real
+   weight (inquiry / apply) without matching the pill vocabulary used for
+   nav-level actions. Square corners read as a considered, distinct choice
+   rather than the same rounded pill repeated everywhere. */
+.btn-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  font-size: var(--fs-small);
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-s);
+  transition: background var(--dur-fast) var(--ease-editorial), transform var(--dur-fast) var(--ease-editorial);
+}
+.btn-block:hover { background: var(--ink-soft); transform: translateY(-1px); }
+
 /* ================================================== HEADER / NAV */
 .site-header {
   position: fixed;
@@ -80,12 +121,30 @@
   box-shadow: 0 1px 0 var(--line);
 }
 
-.site-header.is-shrunk .brand-mark img { height: 26px; }
+.site-header.is-shrunk .brand-mark img { height: 22px; }
 
+/* Pages that open on a full-bleed dark photo (the home hero) need the
+   header to read in paper/white until it shrinks onto the paper
+   background — otherwise dark-ink nav text sits directly on a photo. */
+.site-header--on-hero:not(.is-shrunk) { color: var(--paper); }
+.site-header--on-hero:not(.is-shrunk) .brand-mark img { content: url("../assets/img/brand/mt-horizontal-white.svg"); }
+.site-header--on-hero:not(.is-shrunk) .hamburger span { background: var(--paper); }
+.site-header--on-hero:not(.is-shrunk) .nav-cta { border-left-color: rgba(250,247,240,0.35); color: rgba(250,247,240,0.85); }
+.site-header--on-hero:not(.is-shrunk) .nav-cta:hover { color: var(--paper); }
+
+/* Official horizontal lockup, extracted as vector from the client's source
+   Illustrator file (Logotype MT.ai): emblem + "MATCHA TIMES" + "100%
+   PREMIUM JAPANESE MATCHA" descriptor, viewBox ratio ~4.85:1. Sized by
+   height only (width left auto) so the aspect ratio can never be
+   distorted. Replaces the old small use of the stacked two-line wordmark
+   PNG, which read as illegible/cropped at header scale. */
 .brand-mark img {
-  height: 32px;
+  height: 28px;
   width: auto;
   transition: height var(--dur-med) var(--ease-editorial);
+}
+@media (max-width: 480px) {
+  .brand-mark img { height: 22px; }
 }
 
 .nav-primary {
@@ -122,7 +181,21 @@
   transform-origin: left;
 }
 
-.nav-cta { display: none; }
+/* Franchise header CTA — deliberately understated: plain text with the
+   same weight/underline treatment as the other nav items, just placed
+   after a rule so it reads as a distinct destination without shouting
+   for attention as a button. This is not an FC-recruitment site. */
+.nav-cta {
+  display: none;
+  padding-left: var(--space-3);
+  margin-left: 0.25rem;
+  border-left: 1px solid var(--line-strong);
+  font-size: var(--fs-small);
+  letter-spacing: 0.03em;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.nav-cta:hover { color: var(--ink); }
 @media (min-width: 900px) {
   .nav-cta { display: inline-flex; }
 }
@@ -151,34 +224,50 @@
   .nav-links { display: none; }
 }
 
+/* Fullscreen mobile drawer. Deep-ink surface, generous confident type,
+   deliberate stagger-fade on open (each row transitions independently, see
+   nth-child delays below) — matches the deck of the site rather than a
+   generic hamburger dropdown. Structure: brand row, primary IA links, a
+   set-apart Franchise CTA row, then a quiet secondary row (Contact /
+   Instagram) pinned to the bottom. */
 .mobile-nav {
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: var(--ink);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(250,247,240,0.06), transparent 55%),
+    var(--ink);
   color: var(--paper);
   display: flex;
   flex-direction: column;
-  padding: var(--space-4) var(--container-pad);
-  transform: translateY(-100%);
-  transition: transform var(--dur-med) var(--ease-editorial);
+  padding: var(--space-3) var(--container-pad) var(--space-4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-editorial), visibility 0s linear var(--dur-med);
 }
-.mobile-nav.is-open { transform: translateY(0); }
+.mobile-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur-med) var(--ease-editorial);
+}
 
 .mobile-nav-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-block: var(--space-2);
   margin-bottom: var(--space-5);
+  border-bottom: 1px solid rgba(250,247,240,0.14);
 }
+.mobile-nav-top .brand-mark img { height: 20px; }
 .mobile-nav-close {
-  width: 26px; height: 26px;
+  width: 30px; height: 30px;
   position: relative;
 }
 .mobile-nav-close::before, .mobile-nav-close::after {
   content: "";
-  position: absolute; left: 0; top: 50%;
-  width: 100%; height: 2px;
+  position: absolute; left: 3px; top: 50%;
+  width: calc(100% - 6px); height: 1.5px;
   background: var(--paper);
 }
 .mobile-nav-close::before { transform: rotate(45deg); }
@@ -187,24 +276,86 @@
 .mobile-nav-links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
 }
 .mobile-nav-links a {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 8vw, 2.6rem);
-  padding: 0.35rem 0;
-  border-bottom: 1px solid rgba(250,247,240,0.14);
+  font-size: clamp(2rem, 11vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(250,247,240,0.12);
+  position: relative;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
 }
+.mobile-nav-links a[aria-current="page"] {
+  color: var(--paper);
+}
+.mobile-nav-links a[aria-current="page"]::after {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--paper);
+  margin-left: 0.6rem;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+.mobile-nav.is-open .mobile-nav-links a {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-nav.is-open .mobile-nav-links a:nth-child(1) { transition-delay: 90ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(2) { transition-delay: 140ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(3) { transition-delay: 190ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(4) { transition-delay: 240ms; }
+
+/* Franchise: treated as a set-apart CTA row, not another list item —
+   distinct type scale + a quiet leading marker, sitting just below the
+   primary IA with its own breathing room. */
+.mobile-nav-franchise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(250,247,240,0.3);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial), background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+}
+.mobile-nav-franchise:hover { background: var(--paper); color: var(--ink); }
+.mobile-nav-franchise svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.mobile-nav.is-open .mobile-nav-franchise { opacity: 1; transform: translateY(0); transition-delay: 290ms; }
+
 .mobile-nav-foot {
   margin-top: auto;
   padding-top: var(--space-4);
   font-size: var(--fs-small);
-  color: rgba(250,247,240,0.65);
+  color: rgba(250,247,240,0.5);
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-editorial);
 }
-.mobile-nav-foot a { text-decoration: underline; text-underline-offset: 3px; }
+.mobile-nav.is-open .mobile-nav-foot { opacity: 1; transition-delay: 340ms; }
+.mobile-nav-foot a { color: rgba(250,247,240,0.72); }
+.mobile-nav-foot a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav, .mobile-nav-links a, .mobile-nav-franchise, .mobile-nav-foot {
+    transition: opacity var(--dur-fast) linear !important;
+    transform: none !important;
+  }
+}
 
 /* ================================================== HERO */
 .hero {
@@ -316,28 +467,37 @@ section.band-tight { padding-block: var(--space-5); }
 .band-ink h2, .band-ink h3 { color: var(--paper); }
 .band-ink p { color: rgba(250,247,240,0.82); }
 
-/* ================================================== PILLARS (brand intro) */
-.pillars-grid {
+/* ================================================== BRAND INTRO
+   Was an equal 3-column numbered grid — the numbering carried no order or
+   ranking, and three even columns is the generic "we have 3 features"
+   template. Rebuilt as one lead statement (matcha sourcing, the thing that
+   actually differentiates the product) running larger and full-width,
+   followed by two shorter notes set side by side underneath — asymmetric,
+   read in sequence rather than scanned as interchangeable cards. */
+.pillars-lead {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+}
+.pillars-lead h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+}
+.pillars-lead p { font-size: var(--fs-lede); }
+
+.pillars-notes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
   margin-top: var(--space-4);
-}
-@media (max-width: 800px) {
-  .pillars-grid { grid-template-columns: 1fr; gap: var(--space-3); }
-}
-.pillar {
-  border-top: 1px solid var(--line-strong);
   padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
 }
-.pillar .num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--ink-soft);
-  margin-bottom: var(--space-1);
+@media (max-width: 700px) {
+  .pillars-notes { grid-template-columns: 1fr; gap: var(--space-3); }
 }
-.pillar h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; }
+.pillars-notes h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+.pillars-notes p { font-size: var(--fs-small); margin-bottom: 0; }
 
 /* ================================================== SPLIT (media + text) */
 .split {
@@ -476,25 +636,36 @@ section.band-tight { padding-block: var(--space-5); }
 .teaser-card h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--paper); font-weight: 500; }
 .teaser-card p { color: rgba(250,247,240,0.88); font-size: var(--fs-small); margin-bottom: var(--space-2); }
 
-/* ================================================== FRANCHISE TEASER */
-.franchise-teaser {
+/* ================================================== FRANCHISE MENTION
+   Franchise is not the home page's protagonist, so this is written as a
+   single quiet line at the foot of the partnership section rather than a
+   dark full-width banner with its own eyebrow/heading/two-button template.
+   One sentence, one arrow link. */
+.franchise-mention {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.franchise-mention p { margin: 0; max-width: 46ch; }
+
+/* ================================================== CTA BAND (franchise page close)
+   The one place on the franchise page where a direct ask is appropriate —
+   still just one heading, one line, one real button, one plain link.
+   No eyebrow, no duplicate pill pair. */
+.cta-band {
   background: var(--ink);
   color: var(--paper);
-  border-radius: var(--radius-m);
   padding: var(--space-5) var(--space-4);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
+  border-radius: var(--radius-m);
+  text-align: center;
 }
-.franchise-teaser h2 { color: var(--paper); margin-bottom: var(--space-1); max-width: 16ch; }
-.franchise-teaser p { color: rgba(250,247,240,0.82); max-width: 46ch; }
-.franchise-teaser-actions {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
+.cta-band h2 { color: var(--paper); max-width: 26ch; margin-inline: auto; }
+.cta-band p { color: rgba(250,247,240,0.82); max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-3); }
+.cta-band-actions { display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
 
 /* ================================================== FOOTER */
 .site-footer {
@@ -517,6 +688,9 @@ section.band-tight { padding-block: var(--space-5); }
 }
 .footer-brand img { height: 30px; margin-bottom: var(--space-2); }
 .footer-brand p { color: rgba(250,247,240,0.7); font-size: var(--fs-small); max-width: 32ch; }
+/* The brand's real tagline mark ("Thank you so matcha!") — used once,
+   quietly, rather than adding another line of written brand copy. */
+.footer-brand .footer-tagline-mark { height: 15px; width: auto; margin-top: var(--space-2); opacity: 0.55; }
 .footer-col h4 {
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
@@ -577,7 +751,10 @@ section.band-tight { padding-block: var(--space-5); }
   color: var(--ink-soft);
 }
 
-/* ---- Store Concepts (AI-generated renderings — always labeled) ---- */
+/* ---- Store Concepts ----
+   Identification as concept renderings is carried by the section intro
+   copy (see franchise.html), not a badge stamped on every tile — a plain
+   caption line below each image is enough. */
 .concept-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -585,32 +762,18 @@ section.band-tight { padding-block: var(--space-5); }
   margin-top: var(--space-3);
 }
 @media (max-width: 900px) { .concept-grid { grid-template-columns: repeat(2, 1fr); } }
-.concept-tile {
-  position: relative;
-  border-radius: var(--radius-m);
-  overflow: hidden;
+.concept-tile figure { margin: 0; }
+.concept-tile img {
+  width: 100%;
   aspect-ratio: 4/5;
-}
-.concept-tile img { width: 100%; height: 100%; object-fit: cover; }
-.concept-badge {
-  position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
-  padding: 0.32rem 0.6rem;
-  border-radius: 999px;
+  object-fit: cover;
+  border-radius: var(--radius-m);
 }
 .concept-caption {
-  position: absolute; inset-inline: 0; bottom: 0;
-  padding: 0.5rem 0.65rem;
-  font-size: 0.72rem;
-  color: var(--paper);
-  background: linear-gradient(0deg, rgba(4,38,21,0.82), rgba(4,38,21,0));
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
 }
 
 /* ---- lightbox ---- */
@@ -642,32 +805,67 @@ section.band-tight { padding-block: var(--space-5); }
 .page-intro { padding-top: calc(var(--nav-h) + var(--space-5)); padding-bottom: var(--space-5); }
 .page-intro h1 { max-width: 20ch; }
 
-/* ================================================== BENEFIT GRID */
-.benefit-grid {
+/* ================================================== 20 BENEFITS — EDITORIAL SEQUENCE
+   Replaces a uniform 20-cell card grid (spec-sheet/sales-deck reading) with
+   four grouped clusters that reflect what the copy actually says (product
+   & brand strength / day-to-day operations / how the money works / market
+   & growth). Inside each group, the single most concrete benefit runs as a
+   lead paragraph (optionally paired with a real store photo); the rest of
+   the group follows as a plain, read-in-order list separated by hairlines
+   — no per-item box, no repeated icon, no per-item number badge. The
+   "Benefit NN" label is kept only inline, small, next to its own title —
+   it is a reference count (20 of them, as promised), not a decorative
+   ranking system. */
+.benefit-group { margin-top: var(--space-6); }
+.benefit-group:first-child { margin-top: var(--space-4); }
+.benefit-group-name {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+  margin-bottom: var(--space-2);
+}
+
+.benefit-lead {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--line-strong);
-  border: 1px solid var(--line-strong);
-  margin-top: var(--space-4);
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-4);
+  align-items: center;
+  margin-bottom: var(--space-3);
 }
-@media (max-width: 900px) { .benefit-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .benefit-grid { grid-template-columns: 1fr; } }
-.benefit-card {
-  background: var(--paper);
-  padding: var(--space-3);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.benefit-lead.no-media { grid-template-columns: 1fr; max-width: 62ch; }
+@media (max-width: 760px) {
+  .benefit-lead { grid-template-columns: 1fr; gap: var(--space-2); }
 }
-.benefit-num {
+.benefit-lead-media { border-radius: var(--radius-m); overflow: hidden; }
+.benefit-lead-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.benefit-lead h3 {
   font-family: var(--font-display);
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  letter-spacing: 0.06em;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
 }
-.benefit-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; }
-.benefit-card p { font-size: var(--fs-small); margin-bottom: 0; }
+.benefit-lead .benefit-tag { font-size: 0.78rem; color: var(--ink-faint); font-weight: 600; margin-right: 0.5em; }
+.benefit-lead p { font-size: var(--fs-lede); color: var(--ink-soft); margin-bottom: 0; }
+
+.benefit-list-plain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-4);
+}
+@media (max-width: 760px) { .benefit-list-plain { grid-template-columns: 1fr; } }
+.benefit-row-plain {
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.benefit-row-plain h4 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.benefit-row-plain .benefit-tag { font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; margin-right: 0.5em; }
+.benefit-row-plain p { font-size: var(--fs-small); margin: 0; }
 
 /* ================================================== VALUES / SUPPORT LIST */
 .value-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
@@ -681,21 +879,25 @@ section.band-tight { padding-block: var(--space-5); }
 .join-band h2 { max-width: 26ch; margin-inline: auto; }
 .join-band p { max-width: 60ch; margin-inline: auto; }
 
-/* ================================================== CTA ROW */
+/* ================================================== RESOURCE LIST
+   Three items that don't need to look like product cards — a plain list,
+   separated by rules, name/description/link running left to right. No
+   border box per item. */
+.resource-list { margin-top: var(--space-3); }
 .resource-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2);
-  margin-top: var(--space-4);
+  grid-template-columns: 1fr 2fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 760px) { .resource-row { grid-template-columns: 1fr; } }
-.resource-card {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-m);
-  padding: var(--space-3);
+.resource-row:last-child { border-bottom: 1px solid var(--line); }
+.resource-row h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0; }
+.resource-row p { font-size: var(--fs-small); margin: 0; }
+@media (max-width: 700px) {
+  .resource-row { grid-template-columns: 1fr; gap: 0.4rem; }
 }
-.resource-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; margin-bottom: 0.4rem; }
-.resource-card p { font-size: var(--fs-small); }
 
 /* ================================================== FC MODAL */
 .fc-overlay {
@@ -709,7 +911,7 @@ section.band-tight { padding-block: var(--space-5); }
 .fc-modal {
   position: fixed;
   top: 0; right: 0; bottom: 0;
-  width: min(560px, 100%);
+  width: min(640px, 100%);
   background: var(--paper);
   z-index: 810;
   transform: translateX(100%);
@@ -745,45 +947,51 @@ section.band-tight { padding-block: var(--space-5); }
 .fc-modal-close::after { transform: rotate(-45deg); }
 .fc-modal-close:hover { background: var(--paper-dim); }
 
+.fc-modal-media {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--container-pad)) var(--space-3);
+}
+.fc-modal-media img { width: 100%; height: 100%; object-fit: cover; }
+
 .fc-modal-body {
   overflow-y: auto;
   padding: var(--space-3) var(--container-pad) var(--space-5);
   flex: 1 1 auto;
 }
-.fc-modal-body h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
-.fc-modal-body > .lede { margin-bottom: var(--space-3); font-size: var(--fs-small); }
+.fc-modal-body h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 0.5rem; }
+.fc-modal-body > .lede { margin-bottom: var(--space-4); font-size: 1rem; }
 
 .fc-benefit-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
   margin-bottom: var(--space-4);
 }
 .fc-benefit-row {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: var(--space-2);
   padding: var(--space-2) 0;
   border-top: 1px solid var(--line);
 }
 .fc-benefit-row:last-child { border-bottom: 1px solid var(--line); }
-.fc-benefit-row .n { font-family: var(--font-display); color: var(--ink-soft); font-size: 0.9rem; }
-.fc-benefit-row h4 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.2rem; }
-.fc-benefit-row p { font-size: 0.85rem; margin: 0; }
+.fc-benefit-row .n { font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; letter-spacing: 0.04em; }
+.fc-benefit-row h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0.2rem 0 0.3rem; }
+.fc-benefit-row p { font-size: 0.9rem; margin: 0; color: var(--ink-soft); }
 
 .fc-join {
   background: var(--ink);
   color: var(--paper);
-  border-radius: var(--radius-m);
-  padding: var(--space-3);
-  text-align: center;
-  margin-bottom: var(--space-3);
+  padding: var(--space-3) 0;
+  margin-bottom: var(--space-4);
 }
-.fc-join h3 { font-family: var(--font-display); color: var(--paper); font-size: 1.2rem; font-weight: 500; }
-.fc-join p { color: rgba(250,247,240,0.85); font-size: var(--fs-small); margin-bottom: 0; }
+.fc-join h3 { font-family: var(--font-display); color: var(--paper); font-size: 1.3rem; font-weight: 500; }
+.fc-join p { color: rgba(250,247,240,0.85); font-size: 0.9rem; margin-bottom: 0; }
+/* .fc-join sits inside fc-modal-body's padded column already; give it its
+   own full-bleed dark band so it reads as a pause, not another card. */
+.fc-modal-body .fc-join {
+  margin-inline: calc(-1 * var(--container-pad));
+  padding-inline: var(--container-pad);
+}
 
-.fc-actions { display: flex; flex-direction: column; gap: 0.6rem; }
-.fc-actions .btn { justify-content: center; width: 100%; }
+.fc-actions { display: flex; flex-direction: column; gap: 0.7rem; }
+.fc-actions .btn-block { justify-content: center; width: 100%; }
+.fc-actions .link-arrow { justify-content: center; }
 
 /* ================================================== FOCUS TRAP HELPERS */
 [hidden] { display: none !important; }
