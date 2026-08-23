@@ -8,24 +8,25 @@
    Every number shown on the site (market count, store count, city count)
    is COMPUTED from this file. Nothing is hand-typed in the HTML.
 
-   PROVENANCE — every address and coordinate below was read from the
-   brand's own published Google Business listing, reached from the
-   MATCHA TIMES country sites' own "Location" links:
-     Japan     — matcha-times-japan-asakusa.netlify.app
-     Cambodia  — machatimescambodia.netlify.app
-     Thailand  — matcha-times-thailand.netlify.app
-   Coordinates are the listing's own coordinates. NOTHING here is
-   estimated, geocoded from a city name, or invented.
+   PROVENANCE — every store below comes from a MATCHA TIMES country site,
+   and every coordinate was read from the Google listing that site's own
+   "Location" link points at. Nothing here is estimated, geocoded from a
+   city name, or invented. Full per-store sourcing, including the exact
+   listing each coordinate came from, is recorded in
+   v3/LOCATION_SOURCES.md.
 
-   Indonesia and Pakistan are confirmed operating markets by the client
-   directly. No per-store address has been published for them yet, so
-   their `stores` array is empty and the UI says so in words rather than
-   dropping an unverified pin. Add stores here when addresses arrive —
-   no other file needs to change.
+     Japan      matcha-times-japan-asakusa.netlify.app
+     Cambodia   machatimescambodia.netlify.app
+     Thailand   matcha-times-thailand.netlify.app
+     Indonesia  matcha-times-indonesia.netlify.app
+     Pakistan   matcha-times-pakistan.netlify.app
+
+   All five are operating markets. There is no "coming soon" status in
+   this file, because there is no market in it that is not open.
    ========================================================================= */
 
 window.MT_LOCATIONS = {
-  updated: "2026-08",
+  updated: "2026-08-23",
   markets: [
     {
       country: "Japan",
@@ -37,6 +38,7 @@ window.MT_LOCATIONS = {
       note: "The Tokyo store, and the origin of every photograph on this site.",
       siteUrl: "https://matcha-times-japan-asakusa.netlify.app/",
       siteLabel: "MATCHA TIMES Japan",
+      instagram: "https://www.instagram.com/matchatimes.jp/",
       stores: [
         {
           storeName: "MATCHA TIMES Asakusa",
@@ -62,6 +64,7 @@ window.MT_LOCATIONS = {
       note: "Four stores across two cities — the brand's widest footprint.",
       siteUrl: "https://machatimescambodia.netlify.app/",
       siteLabel: "MATCHA TIMES Cambodia",
+      instagram: "https://www.instagram.com/matchatimes.kh/",
       stores: [
         {
           storeName: "MATCHA TIMES BKK1",
@@ -125,6 +128,7 @@ window.MT_LOCATIONS = {
       note: "Three Bangkok stores, each on a different kind of site — a BTS station, an office tower, a street corner.",
       siteUrl: "https://matcha-times-thailand.netlify.app/",
       siteLabel: "MATCHA TIMES Thailand",
+      instagram: "https://www.instagram.com/matchatimes.thailand/",
       stores: [
         {
           storeName: "MATCHA TIMES Phra Khanong BTS",
@@ -171,23 +175,103 @@ window.MT_LOCATIONS = {
       country: "Indonesia",
       code: "ID",
       status: "operating",
-      view: { latitude: -2.2, longitude: 117.9, zoom: 5 },
-      /* Confirmed as an operating market by the client. Store addresses
-         have not been published yet — so no pin is placed. */
-      note: null,
-      siteUrl: null,
-      siteLabel: null,
-      stores: []
+      view: { latitude: -6.24, longitude: 106.80, zoom: 12 },
+      note: "One store in South Jakarta, open seven days.",
+      siteUrl: "https://matcha-times-indonesia.netlify.app/",
+      siteLabel: "MATCHA TIMES Indonesia",
+      stores: [
+        {
+          storeName: "MATCHA TIMES Blok M",
+          city: "Jakarta",
+          address: "Jl. Sultan Hasanudin No.1, RT.3/RW.1, Melawai, Kebayoran Baru, South Jakarta City, Jakarta 12160, Indonesia",
+          latitude: -6.2439774,
+          longitude: 106.7982989,
+          hours: "Mon–Thu 09:00–21:00 · Fri 09:00–22:00 · Sat 08:00–22:00 · Sun 08:00–21:00",
+          phone: "+62 811-8888-6228",
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/XPGK4mZ2MJD5wujn6",
+          image: null,
+          imageAlt: null
+        }
+      ]
     },
     {
       country: "Pakistan",
       code: "PK",
       status: "operating",
-      view: { latitude: 30.3, longitude: 69.4, zoom: 5 },
-      note: null,
-      siteUrl: null,
-      siteLabel: null,
-      stores: []
+      view: { latitude: 31.6, longitude: 73.7, zoom: 8 },
+      note: "Five stores — four across Lahore, one on the Lahore–Islamabad motorway.",
+      siteUrl: "https://matcha-times-pakistan.netlify.app/",
+      siteLabel: "MATCHA TIMES Pakistan",
+      stores: [
+        {
+          storeName: "MATCHA TIMES DHA Phase 6",
+          city: "Lahore",
+          address: "149-MB, Sector J, DHA Phase 6, Lahore 54920, Pakistan",
+          latitude: 31.4833268,
+          longitude: 74.4561129,
+          hours: "14:00–03:00 daily",
+          phone: "+44 7432 419285",
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/8LefUn4tQez13ra88",
+          image: null,
+          imageAlt: null
+        },
+        {
+          storeName: "MATCHA TIMES Gulberg",
+          city: "Lahore",
+          address: "4 A 3, Mian Mehmood Ali Kasoori Rd, Block A3, Gulberg III, Lahore 54660, Pakistan",
+          latitude: 31.506953,
+          longitude: 74.3550922,
+          hours: "12:00–02:00 daily",
+          phone: "+92 307 8856469",
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/ZRPu7t8sv3vVZiNq9",
+          image: null,
+          imageAlt: null
+        },
+        {
+          storeName: "MATCHA TIMES Dolmen Mall Lahore",
+          city: "Lahore",
+          /* The published address is the mall itself; the coordinate is
+             the mall's own listing, not a guess at the unit inside it. */
+          address: "Dolmen Mall Lahore, DHA Phase 6, Lahore, Pakistan",
+          latitude: 31.4677456,
+          longitude: 74.4358948,
+          hours: "Mon–Thu 10:00–23:00 · Fri 15:00–23:00 · Sat–Sun 10:00–23:00",
+          phone: null,
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/3gXqwndNVWsoUoUk9",
+          image: null,
+          imageAlt: null
+        },
+        {
+          storeName: "MATCHA TIMES Fazaia",
+          city: "Lahore",
+          address: "CA 66, Block K, Fazaia Housing Society, Lahore 54920, Pakistan",
+          latitude: 31.3681226,
+          longitude: 74.2360008,
+          hours: "12:00–01:00 daily",
+          phone: "+44 7432 419285",
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/4KVt6CXYks8wDLLn7",
+          image: null,
+          imageAlt: null
+        },
+        {
+          storeName: "MATCHA TIMES M2 Bhera North",
+          city: "Bhera",
+          address: "M2 Bhera North Service Area, Lahore–Islamabad Motorway, M-2, Bhera 40540, Pakistan",
+          latitude: 32.4540356,
+          longitude: 72.885413,
+          hours: "11:00–02:00 daily",
+          phone: null,
+          detailUrl: null,
+          mapUrl: "https://maps.app.goo.gl/bHcMngLY96t1p9tj6",
+          image: null,
+          imageAlt: null
+        }
+      ]
     }
   ]
 };

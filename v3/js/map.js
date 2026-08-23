@@ -9,10 +9,10 @@
    requested straight from the browser rather than proxied or cached.
 
    Nothing here invents a position. Markers are drawn only for stores
-   that carry real coordinates in data/locations.js. A market with no
-   published store address gets no pin at all — it is represented in the
-   directory in words, and only its country-level view coordinate is used
-   to frame the opening world view, never to place a marker. */
+   that carry real coordinates in data/locations.js — every one of which
+   was read from that store's own published listing, never geocoded from
+   a city name. A store without a coordinate would still be listed in the
+   directory; it simply would not get a pin. */
 
 (function () {
   "use strict";
@@ -165,9 +165,8 @@
   map.on("zoomend", applyZoomLayer);
 
   /* ------------------------------------------------------ WORLD VIEW
-     Frames every market at once — including Indonesia and Pakistan,
-     which are in the frame via their country view coordinate even
-     though they carry no marker. */
+     fitBounds over every store, so all five markets are in frame at
+     once without a hard-coded centre or zoom. */
   function worldBounds() {
     var pts = mappable.map(function (s) { return [s.latitude, s.longitude]; });
     markets.forEach(function (m) {
@@ -344,15 +343,25 @@
         wrap.appendChild(pending);
       }
 
-      if (m.siteUrl) {
+      if (m.siteUrl || m.instagram) {
         var links = document.createElement("div");
         links.className = "dir-links";
-        var a = document.createElement("a");
-        a.href = m.siteUrl;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = m.siteLabel || m.country;
-        links.appendChild(a);
+        if (m.siteUrl) {
+          var a = document.createElement("a");
+          a.href = m.siteUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = m.siteLabel || m.country;
+          links.appendChild(a);
+        }
+        if (m.instagram) {
+          var ig = document.createElement("a");
+          ig.href = m.instagram;
+          ig.target = "_blank";
+          ig.rel = "noopener";
+          ig.textContent = "Instagram";
+          links.appendChild(ig);
+        }
         wrap.appendChild(links);
       }
 

@@ -1180,3 +1180,294 @@ section.band-close { padding-block: var(--space-4); }
 /* ================================================== UTIL */
 [hidden] { display: none !important; }
 .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* ==================================================================
+   HERO — PRODUCT
+   A photographic ground with the real product cut-out standing in
+   front of it. The cut-outs are the brand's own product photography;
+   nothing here is re-rendered or reshaped, only scaled. The ground is
+   darkened under the text so the copy and the lockup stay legible
+   without a flat black box.
+   ================================================================== */
+.hero-product { color: var(--on-scrim); }
+.hero-product .hero-media img { animation: none; transform: none; object-position: 50% 55%; }
+.hero-product::after {
+  background:
+    linear-gradient(100deg, rgba(var(--scrim-rgb),0.88) 0%, rgba(var(--scrim-rgb),0.62) 42%, rgba(var(--scrim-rgb),0.18) 72%, rgba(var(--scrim-rgb),0.42) 100%),
+    linear-gradient(180deg, rgba(var(--scrim-rgb),0.5) 0%, rgba(var(--scrim-rgb),0) 30%);
+}
+.hero-product .hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+.hero-copy { position: relative; z-index: 2; }
+.hero-product h1 { color: var(--on-scrim); max-width: 13ch; }
+.hero-product .lede { color: rgba(var(--on-scrim-rgb), 0.92); max-width: 34ch; }
+
+/* The cup. Sized in viewport units so it stays a real object rather
+   than a thumbnail, and given a soft contact shadow so it sits in the
+   scene instead of floating like a sticker. */
+.hero-cup {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  align-self: end;
+  width: min(340px, 78%);
+  margin-bottom: calc(-1 * var(--space-3));
+  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.55));
+  animation: cup-rise var(--dur-slow) var(--ease-editorial) both;
+}
+.hero-cup img { width: 100%; height: auto; }
+@keyframes cup-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-cup { animation: none; } }
+
+@media (max-width: 860px) {
+  .hero-product .hero-content {
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding-bottom: var(--space-4);
+  }
+  /* On a narrow screen the cup sits behind the copy rather than
+     shrinking to a thumbnail beside it. */
+  .hero-cup {
+    position: absolute;
+    right: -6%;
+    bottom: 0;
+    width: min(300px, 58vw);
+    margin: 0;
+    z-index: 1;
+    opacity: 0.92;
+  }
+  .hero-product h1, .hero-product .lede { max-width: 11ch; }
+  .hero-product .lede { max-width: 24ch; }
+}
+
+/* ==================================================================
+   HOW IT WORKS — the customization, shown rather than described.
+
+   Four steps that the customer actually walks through at the counter,
+   printed on the brand's own A5 menu: Matcha, Flavor, Base, Topping.
+   Deliberately not four cards with four icons and a big 01/02/03: the
+   cup itself is the visual, it changes as the steps advance, and a
+   highlight moves to the part of the drink each step is about.
+   ================================================================== */
+/* This is the one dark passage on the home page. It is dark on purpose:
+   the cut-out cups are lit product photography and they only read as
+   objects against a dark ground, and the page needs somewhere the
+   rhythm changes rather than another band of paper. */
+.build { position: relative; overflow: hidden; background: var(--inverse-bg); color: var(--inverse-fg); padding-bottom: var(--space-4); }
+.build-ground {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+}
+.build-ground::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, var(--inverse-bg) 0%, rgba(var(--inverse-bg-rgb),0.55) 22%, rgba(var(--inverse-bg-rgb),0.55) 78%, var(--inverse-bg) 100%),
+    linear-gradient(90deg, rgba(var(--inverse-bg-rgb),0.8) 0%, rgba(var(--inverse-bg-rgb),0.25) 55%, rgba(var(--inverse-bg-rgb),0.75) 100%);
+}
+.build > .container { position: relative; z-index: 1; }
+.build h2, .build .h-major { color: var(--inverse-fg); }
+.build .lede, .build p { color: rgba(var(--inverse-fg-rgb), 0.82); }
+.build .link-arrow { color: var(--inverse-fg); border-color: rgba(var(--inverse-fg-rgb), 0.4); }
+.build .link-arrow:hover { border-color: var(--inverse-fg); }
+
+.build-head { max-width: 30ch; margin-bottom: var(--space-4); }
+
+.build-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(var(--space-3), 5vw, var(--space-6));
+  align-items: start;
+}
+@media (max-width: 860px) { .build-layout { grid-template-columns: 1fr; gap: var(--space-3); } }
+
+/* The cup stays put while the steps scroll past it. */
+.build-stage {
+  position: sticky;
+  top: calc(var(--nav-h-shrink) + var(--space-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(60vh, 460px);
+}
+@media (max-width: 860px) {
+  .build-stage {
+    position: sticky;
+    top: calc(var(--nav-h-shrink) + var(--space-1));
+    min-height: 44vh;
+    z-index: 2;
+    /* a soft plate so the steps scrolling underneath stay readable */
+    background: linear-gradient(180deg, var(--inverse-bg) 58%, rgba(var(--inverse-bg-rgb),0) 100%);
+    padding-bottom: var(--space-2);
+  }
+}
+
+/* Sized by HEIGHT, so the cup can never grow taller than the sticky
+   stage and get clipped by the viewport. */
+.build-cup { position: relative; height: min(48vh, 420px); }
+.build-cup img {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
+  transition: opacity var(--dur-med) var(--ease-editorial);
+}
+/* Two stacked cups cross-fade, so the flavour appearing in the base of
+   the drink is the thing you see change. */
+.build-cup img.is-out { position: absolute; left: 0; top: 0; opacity: 0; }
+
+/* The moving highlight: a ring that travels to the part of the cup the
+   current step is about — lid, body, base. */
+.build-focus {
+  position: absolute;
+  left: 50%;
+  width: 92%;
+  transform: translateX(-50%);
+  border: 1.5px solid rgba(var(--inverse-fg-rgb), 0.9);
+  background: rgba(var(--inverse-fg-rgb), 0.10);
+  border-radius: 999px;
+  opacity: 1;
+  box-shadow: 0 0 22px rgba(0,0,0,0.35);
+  transition: top var(--dur-med) var(--ease-editorial), height var(--dur-med) var(--ease-editorial), opacity var(--dur-fast) linear;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .build-focus { transition: none; } }
+
+.build-steps { display: flex; flex-direction: column; }
+.build-step {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) 0;
+  border: none;
+  border-top: 1px solid rgba(var(--inverse-fg-rgb), 0.18);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity var(--dur-med) var(--ease-editorial);
+}
+.build-step:last-child { border-bottom: 1px solid rgba(var(--inverse-fg-rgb), 0.18); }
+.build-step.is-active { opacity: 1; }
+.build-step .step-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+.build-step .step-opts {
+  display: block;
+  font-size: var(--fs-small);
+  color: rgba(var(--inverse-fg-rgb), 0.86);
+  max-width: 42ch;
+}
+.build-step .step-note {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-caption);
+  color: rgba(var(--inverse-fg-rgb), 0.55);
+}
+.build-outro { margin-top: var(--space-4); }
+@media (max-width: 860px) {
+  .build-step { padding: var(--space-4) 0; opacity: 0.5; }
+  .build-step .step-opts { max-width: none; }
+}
+
+/* ==================================================================
+   FLAVOUR LINEUP
+   Ten real flavours from the brand's own menu. Not an equal ten-up
+   product grid: one is set large as the reference cup, the rest run
+   smaller on an alternating baseline so the row reads as a shelf
+   rather than a catalogue page.
+   ================================================================== */
+.lineup-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: clamp(var(--space-3), 4vw, var(--space-5));
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+@media (max-width: 760px) { .lineup-lead { grid-template-columns: 1fr; } }
+.lineup-hero-cup { justify-self: center; width: min(230px, 60%); }
+.lineup-hero-cup img { width: 100%; filter: drop-shadow(0 24px 32px rgba(var(--scrim-rgb), 0.26)); }
+
+.lineup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3) 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.lineup-item {
+  flex: 0 0 auto;
+  width: calc(100% / 9 - 0.4rem);
+  min-width: 78px;
+  text-align: center;
+}
+/* Alternating baseline: the shelf is not a ruler. */
+.lineup-item:nth-child(even) { transform: translateY(clamp(10px, 1.6vw, 22px)); }
+.lineup-item img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(var(--scrim-rgb), 0.18));
+  transition: transform var(--dur-med) var(--ease-editorial);
+}
+@media (hover: hover) { .lineup-item:hover img { transform: translateY(-6px); } }
+.lineup-item .flavour {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+@media (max-width: 900px) {
+  .lineup { justify-content: flex-start; gap: var(--space-3) var(--space-2); }
+  .lineup-item { width: calc(100% / 5 - 0.8rem); }
+}
+@media (max-width: 520px) {
+  .lineup-item { width: calc(100% / 3 - 0.7rem); min-width: 0; }
+}
+
+/* Also on the counter — sweets and tins, told in one quiet row. */
+.counter-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 760px) { .counter-row { grid-template-columns: 1fr; gap: var(--space-4); } }
+.counter-row img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-s); margin-bottom: var(--space-2); }
+.counter-row h3 { margin-bottom: 0.3rem; }
+.counter-row p { font-size: var(--fs-small); margin: 0; }
+
+/* The four steps restated on the Franchise page as a business fact
+   rather than a customer journey — same content, different job, no
+   duplicated markup. */
+.concept-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--ink);
+}
+.concept-chain span { white-space: nowrap; }
+.concept-chain i { font-style: normal; color: var(--ink-faint); }

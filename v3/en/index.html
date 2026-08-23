@@ -38,7 +38,7 @@
       <ul class="nav-links">
         <li><a href="index.html#matcha">Our Matcha</a></li>
         <li><a href="locations.html">Locations</a></li>
-        <li><a href="index.html#about" aria-current="page">About</a></li>
+        <li><a href="index.html#about">About</a></li>
         <li><a href="franchise.html">Franchise</a></li>
       </ul>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
@@ -59,7 +59,7 @@
   <nav class="mobile-nav-links" aria-label="Mobile">
     <a href="index.html#matcha">Our Matcha</a>
     <a href="locations.html">Locations</a>
-    <a href="index.html#about" aria-current="page">About</a>
+    <a href="index.html#about">About</a>
     <a href="franchise.html">Franchise</a>
   </nav>
   <button class="mobile-nav-theme" type="button" data-theme-toggle aria-pressed="false">
@@ -73,18 +73,26 @@
 
 <main id="main">
 
-  <section class="hero">
+  <!-- ============================================= HERO
+       Photographic ground (Kaminarimon at dusk — the Tokyo store is on
+       Kaminarimon) with the brand's own product cut-out standing in
+       front of it. The cut-out is used at scale only; it is not
+       reshaped, recoloured or re-rendered. -->
+  <section class="hero hero-product">
     <div class="hero-media">
-      <img src="../assets/images/store/storefront-evening-customers.jpg" alt="Four guests standing under the illuminated MATCHA TIMES sign at a store entrance at night." width="2400" height="3200">
+      <img src="../assets/menu/bg-asakusa-1.webp" alt="" role="presentation" width="1800" height="1013">
     </div>
     <div class="container hero-content">
-      <h1>Matcha, made for every day.</h1>
-      <p class="lede">Rooted in Japan. Made to be enjoyed everywhere.</p>
-      <!-- One primary action, one restrained text link. The same
-           decision at every width — no stacked full-width pills. -->
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-on-dark" href="locations.html">Find a store</a>
-        <a class="link-arrow btn-on-dark" href="#about">What we're about<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="hero-copy">
+        <h1>Matcha, made for every day.</h1>
+        <p class="lede">Choose the matcha, the flavour, the base and the topping. Then it's yours.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-on-dark" href="#how">See how it works</a>
+          <a class="link-arrow btn-on-dark" href="locations.html">Find a store<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-cup">
+        <img src="../assets/menu/product-pure-matcha-lg.webp" alt="A MATCHA TIMES iced matcha in a branded clear cup, a mini taiyaki resting on the domed lid." width="746" height="1500" fetchpriority="high">
       </div>
     </div>
     <span class="scroll-indicator" aria-hidden="true">
@@ -93,8 +101,8 @@
   </section>
 
   <!-- ============================================= BRAND — the thinking.
-       Sourcing belongs to Our Matcha, and one short line belongs to the
-       footer. It used to appear in all three. -->
+       Sourcing belongs to What We Serve, and one short line belongs to
+       the footer. It used to appear in all three. -->
   <section class="band" id="about">
     <div class="container">
       <h2 class="measure-wide">Tradition on the inside. Freedom on the outside.</h2>
@@ -104,7 +112,7 @@
       <div class="pillars-notes reveal-stagger">
         <div>
           <h3>Built to be shared</h3>
-          <p>Matcha taiyaki and matcha soft serve sit next to the lattes — a menu made for a table, not just a cup in hand.</p>
+          <p>Matcha taiyaki and matcha sweets sit next to the drinks — a menu made for a table, not just a cup in hand.</p>
         </div>
         <div>
           <h3>An everyday price</h3>
@@ -114,54 +122,118 @@
     </div>
   </section>
 
-  <!-- ============================================= OUR MATCHA — the product. -->
+  <!-- ============================================= HOW IT WORKS
+       The four choices printed on the brand's own A5 menu, and the
+       real options behind each one, taken from the MATCHA TIMES Japan
+       site's published menu. Nothing here is invented.
+       Not four cards with four icons: the cup is the visual, it changes
+       as the steps advance, and a ring travels to the part of the drink
+       each step is about. -->
+  <section class="band build" id="how" data-build>
+    <div class="build-ground" style="background-image:url('../assets/menu/bg-asakusa-5.webp');" aria-hidden="true"></div>
+    <div class="container">
+      <div class="build-head reveal-up">
+        <h2>Four choices. Then it's your cup.</h2>
+        <p class="lede">Nobody hands you a fixed drink. You build it at the counter, in the order below.</p>
+      </div>
+
+      <div class="build-layout">
+        <div class="build-stage">
+          <div class="build-cup">
+            <img data-build-cup-a src="../assets/menu/product-pure-matcha.webp" alt="A MATCHA TIMES iced matcha with a mini taiyaki on the lid, the drink changing as each choice is made." width="378" height="760">
+            <img data-build-cup-b class="is-out" src="../assets/menu/product-pure-matcha.webp" alt="" role="presentation" width="373" height="760">
+            <span class="build-focus" data-build-focus style="top:52%;height:20%;" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="build-steps">
+          <button class="build-step is-active" type="button" data-build-step
+                  data-cup="../assets/menu/product-pure-matcha.webp"
+                  data-cup-alt="A MATCHA TIMES iced matcha with milk and no added flavour."
+                  data-focus-top="52%" data-focus-height="20%">
+            <span class="step-name">Choose your matcha</span>
+            <span class="step-opts">100% Japanese matcha, whisked to order.</span>
+            <span class="step-note">Selected with over a century of tea-making expertise.</span>
+          </button>
+
+          <button class="build-step" type="button" data-build-step
+                  data-cup="../assets/menu/product-strawberry.webp"
+                  data-cup-alt="A MATCHA TIMES iced matcha with a red strawberry layer in the base of the cup."
+                  data-focus-top="88%" data-focus-height="12%">
+            <span class="step-name">Choose your flavour</span>
+            <span class="step-opts">Pure, Strawberry, Mango, Grape, Peach, Melon, Cherry, Yuzu, Coconut or Ginger.</span>
+            <span class="step-note">The flavour goes in at the bottom — you can see which one you ordered.</span>
+          </button>
+
+          <button class="build-step" type="button" data-build-step
+                  data-cup="../assets/menu/product-strawberry.webp"
+                  data-cup-alt="A MATCHA TIMES iced matcha, the milk band visible between the matcha and the flavour."
+                  data-focus-top="75%" data-focus-height="13%">
+            <span class="step-name">Choose your base</span>
+            <span class="step-opts">Mineral water, soda water, Hokkaido milk or oat milk.</span>
+            <span class="step-note">The base decides whether it lands light or rich.</span>
+          </button>
+
+          <button class="build-step" type="button" data-build-step
+                  data-cup="../assets/menu/product-strawberry.webp"
+                  data-cup-alt="A MATCHA TIMES iced matcha with a mini taiyaki resting on the domed lid."
+                  data-focus-top="20%" data-focus-height="21%">
+            <span class="step-name">Choose your topping</span>
+            <span class="step-opts">Milk cream float, Hokkaido anko red bean or warabi mochi — and a mini taiyaki on the lid.</span>
+            <span class="step-note">The taiyaki is the part people photograph.</span>
+          </button>
+
+          <div class="build-outro">
+            <a class="link-arrow" href="#matcha">See the whole line-up<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= WHAT WE SERVE
+       Ten flavours, exactly as named on the brand's own A5 menu. Not an
+       equal ten-up product grid: one cup is set large as the reference,
+       the rest run smaller on an alternating baseline. -->
   <section class="band band-dim" id="matcha">
     <div class="container">
-      <div class="split reveal-up">
-        <div class="split-media">
-          <img src="../assets/images/live/ceremonial-tins-label-detail.jpg" alt="Two MATCHA TIMES ceremonial matcha tins in deep green and gold, labelled Shizuoka and Uji." loading="lazy">
+      <div class="lineup-lead reveal-up">
+        <div class="lineup-hero-cup">
+          <img src="../assets/menu/product-pure-matcha.webp" alt="Pure: a MATCHA TIMES iced matcha with milk and no added flavour, a mini taiyaki on the lid." width="378" height="760" loading="lazy">
         </div>
-        <div class="split-text">
-          <h2>One leaf, chosen by region.</h2>
-          <p class="lede">Shizuoka and Uji are not interchangeable. We choose by region for aroma, umami and depth, and sell the tins under their own names rather than blending them into one house matcha.</p>
-          <p>The same leaf goes into the drinks, the sweets and the tin you take home — there is no second-grade matcha behind the counter.</p>
+        <div>
+          <h2>Ten ways to have it.</h2>
+          <p class="lede">Pure is the one to start with — matcha and milk, and nothing hiding behind them. The other nine are the same drink with a fruit going in underneath.</p>
         </div>
       </div>
 
-      <div class="section-head reveal-up" style="margin-top:var(--space-5);margin-bottom:var(--space-3);">
-        <div><h3>A few things to start with</h3></div>
-      </div>
-      <div class="hscroll-wrap reveal-up">
-        <div class="hscroll-controls">
-          <button class="hscroll-btn" type="button" data-hscroll="prev" aria-label="Scroll left">‹</button>
-          <button class="hscroll-btn" type="button" data-hscroll="next" aria-label="Scroll right">›</button>
+      <ul class="lineup reveal-stagger">
+        <li class="lineup-item"><img src="../assets/menu/product-strawberry.webp" alt="Strawberry: a MATCHA TIMES iced matcha over a red strawberry layer." width="373" height="760" loading="lazy"><span class="flavour">Strawberry</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-mango.webp" alt="Mango: a MATCHA TIMES iced matcha over a golden mango layer." width="375" height="760" loading="lazy"><span class="flavour">Mango</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-grape.webp" alt="Grape: a MATCHA TIMES iced matcha over a deep purple grape layer." width="377" height="760" loading="lazy"><span class="flavour">Grape</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-peach.webp" alt="Peach: a MATCHA TIMES iced matcha over a soft pink peach layer." width="374" height="760" loading="lazy"><span class="flavour">Peach</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-melon.webp" alt="Melon: a MATCHA TIMES iced matcha over a pale green melon layer." width="372" height="760" loading="lazy"><span class="flavour">Melon</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-cherry.webp" alt="Cherry: a MATCHA TIMES iced matcha over a deep red cherry layer." width="373" height="760" loading="lazy"><span class="flavour">Cherry</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-yuzu.webp" alt="Yuzu: a MATCHA TIMES iced matcha over a bright yellow yuzu layer." width="374" height="760" loading="lazy"><span class="flavour">Yuzu</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-coco.webp" alt="Coconut: a MATCHA TIMES iced matcha over a pale coconut layer." width="374" height="760" loading="lazy"><span class="flavour">Coconut</span></li>
+        <li class="lineup-item"><img src="../assets/menu/product-ginger.webp" alt="Ginger: a MATCHA TIMES iced matcha over a warm yellow ginger layer." width="375" height="760" loading="lazy"><span class="flavour">Ginger</span></li>
+      </ul>
+
+      <div class="counter-row reveal-stagger">
+        <div>
+          <img src="../assets/images/live/storefront-glass-signage.jpg" alt="A close-up of freshly pressed taiyaki, fish-shaped and golden." loading="lazy">
+          <h3>10p Deme Taiyaki</h3>
+          <p>The mini taiyaki that sits on the lid, sold by the box as well.</p>
         </div>
-        <div class="hscroll" tabindex="0" role="group" aria-label="A few things to start with — scroll horizontally">
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/live/tote-bags-product.jpg" alt="Close-up of a MATCHA TIMES cup, the brand emblem printed on the side, matcha settling over milk." loading="lazy"></div>
-            <h3>Matcha Latte</h3>
-            <p>Aromatic matcha and milk, balanced rather than sweetened into submission.</p>
-          </div>
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/live/storefront-glass-signage.jpg" alt="Close-up of freshly pressed taiyaki, fish-shaped and golden." loading="lazy"></div>
-            <h3>Matcha Taiyaki</h3>
-            <p>Crisp outside, matcha cream inside. Also the thing that sits on top of the drinks.</p>
-          </div>
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/live/two-drinks-taiyaki-topper.jpg" alt="A bowl of finely shaved matcha ice topped with two white dango and a spoon of red bean." loading="lazy"></div>
-            <h3>Sweets, too</h3>
-            <p>Shaved matcha ice with dango and red bean — the counter is not only drinks.</p>
-          </div>
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/store/retail-shelf-matcha-goods.jpg" alt="A store shelf of MATCHA TIMES matcha tins, tote bags, caps and gift items." loading="lazy"></div>
-            <h3>Take a tin home</h3>
-            <p>The same ceremonial matcha we serve, plus whisks, bowls and gift sets.</p>
-          </div>
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/franchise/photo-library/IMG_1788.jpg" alt="Three MATCHA TIMES staff in green aprons and caps behind a compact store counter." loading="lazy"></div>
-            <h3>Made in the moment</h3>
-            <p>Measured, whisked and handed over fresh, at a counter small enough to watch.</p>
-          </div>
+        <div>
+          <img src="../assets/images/live/two-drinks-taiyaki-topper.jpg" alt="A bowl of finely shaved matcha ice topped with two white dango and a spoonful of red bean." loading="lazy">
+          <h3>Sweets from the counter</h3>
+          <p>Matcha over ice, over soft serve, with dango and red bean.</p>
+        </div>
+        <div>
+          <img src="../assets/images/live/ceremonial-tins-label-detail.jpg" alt="Two MATCHA TIMES ceremonial matcha tins in deep green and gold, labelled Shizuoka and Uji." loading="lazy">
+          <h3>Take a tin home</h3>
+          <p>Ceremonial matcha tins, whisks, bowls and gift sets, sold at the counter.</p>
         </div>
       </div>
     </div>
@@ -194,7 +266,7 @@
       <div class="flow-bleed-text offset-right">
         <div>
           <h2>From one Tokyo counter to <span data-mt-markets-word>five</span> countries.</h2>
-          <p><span data-mt-stores-word>Eight</span> stores listed across <span data-mt-cities-word>four</span> cities, and <span data-mt-pending-word>two</span> further markets whose store addresses are still to be published. All of them serve the same matcha.</p>
+          <p><span data-mt-stores-word>Fourteen</span> stores across <span data-mt-cities-word>seven</span> cities, from a counter in Asakusa to a service area on the Lahore–Islamabad motorway. All of them serve the same matcha.</p>
           <p style="margin-top:var(--space-3);">
             <a class="link-arrow" href="locations.html">Explore worldwide locations<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </p>
@@ -329,5 +401,6 @@
 <script src="../data/locations.js"></script>
 <script src="../js/main.js"></script>
 <script src="../js/counts.js"></script>
+<script src="../js/build.js"></script>
 </body>
 </html>
