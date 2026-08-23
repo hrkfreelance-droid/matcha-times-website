@@ -123,6 +123,17 @@
   --nav-h-shrink: 68px;
 }
 
+/* Narrow screens: the mark steps down, but only as far as the descriptor
+   line can still be read. Verified on screen at 34px, not assumed. */
+@media (max-width: 520px) {
+  :root {
+    --logo-h: 34px;
+    --logo-h-shrink: 29px;
+    --nav-h: 76px;
+    --nav-h-shrink: 62px;
+  }
+}
+
 /* =========================================================================
    MATCHA MODE — the same brand green, promoted from ink to ground.
 

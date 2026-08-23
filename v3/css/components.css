@@ -802,7 +802,7 @@ section.band-close { padding-block: var(--space-4); }
    concrete item runs as a lead (paired with real store photography where
    there is one), the rest follow as a plain list on hairlines — no card,
    no icon, no badge. */
-.benefit-group { margin-top: var(--space-6); }
+.benefit-group { margin-top: var(--space-5); }
 .benefit-group:first-of-type { margin-top: var(--space-4); }
 .benefit-group-name {
   font-size: var(--fs-small);
@@ -825,7 +825,7 @@ section.band-close { padding-block: var(--space-4); }
 @media (max-width: 760px) { .benefit-lead, .benefit-lead.wide-media { grid-template-columns: 1fr; gap: var(--space-2); } }
 .benefit-lead-media { border-radius: var(--radius-m); overflow: hidden; }
 .benefit-lead-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.benefit-lead-media.tall img { aspect-ratio: 3/4; }
+.benefit-lead-media.tall img { aspect-ratio: 3/4; max-height: 460px; }
 .benefit-lead .h-major-sm { margin-bottom: 0.5rem; }
 .benefit-lead p { font-size: var(--fs-lede); color: var(--ink-soft); margin-bottom: 0; }
 
