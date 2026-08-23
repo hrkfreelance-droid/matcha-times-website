@@ -236,9 +236,12 @@
       lbNext.hidden = single;
     }
 
-    function open(set, index) {
+    function open(set, index, trigger) {
       activeSet = set;
-      lastFocused = document.activeElement;
+      /* Remember the thumbnail itself rather than document.activeElement:
+         a pointer click does not always move focus to the button, and
+         focus has to come back to the exact thumbnail on close. */
+      lastFocused = trigger || document.activeElement;
       show(index);
       isOpen = true;
       lightbox.classList.add("is-open");
@@ -264,7 +267,7 @@
           /* Only the items currently on screen are navigable — a hidden
              "view more" item should not appear in prev/next. */
           var visible = items.filter(function (it) { return !it.hidden; });
-          open(visible, visible.indexOf(el));
+          open(visible, visible.indexOf(el), el);
         });
       });
       /* "View more" expansion. */

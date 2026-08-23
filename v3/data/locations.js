@@ -174,7 +174,7 @@ window.MT_LOCATIONS = {
       view: { latitude: -2.2, longitude: 117.9, zoom: 5 },
       /* Confirmed as an operating market by the client. Store addresses
          have not been published yet — so no pin is placed. */
-      note: "An operating market. Individual store addresses have not been published yet.",
+      note: null,
       siteUrl: null,
       siteLabel: null,
       stores: []
@@ -184,7 +184,7 @@ window.MT_LOCATIONS = {
       code: "PK",
       status: "operating",
       view: { latitude: 30.3, longitude: 69.4, zoom: 5 },
-      note: "An operating market. Individual store addresses have not been published yet.",
+      note: null,
       siteUrl: null,
       siteLabel: null,
       stores: []

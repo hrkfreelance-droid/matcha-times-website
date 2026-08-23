@@ -36,13 +36,16 @@
     });
   });
 
-  /* Sentence-case variant, for a word that opens a sentence. */
-  document.querySelectorAll("[data-mt-stores-word]").forEach(function (el) {
-    var t = el.textContent;
-    /* only capitalise where the span genuinely starts the sentence */
+  /* Capitalise a number-word only where it genuinely opens a sentence,
+     so "five countries" mid-sentence and "Five countries." at the start
+     of one both come out right. */
+  document.querySelectorAll("[data-mt-markets-word], [data-mt-stores-word], [data-mt-cities-word], [data-mt-pending-word], [data-mt-mapped-word]").forEach(function (el) {
     var prev = el.previousSibling;
-    var startsSentence = !prev || /(^|[.!?])\s*$/.test(prev.textContent || "");
-    if (startsSentence) el.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    var before = prev ? (prev.textContent || "") : "";
+    if (!prev || /(^|[.!?:])\s*$/.test(before)) {
+      var t = el.textContent;
+      el.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    }
   });
 
   /* The names of the markets whose store addresses are not published

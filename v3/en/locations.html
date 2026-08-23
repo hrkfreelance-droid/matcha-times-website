@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{if(localStorage.getItem("mt-theme")==="matcha")document.documentElement.setAttribute("data-theme","matcha");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations — MATCHA TIMES</title>
+<meta name="description" content="Where to find MATCHA TIMES: stores in Tokyo, Phnom Penh, Siem Reap and Bangkok, plus operating markets in Indonesia and Pakistan.">
+<link rel="canonical" href="https://matcha-times.com/v3/en/locations.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Locations — MATCHA TIMES">
+<meta property="og:description" content="Every MATCHA TIMES market, city and store, on one map.">
+<meta property="og:image" content="../assets/franchise/photo-library/1B21B130-B932-49FD-A61A-0DFA2C7A0F31.jpg">
+<meta property="og:url" content="https://matcha-times.com/v3/en/locations.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/brand/mt-emblem-dark.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Leaflet is vendored locally: no CDN, no API key, no billing. -->
+<link rel="stylesheet" href="../js/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-site-header>
+  <div class="container">
+    <a class="brand-mark" href="index.html" aria-label="MATCHA TIMES — home">
+      <img src="../assets/img/brand/mt-horizontal-dark.svg" alt="MATCHA TIMES">
+    </a>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html#matcha">Our Matcha</a></li>
+        <li><a href="locations.html" aria-current="page">Locations</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-dot" aria-hidden="true"></span>Matcha mode
+      </button>
+      <button class="hamburger" type="button" data-hamburger aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
+  <div class="mobile-nav-top">
+    <span class="brand-mark"><img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES"></span>
+    <button class="mobile-nav-close" type="button" data-mobile-nav-close aria-label="Close menu"></button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile">
+    <a href="index.html#matcha">Our Matcha</a>
+    <a href="locations.html" aria-current="page">Locations</a>
+    <a href="index.html#about">About</a>
+    <a href="franchise.html">Franchise</a>
+  </nav>
+  <button class="mobile-nav-theme" type="button" data-theme-toggle aria-pressed="false">
+    Matcha mode <span class="theme-state" data-theme-state>Off</span>
+  </button>
+  <div class="mobile-nav-foot">
+    <a href="mailto:info@matcha-times.com">Contact</a>
+    <a href="https://instagram.com/matchatimes.jp" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="locations-hero">
+    <div class="container">
+      <h1 class="reveal-up">Where the matcha is.</h1>
+      <p class="lede reveal-up">Every MATCHA TIMES market, city and store. Where a store's address has been published we have pinned it; where it hasn't, we say so rather than guess.</p>
+      <!-- Counted from data/locations.js, never typed in by hand. -->
+      <div class="locations-count reveal-up">
+        <span><b data-mt-markets>5</b> countries</span>
+        <span><b data-mt-stores>8</b> stores listed</span>
+        <span><b data-mt-cities>4</b> cities</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-close">
+    <div class="container">
+      <div class="locations-layout">
+
+        <div class="map-frame reveal-fade">
+          <div id="mt-map" role="application" aria-label="Map of MATCHA TIMES store locations"></div>
+        </div>
+
+        <div>
+          <p class="visually-hidden" data-map-live role="status" aria-live="polite"></p>
+          <div class="country-filter" data-country-filter role="group" aria-label="Filter by country"></div>
+          <div class="directory" data-directory>
+            <!-- Rendered from data/locations.js. Everything the map shows
+                 is reachable here without touching the map. -->
+            <noscript>
+              <p>MATCHA TIMES operates in Japan, Cambodia, Thailand, Indonesia and Pakistan.
+              For store addresses, email <a href="mailto:info@matcha-times.com">info@matcha-times.com</a>.</p>
+            </noscript>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- One store has a site of its own; the rest are reached through
+       their country sites in the directory above. -->
+  <section class="band">
+    <div class="container">
+      <div class="flow-offset reveal-up">
+        <div class="flow-offset-media tall">
+          <img src="../assets/franchise/photo-library/1B21B130-B932-49FD-A61A-0DFA2C7A0F31.jpg" alt="The warm, lantern-lit seating area of the MATCHA TIMES store in Asakusa, Tokyo." loading="lazy">
+        </div>
+        <div class="flow-offset-text">
+          <h2 class="h-major-sm">Asakusa, Tokyo.</h2>
+          <p>The Tokyo store has its own site, with hours, the full menu and delivery. Every photograph on the rest of this site was taken here or at one of the counters on the map.</p>
+          <p style="margin-top:var(--space-2);">
+            <a class="link-arrow" href="https://matcha-times-japan-asakusa.netlify.app/" target="_blank" rel="noopener">Visit the Asakusa store site<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-close" style="padding-bottom:var(--space-6);">
+    <div class="container">
+      <div class="flow-quiet reveal-up">
+        <p>Opening a MATCHA TIMES in a market that isn't on this map yet is the franchise conversation.</p>
+        <div class="hero-actions" style="margin-top:var(--space-3);">
+          <a class="link-arrow" href="franchise.html">The franchise, in full<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES">
+        <p>Japanese matcha, served daily in <span data-mt-markets-word>five</span> countries.</p>
+        <img class="footer-tagline-mark" src="../assets/img/brand/mt-script-white.svg" alt="Thank you so matcha!">
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#matcha">Our Matcha</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Business</h4>
+        <ul>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; partnership</a></li>
+          <li><a href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener">Franchise PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>
+          MATCHA TIMES Co., Ltd.<br>
+          2-4-11 Honcho, Nakano-ku,<br>
+          Tokyo 164-0012, Japan<br>
+          <a href="mailto:info@matcha-times.com">info@matcha-times.com</a><br>
+          <a href="https://instagram.com/matchatimes.jp" target="_blank" rel="noopener">Instagram</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MATCHA TIMES Co., Ltd.</span>
+      <span>Design v3</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/vendor/leaflet/leaflet.js"></script>
+<script src="../data/locations.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/counts.js"></script>
+<script src="../js/map.js"></script>
+</body>
+</html>
