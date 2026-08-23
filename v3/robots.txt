@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matcha-times.com/v3/sitemap.xml

@@ -1,0 +1,74 @@
+/*
+  MATCHA TIMES — v3 Design Tokens
+  Brand green carried forward from the established palette
+  (css/tokens.css on main: --mt-ink #042615). Off-white paper,
+  no added accent colors, per the redesign brief.
+*/
+
+:root {
+  /* ---- Core brand ---- */
+  --ink: #042615;              /* brand deep matcha green */
+  --ink-soft: #123826;         /* secondary ink, softened */
+  --ink-faint: #3f5a4c;        /* tertiary text on paper */
+  --paper: #faf7f0;            /* warm off-white */
+  --paper-dim: #f1ece0;        /* section alternation */
+  --cream: #fffdf8;
+  --white: #ffffff;
+
+  /* ---- Line & structure ---- */
+  --line: rgba(4, 38, 21, 0.14);
+  --line-strong: rgba(4, 38, 21, 0.30);
+  --shadow-soft: 0 24px 64px rgba(4, 38, 21, 0.14);
+  --shadow-hard: 0 12px 28px rgba(4, 38, 21, 0.22);
+
+  /* ---- Type ----
+     Display: Fraunces (variable-optical-size editorial serif with real
+     character — soft ink-trap detailing, not a thin luxury serif).
+     Body/UI: Inter (clean contemporary grotesk, high legibility at UI sizes).
+     Chosen over Zen Old Mincho + Zen Kaku Gothic New: this is an English-only
+     global lifestyle site, not a JP-market page, so a font pairing selected
+     for "looks Japanese" was the wrong signal — Fraunces + Inter reads as
+     premium editorial food/lifestyle brand, matching the Assembly Specialty
+     Coffee reference's confident, contemporary tone. See v3/NOTES.md for the
+     full comparison against Instrument Serif + General Sans and Newsreader
+     + Work Sans. */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+
+  --fs-hero: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h1: clamp(2.1rem, 4.4vw, 3.6rem);
+  --fs-h2: clamp(1.7rem, 3vw, 2.6rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --fs-lede: clamp(1.05rem, 1.6vw, 1.3rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8rem;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.7;
+
+  /* ---- Rhythm ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 2.75rem;
+  --space-5: 4.5rem;
+  --space-6: 7.5rem;
+  --space-7: 10rem;
+
+  --container-max: 1280px;
+  --container-narrow: 760px;
+  --container-pad: clamp(1.25rem, 4.5vw, 3.5rem);
+
+  --radius-s: 2px;
+  --radius-m: 4px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 420ms;
+  --dur-slow: 900ms;
+
+  --nav-h: 84px;
+  --nav-h-shrink: 62px;
+}
