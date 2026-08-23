@@ -1215,12 +1215,51 @@ section.band-close { padding-block: var(--space-4); }
   z-index: 2;
   justify-self: center;
   align-self: end;
-  width: min(340px, 78%);
+  width: min(330px, 76%);
   margin-bottom: calc(-1 * var(--space-3));
-  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.55));
+  /* One contact shadow for the whole object, so the cap does not get a
+     second shadow of its own and read as a separate sticker. */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
   animation: cup-rise var(--dur-slow) var(--ease-editorial) both;
 }
-.hero-cup img { width: 100%; height: auto; }
+/* A soft darkening behind the cup so it separates from the brighter
+   grounds (the tea field, the Fuji sunrise) without a glow on the
+   product itself. */
+.hero-cup::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 175%; height: 92%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(var(--scrim-rgb), 0.55), rgba(var(--scrim-rgb), 0) 72%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-product-base { width: 100%; height: auto; display: block; position: relative; }
+
+/* The clear dome, cut out on its own and laid back over the flat ribbed
+   lid of the base image. The two source files are the same photograph at
+   the same scale, so these numbers are measured rather than eyeballed:
+   the base's lid rim spans x2-x694 at y580 of a 700x1407 frame, and the
+   cap's own rim spans x6-x688 at y320 of its 694x360 frame. Aligning
+   those two rims gives left -0.58%, top 18.15%, width 100.60%.
+
+   Opacity is the one adjustment made: at full strength the dome's own
+   highlight hides the taiyaki underneath it completely, which is the
+   thing the product is known for. 0.88 is a contrast adjustment -- the
+   dome's shape, rim and print are untouched. */
+.hero-product-cap {
+  position: absolute;
+  left: -0.58%;
+  top: 18.15%;
+  width: 100.60%;
+  height: auto;
+  opacity: 0.88;
+  pointer-events: none;
+}
+/* A slot for a third product layer (a topping, a sleeve) if one is ever
+   supplied; nothing uses it yet. */
+.hero-product-extra { position: absolute; inset: 0; width: 100%; height: auto; pointer-events: none; }
 @keyframes cup-rise {
   from { opacity: 0; transform: translateY(26px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -1228,24 +1267,32 @@ section.band-close { padding-block: var(--space-4); }
 @media (prefers-reduced-motion: reduce) { .hero-cup { animation: none; } }
 
 @media (max-width: 860px) {
+  /* Stacked, not overlapped. Putting the cup behind the headline made
+     both harder to read; here the product gets the upper half and the
+     words get the lower half, and neither is competing. */
   .hero-product .hero-content {
     grid-template-columns: 1fr;
-    align-items: end;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: var(--space-3);
     padding-bottom: var(--space-4);
+    height: 100%;
   }
-  /* On a narrow screen the cup sits behind the copy rather than
-     shrinking to a thumbnail beside it. */
   .hero-cup {
-    position: absolute;
-    right: -6%;
-    bottom: 0;
-    width: min(300px, 58vw);
-    margin: 0;
-    z-index: 1;
-    opacity: 0.92;
+    order: 1;
+    position: static;
+    width: auto;
+    height: min(40vh, 360px);
+    margin: 0 auto;
+    align-self: center;
   }
-  .hero-product h1, .hero-product .lede { max-width: 11ch; }
-  .hero-product .lede { max-width: 24ch; }
+  .hero-product-base { width: auto; height: 100%; }
+  .hero-copy { order: 2; align-self: end; }
+  .hero-product h1 { max-width: 14ch; }
+  .hero-product .lede { max-width: 30ch; }
+}
+@media (max-width: 400px) {
+  .hero-cup { height: min(34vh, 300px); }
 }
 
 /* ==================================================================

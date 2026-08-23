@@ -74,25 +74,41 @@
 <main id="main">
 
   <!-- ============================================= HERO
-       Photographic ground (Kaminarimon at dusk — the Tokyo store is on
-       Kaminarimon) with the brand's own product cut-out standing in
-       front of it. The cut-out is used at scale only; it is not
-       reshaped, recoloured or re-rendered. -->
+       Five explicit layers, none of them baked into another:
+         1  .hero-media      the ground photograph
+         2  .hero::after     the readability scrim
+         3  .hero-product    the product, itself two layers:
+                             .hero-product-base  cup, straw, taiyaki,
+                                                 flat ribbed lid
+                             .hero-product-cap   the clear dome, cut out
+                                                 separately, laid over
+                                                 the lid so the boundary
+                                                 is the real one
+         4  .hero-copy       the words
+         5  .hero-actions    the CTAs
+       The cap is positioned from measurements taken off the two source
+       files (their lid rims are the same photograph at the same scale),
+       not by eye. See .hero-product-cap in components.css. -->
   <section class="hero hero-product">
     <div class="hero-media">
-      <img src="../assets/menu/bg-asakusa-1.webp" alt="" role="presentation" width="1800" height="1013">
+      <!-- One of five grounds, chosen per page load. Dimensions are
+           fixed and identical for all five, so the choice can never
+           shift the layout. -->
+      <img data-hero-bg src="../assets/menu/bg-asakusa-1.webp" alt="" role="presentation" width="1800" height="1013" fetchpriority="high">
+      <script>(function(){var n=1+Math.floor(Math.random()*5);var i=document.querySelector("[data-hero-bg]");if(i)i.src="../assets/menu/bg-asakusa-"+n+".webp";})();</script>
     </div>
     <div class="container hero-content">
       <div class="hero-copy">
         <h1>Matcha, made for every day.</h1>
-        <p class="lede">Choose the matcha, the flavour, the base and the topping. Then it's yours.</p>
+        <p class="lede">Choose the matcha, the flavour, the base and the topping.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-on-dark" href="#how">See how it works</a>
           <a class="link-arrow btn-on-dark" href="locations.html">Find a store<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
       <div class="hero-cup">
-        <img src="../assets/menu/product-pure-matcha-lg.webp" alt="A MATCHA TIMES iced matcha in a branded clear cup, a mini taiyaki resting on the domed lid." width="746" height="1500" fetchpriority="high">
+        <img class="hero-product-base" src="../assets/menu/hero-product-base.webp" alt="A MATCHA TIMES iced matcha in a branded cup, a mini taiyaki resting under the clear domed lid." width="746" height="1500" fetchpriority="high">
+        <img class="hero-product-cap" src="../assets/menu/hero-product-cap.webp" alt="" role="presentation" width="751" height="389">
       </div>
     </div>
     <span class="scroll-indicator" aria-hidden="true">
