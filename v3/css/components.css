@@ -933,29 +933,21 @@ section.band-close { padding-block: var(--space-4); }
 .locations-count b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; margin-right: 0.35rem; letter-spacing: -0.01em; color: var(--ink); }
 .locations-count span { display: inline-flex; align-items: baseline; }
 
-/* Map + directory. Desktop: a large map on the left carrying the page,
-   the directory as an editorial column on the right — not a card deck. */
-.locations-layout {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: var(--space-4);
-  align-items: start;
-}
-@media (max-width: 980px) { .locations-layout { grid-template-columns: 1fr; } }
+/* The country nav sits quietly above the map: plain text, an underline
+   on the active one, no bordered pill row. */
+.locations-nav-band { padding-top: var(--space-2); }
 
-.map-frame {
-  position: relative;
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  background: var(--map-ground);
-  border: 1px solid var(--line);
-}
+/* The map is the page's clear visual lead: full content width, no card
+   frame, no border — it reads as a considered piece of the site rather
+   than a widget dropped into a box. */
+.locations-map-band { width: 100%; }
 #mt-map {
   width: 100%;
-  height: clamp(420px, 66vh, 720px);
+  height: clamp(480px, 62vh, 760px);
   background: var(--map-ground);
 }
-@media (max-width: 980px) { #mt-map { height: clamp(360px, 52vh, 460px); } }
+@media (max-width: 980px) { #mt-map { height: clamp(420px, 58vh, 560px); } }
+@media (max-width: 430px) { #mt-map { height: clamp(420px, 60vh, 520px); } }
 
 /* Restrained map: the OSM raster is desaturated so the brand-green pins
    are the only saturated thing on it. */
@@ -979,20 +971,20 @@ section.band-close { padding-block: var(--space-4); }
 /* Brand-colour pin. The emblem is not legible at marker size, so the
    marker is a plain brand-green pin with a contrasting ring instead. */
 .mt-pin {
-  width: 20px; height: 20px;
+  width: 26px; height: 26px;
   border-radius: 50%;
   background: var(--map-pin);
   border: 3px solid var(--map-pin-ring);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.38);
   transition: transform var(--dur-fast) var(--ease-editorial);
 }
 .mt-pin-wrap:focus-visible { outline: 2px solid var(--map-pin); outline-offset: 3px; }
-.mt-marker.is-active .mt-pin { transform: scale(1.45); }
+.mt-marker.is-active .mt-pin { transform: scale(1.4); }
 /* A grouped marker standing for more than one store in one place. */
 .mt-pin.is-cluster {
-  width: 30px; height: 30px;
+  width: 36px; height: 36px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   color: var(--map-pin-ring);
   font-family: var(--font-body);
 }
@@ -1012,45 +1004,39 @@ section.band-close { padding-block: var(--space-4); }
 .leaflet-popup-content .pop-links a { font-weight: 600; border-bottom: 1px solid var(--line-strong); }
 .leaflet-popup-close-button { color: var(--ink-faint) !important; }
 
-/* Country / city / store directory. Reachable entirely without the map.
-   The column is capped to the map's own height and scrolls inside
-   itself, so the two columns end together instead of leaving a long
-   dead stretch of paper beside the map. */
-.directory-col {
-  display: flex;
-  flex-direction: column;
-  max-height: clamp(420px, 66vh, 720px);
-}
-.directory { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.5rem; }
-@media (max-width: 980px) {
-  .directory-col { max-height: none; }
-  .directory { overflow: visible; padding-right: 0; }
-}
+/* Country / city / store directory. Normal page-flow content below the
+   map — no internal scroll container anywhere in it. Reachable entirely
+   without touching the map. */
+.directory { margin-top: var(--space-5); }
 
+/* A quiet text nav, not a row of bordered pills: the active country
+   gets an underline and the ink colour, everything else stays soft. */
 .country-filter {
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-2);
+  display: flex; flex-wrap: wrap;
+  column-gap: var(--space-4); row-gap: 0.5rem;
+  padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--line);
 }
 .country-chip {
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: var(--fs-caption);
-  letter-spacing: 0.05em;
+  padding: 0.2rem 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
   font-weight: 600;
-  color: var(--ink-soft);
-  transition: background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+  color: var(--ink-faint);
+  transition: color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
 }
-.country-chip:hover { border-color: var(--ink); color: var(--ink); }
-.country-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.country-chip:hover { color: var(--ink); }
+.country-chip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
-.dir-country { margin-bottom: var(--space-4); }
+.dir-country { padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.dir-country:first-child { padding-top: 0; border-top: none; }
 .dir-country-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
 .dir-country-name {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   background: none; border: none; padding: 0; text-align: left;
@@ -1059,38 +1045,55 @@ section.band-close { padding-block: var(--space-4); }
 }
 .dir-country-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .dir-country-meta { font-size: var(--fs-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
-.dir-country-note { font-size: var(--fs-small); color: var(--ink-soft); margin: 0.35rem 0 var(--space-2); max-width: 42ch; }
+.dir-country-note { font-size: var(--fs-small); color: var(--ink-soft); margin: 0.35rem 0 0; max-width: 48ch; }
 
-.dir-city { margin-top: var(--space-2); }
+/* Cities run in a responsive multi-column flow now that the directory
+   has the full page width to work with, instead of a single cramped
+   column. */
+.dir-cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.dir-city { margin-top: 0; }
 .dir-city-name {
   font-size: var(--fs-caption);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  background: none; border: none; padding: 0 0 0.4rem; text-align: left;
+  background: none; border: none; padding: 0 0 0.5rem; text-align: left;
   cursor: pointer;
   font-weight: 600;
 }
 .dir-city-name:hover { color: var(--ink); }
 
 .dir-store {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 0.75rem 0;
-  border: none;
+  padding: 0.85rem 0;
   border-top: 1px solid var(--line);
-  background: none;
-  color: inherit;
-  cursor: pointer;
   transition: padding-left var(--dur-fast) var(--ease-editorial);
 }
 .dir-store:hover { padding-left: 0.4rem; }
-.dir-store .name { display: block; font-weight: 600; font-size: 0.95rem; }
-.dir-store .addr { display: block; font-size: var(--fs-caption); color: var(--ink-faint); margin-top: 0.15rem; line-height: 1.5; }
-.dir-store .hours { display: block; font-size: var(--fs-caption); color: var(--ink-soft); margin-top: 0.2rem; }
-.dir-store.is-active { padding-left: 0.4rem; }
-.dir-store.is-active .name { text-decoration: underline; text-underline-offset: 4px; }
+.dir-store-focus {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.dir-store-focus .name { display: block; font-weight: 600; font-size: 0.95rem; }
+.dir-store-focus .addr { display: block; font-size: var(--fs-caption); color: var(--ink-faint); margin-top: 0.15rem; line-height: 1.5; }
+.dir-store-focus .hours { display: block; font-size: var(--fs-caption); color: var(--ink-soft); margin-top: 0.2rem; }
+.dir-store-focus.is-active .name { text-decoration: underline; text-underline-offset: 4px; }
+.dir-store-link {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
 
 .dir-pending {
   font-size: var(--fs-small);

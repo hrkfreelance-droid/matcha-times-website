@@ -88,9 +88,9 @@
     return L.divIcon({
       className: "mt-marker",
       html: '<span class="mt-pin' + (cluster ? " is-cluster" : "") + '">' + (cluster ? label : "") + "</span>",
-      iconSize: cluster ? [30, 30] : [20, 20],
-      iconAnchor: cluster ? [15, 15] : [10, 10],
-      popupAnchor: [0, cluster ? -16 : -12]
+      iconSize: cluster ? [36, 36] : [26, 26],
+      iconAnchor: cluster ? [18, 18] : [13, 13],
+      popupAnchor: [0, cluster ? -20 : -15]
     });
   }
 
@@ -222,7 +222,7 @@
     map.setView(m.getLatLng(), 16, { animate: !reduceMotion });
     map.once("moveend", function () { m.openPopup(); });
     if (map.getZoom() >= 16) m.openPopup();
-    document.querySelectorAll(".dir-store").forEach(function (b) {
+    document.querySelectorAll(".dir-store-focus").forEach(function (b) {
       b.classList.toggle("is-active", b.dataset.store === storeName);
     });
     announce(storeName + " focused on the map.");
@@ -305,6 +305,9 @@
         wrap.appendChild(note);
       }
 
+      var citiesWrap = document.createElement("div");
+      citiesWrap.className = "dir-cities";
+
       h.citiesIn(m).forEach(function (city) {
         var cityWrap = document.createElement("div");
         cityWrap.className = "dir-city";
@@ -318,9 +321,12 @@
         cityWrap.appendChild(cityBtn);
 
         m.stores.filter(function (s) { return s.city === city; }).forEach(function (s) {
+          var row = document.createElement("div");
+          row.className = "dir-store";
+
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "dir-store";
+          b.className = "dir-store-focus";
           b.dataset.store = s.storeName;
           b.setAttribute("aria-label", "Show " + s.storeName + " on the map");
           b.innerHTML =
@@ -330,11 +336,30 @@
           b.querySelector(".addr").textContent = s.address;
           if (s.hours) b.querySelector(".hours").textContent = s.hours;
           b.addEventListener("click", function () { focusStore(s.storeName); });
-          cityWrap.appendChild(b);
+          row.appendChild(b);
+
+          /* A normal "View store →" link, exactly like every other
+             store entry's treatment — only rendered when the store
+             carries its own detailUrl. Nothing is invented for stores
+             that don't have one. */
+          if (s.detailUrl) {
+            var link = document.createElement("a");
+            link.className = "dir-store-link link-arrow";
+            link.href = s.detailUrl;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.innerHTML = (s.detailLabel || "View store") +
+              '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            row.appendChild(link);
+          }
+
+          cityWrap.appendChild(row);
         });
 
-        wrap.appendChild(cityWrap);
+        citiesWrap.appendChild(cityWrap);
       });
+
+      wrap.appendChild(citiesWrap);
 
       if (!m.stores.length) {
         var pending = document.createElement("p");
