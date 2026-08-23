@@ -978,9 +978,20 @@ section.band-close { padding-block: var(--space-4); }
 .leaflet-popup-content .pop-links a { font-weight: 600; border-bottom: 1px solid var(--line-strong); }
 .leaflet-popup-close-button { color: var(--ink-faint) !important; }
 
-/* Country / city / store directory. Reachable entirely without the map. */
-.directory { max-height: clamp(420px, 66vh, 720px); overflow-y: auto; padding-right: 0.25rem; }
-@media (max-width: 980px) { .directory { max-height: none; overflow: visible; } }
+/* Country / city / store directory. Reachable entirely without the map.
+   The column is capped to the map's own height and scrolls inside
+   itself, so the two columns end together instead of leaving a long
+   dead stretch of paper beside the map. */
+.directory-col {
+  display: flex;
+  flex-direction: column;
+  max-height: clamp(420px, 66vh, 720px);
+}
+.directory { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.5rem; }
+@media (max-width: 980px) {
+  .directory-col { max-height: none; }
+  .directory { overflow: visible; padding-right: 0; }
+}
 
 .country-filter {
   display: flex; flex-wrap: wrap; gap: 0.5rem;

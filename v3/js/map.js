@@ -68,6 +68,21 @@
     unlock.addTo(map);
   }
 
+  /* Leaflet ships its zoom controls as <a href="#">, which is exactly
+     the dead link this site does not allow anywhere else. Convert them
+     to real buttons in the accessibility tree, and keep Enter/Space
+     working now that they are no longer links. */
+  (function fixZoomControls() {
+    el.querySelectorAll(".leaflet-control-zoom a").forEach(function (a) {
+      a.removeAttribute("href");
+      a.setAttribute("role", "button");
+      a.setAttribute("tabindex", "0");
+      a.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.click(); }
+      });
+    });
+  })();
+
   function pinIcon(label) {
     var cluster = !!label;
     return L.divIcon({

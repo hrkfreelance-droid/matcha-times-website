@@ -226,7 +226,7 @@
       current = (index + activeSet.length) % activeSet.length;
       var el = activeSet[current];
       var img = el.querySelector("img");
-      lbImg.src = el.getAttribute("data-full") || img.getAttribute("src");
+      lbImg.setAttribute("src", el.getAttribute("data-full") || img.getAttribute("src"));
       lbImg.alt = img.getAttribute("alt") || "";
       lbCap.textContent = el.getAttribute("data-caption") || img.getAttribute("alt") || "";
       lbKind.textContent = el.getAttribute("data-kind") || "";
