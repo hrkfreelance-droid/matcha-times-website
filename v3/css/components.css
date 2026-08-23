@@ -1261,7 +1261,9 @@ section.band-close { padding-block: var(--space-4); }
    the cut-out cups are lit product photography and they only read as
    objects against a dark ground, and the page needs somewhere the
    rhythm changes rather than another band of paper. */
-.build { position: relative; overflow: hidden; background: var(--inverse-bg); color: var(--inverse-fg); padding-bottom: var(--space-4); }
+/* overflow-x:clip, NOT overflow:hidden — hidden would make this element
+   a scroll container and quietly break position:sticky on the cup. */
+.build { position: relative; overflow-x: clip; background: var(--inverse-bg); color: var(--inverse-fg); padding-bottom: var(--space-4); }
 .build-ground {
   position: absolute; inset: 0;
   background-size: cover;
@@ -1289,7 +1291,10 @@ section.band-close { padding-block: var(--space-4); }
   gap: clamp(var(--space-3), 5vw, var(--space-6));
   align-items: start;
 }
-@media (max-width: 860px) { .build-layout { grid-template-columns: 1fr; gap: var(--space-3); } }
+/* On one column the stage must NOT stay a grid item: a sticky grid item
+   can only travel inside its own row, so it would unstick the moment the
+   steps row began. Block layout gives it the whole section to travel. */
+@media (max-width: 860px) { .build-layout { display: block; } }
 
 /* The cup stays put while the steps scroll past it. */
 .build-stage {
@@ -1301,10 +1306,13 @@ section.band-close { padding-block: var(--space-4); }
   min-height: min(60vh, 460px);
 }
 @media (max-width: 860px) {
+  /* The whole cup has to fit above the steps, straw included, or the
+     sticky stage clips it against the header. */
+  .build-cup { height: min(34vh, 300px); }
   .build-stage {
     position: sticky;
     top: calc(var(--nav-h-shrink) + var(--space-1));
-    min-height: 44vh;
+    min-height: min(38vh, 340px);
     z-index: 2;
     /* a soft plate so the steps scrolling underneath stay readable */
     background: linear-gradient(180deg, var(--inverse-bg) 58%, rgba(var(--inverse-bg-rgb),0) 100%);
@@ -1471,3 +1479,10 @@ section.band-close { padding-block: var(--space-4); }
 }
 .concept-chain span { white-space: nowrap; }
 .concept-chain i { font-style: normal; color: var(--ink-faint); }
+
+/* The cup has to fit inside the sticky stage on a narrow screen —
+   straw included — or it clips against the header. Declared last so it
+   wins over the desktop height above. */
+@media (max-width: 860px) {
+  .build-cup { height: min(32vh, 290px); }
+}
