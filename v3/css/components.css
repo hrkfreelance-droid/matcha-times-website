@@ -1,6 +1,17 @@
-/* MATCHA TIMES — v3 Components */
+/* MATCHA TIMES — v3 Components
+   Every colour here resolves through the tokens in tokens.css, so MATCHA
+   mode is a token swap rather than a second stylesheet. Colours laid over
+   photography use --scrim-rgb / --on-scrim, which are fixed in both
+   themes; see the note at the top of tokens.css. */
 
-/* ================================================== BUTTONS */
+/* ================================================== BUTTONS
+   The site has exactly three levels of action and they look different
+   from each other:
+     .btn-primary   one pill per screen, the real ask
+     .link-arrow    the ordinary CTA — an underline and a small arrow
+     .link-underline a tertiary text link inside prose
+   A page that needs two pills side by side has usually failed to decide
+   which one it wants. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -14,29 +25,20 @@
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease-editorial),
               color var(--dur-fast) var(--ease-editorial),
-              border-color var(--dur-fast) var(--ease-editorial),
-              transform var(--dur-fast) var(--ease-editorial);
+              border-color var(--dur-fast) var(--ease-editorial);
 }
 
-.btn-primary {
-  background: var(--ink);
-  color: var(--paper);
-}
-.btn-primary:hover { background: var(--ink-soft); transform: translateY(-1px); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--ink-soft); }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--ink);
-}
+.btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
 
-.btn-on-dark {
-  border-color: var(--paper);
-  color: var(--paper);
-}
-.btn-on-dark.btn-primary { background: var(--paper); color: var(--ink); }
-.btn-on-dark.btn-primary:hover { background: var(--white); }
-.btn-on-dark.btn-ghost:hover { background: var(--paper); color: var(--ink); }
+/* On a photograph, not on a theme-dependent ground. */
+.btn-on-dark { border-color: var(--on-scrim); color: var(--on-scrim); }
+.btn-on-dark.btn-primary { background: var(--on-scrim); color: #042615; }
+.btn-on-dark.btn-primary:hover { background: #ffffff; }
+.btn-on-dark.btn-ghost:hover { background: var(--on-scrim); color: #042615; }
 
 .link-underline {
   position: relative;
@@ -52,10 +54,6 @@
 }
 .link-underline:hover { opacity: 0.7; }
 
-/* Arrow link — the default CTA outside of the one or two true buttons on a
-   page (Contact, Apply). No pill, no border: an underline with a small
-   arrow that moves on hover. Used for secondary/tertiary actions so the
-   pill button isn't repeated for every call to action on the site. */
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -64,20 +62,20 @@
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--ink);
+  background: none;
+  border: none;
   border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 0.15rem;
+  padding: 0 0 0.15rem;
   transition: border-color var(--dur-fast) var(--ease-editorial), gap var(--dur-fast) var(--ease-editorial);
 }
 .link-arrow svg { width: 15px; height: 15px; transition: transform var(--dur-fast) var(--ease-editorial); }
 .link-arrow:hover { border-color: var(--ink); gap: 0.6rem; }
 .link-arrow:hover svg { transform: translateX(2px); }
-.btn-on-dark.link-arrow { color: var(--paper); border-color: rgba(250,247,240,0.4); }
-.btn-on-dark.link-arrow:hover { border-color: var(--paper); }
+.btn-on-dark.link-arrow { color: var(--on-scrim); border-color: rgba(var(--on-scrim-rgb), 0.45); }
+.btn-on-dark.link-arrow:hover { border-color: var(--on-scrim); }
 
-/* Rectangular, non-pill primary action — used where a form CTA needs real
-   weight (inquiry / apply) without matching the pill vocabulary used for
-   nav-level actions. Square corners read as a considered, distinct choice
-   rather than the same rounded pill repeated everywhere. */
+/* Rectangular primary — used where a form-like CTA needs real weight
+   without borrowing the nav-level pill vocabulary. */
 .btn-block {
   display: inline-flex;
   align-items: center;
@@ -89,9 +87,13 @@
   background: var(--ink);
   color: var(--paper);
   border-radius: var(--radius-s);
-  transition: background var(--dur-fast) var(--ease-editorial), transform var(--dur-fast) var(--ease-editorial);
+  transition: background var(--dur-fast) var(--ease-editorial);
 }
-.btn-block:hover { background: var(--ink-soft); transform: translateY(-1px); }
+.btn-block:hover { background: var(--ink-soft); }
+/* Inside an inverse band the ground is already --inverse-bg, so the
+   button has to reverse against that, not against the page. */
+.inverse .btn-block { background: var(--inverse-fg); color: var(--inverse-bg); }
+.inverse .btn-block:hover { background: #ffffff; }
 
 /* ================================================== HEADER / NAV */
 .site-header {
@@ -104,6 +106,7 @@
   align-items: center;
   transition: height var(--dur-med) var(--ease-editorial),
               background var(--dur-med) var(--ease-editorial),
+              transform var(--dur-med) var(--ease-editorial),
               box-shadow var(--dur-med) var(--ease-editorial);
 }
 
@@ -112,51 +115,60 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .site-header.is-shrunk {
   height: var(--nav-h-shrink);
-  background: rgba(250, 247, 240, 0.92);
+  background: rgba(var(--paper-rgb), 0.94);
   backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 var(--line);
 }
 
-.site-header.is-shrunk .brand-mark img { height: 22px; }
+/* Sticky-but-not-in-the-way: the header retracts while the reader is
+   moving down the page and returns the moment they scroll up. It stops
+   chopping every section with a bar, without costing anyone the nav.
+   Never hides while a menu/dialog is open (see .nav-locked). */
+.site-header.is-hidden { transform: translateY(-102%); }
+.site-header.nav-locked { transform: none !important; }
 
-/* Pages that open on a full-bleed dark photo (the home hero) need the
-   header to read in paper/white until it shrinks onto the paper
-   background — otherwise dark-ink nav text sits directly on a photo. */
-.site-header--on-hero:not(.is-shrunk) { color: var(--paper); }
+/* Pages that open on a full-bleed photograph need the header to read in
+   paper/white until it shrinks onto the page ground. */
+.site-header--on-hero:not(.is-shrunk) { color: var(--on-scrim); }
 .site-header--on-hero:not(.is-shrunk) .brand-mark img { content: url("../assets/img/brand/mt-horizontal-white.svg"); }
-.site-header--on-hero:not(.is-shrunk) .hamburger span { background: var(--paper); }
-.site-header--on-hero:not(.is-shrunk) .nav-cta { border-left-color: rgba(250,247,240,0.35); color: rgba(250,247,240,0.85); }
-.site-header--on-hero:not(.is-shrunk) .nav-cta:hover { color: var(--paper); }
+.site-header--on-hero:not(.is-shrunk) .hamburger span { background: var(--on-scrim); }
+.site-header--on-hero:not(.is-shrunk) .nav-cta { border-left-color: rgba(var(--on-scrim-rgb), 0.35); color: rgba(var(--on-scrim-rgb), 0.85); }
+.site-header--on-hero:not(.is-shrunk) .nav-cta:hover { color: var(--on-scrim); }
+.site-header--on-hero:not(.is-shrunk) .theme-toggle { border-color: rgba(var(--on-scrim-rgb), 0.4); color: var(--on-scrim); }
+.site-header--on-hero:not(.is-shrunk) .theme-toggle:hover { background: rgba(var(--on-scrim-rgb), 0.14); }
 
-/* Official horizontal lockup, extracted as vector from the client's source
-   Illustrator file (Logotype MT.ai): emblem + "MATCHA TIMES" + "100%
-   PREMIUM JAPANESE MATCHA" descriptor, viewBox ratio ~4.85:1. Sized by
-   height only (width left auto) so the aspect ratio can never be
-   distorted. Replaces the old small use of the stacked two-line wordmark
-   PNG, which read as illegible/cropped at header scale. */
+/* In MATCHA mode the page ground is already dark, so the white lockup is
+   the correct one everywhere — including once the header has shrunk. */
+:root[data-theme="matcha"] .site-header .brand-mark img { content: url("../assets/img/brand/mt-horizontal-white.svg"); }
+:root[data-theme="matcha"] .site-header.is-shrunk { background: rgba(var(--paper-rgb), 0.95); }
+
+/* Official horizontal lockup extracted as vector from the client's source
+   Illustrator file: emblem + "MATCHA TIMES" + the descriptor line "100%
+   PREMIUM JAPANESE MATCHA", ratio ~4.85:1. The descriptor is roughly a
+   sixth of the mark's height, so mark height is what decides whether the
+   brand's own words are readable — at the previous 28px it rendered ~3px
+   tall. Sized by height only (width:auto) so the ratio can never be
+   distorted; header height is derived from the mark, not the reverse. */
+.brand-mark { display: flex; align-items: center; flex: 0 0 auto; }
 .brand-mark img {
-  height: 28px;
+  height: var(--logo-h);
   width: auto;
   transition: height var(--dur-med) var(--ease-editorial);
 }
-@media (max-width: 480px) {
-  .brand-mark img { height: 22px; }
-}
+.site-header.is-shrunk .brand-mark img { height: var(--logo-h-shrink); }
 
 .nav-primary {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-}
-
-.nav-links {
-  display: flex;
   gap: var(--space-3);
 }
+
+.nav-links { display: flex; gap: var(--space-3); }
 
 .nav-links a {
   font-size: var(--fs-small);
@@ -176,19 +188,14 @@
   transition: transform var(--dur-fast) var(--ease-editorial);
 }
 .nav-links a:hover::after,
-.nav-links a[aria-current="page"]::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 
-/* Franchise header CTA — deliberately understated: plain text with the
-   same weight/underline treatment as the other nav items, just placed
-   after a rule so it reads as a distinct destination without shouting
-   for attention as a button. This is not an FC-recruitment site. */
+/* Franchise header link — deliberately understated: plain text after a
+   rule, so it reads as a distinct destination without shouting. This is
+   not an FC-recruitment site. */
 .nav-cta {
   display: none;
   padding-left: var(--space-3);
-  margin-left: 0.25rem;
   border-left: 1px solid var(--line-strong);
   font-size: var(--fs-small);
   letter-spacing: 0.03em;
@@ -196,9 +203,36 @@
   color: var(--ink-soft);
 }
 .nav-cta:hover { color: var(--ink); }
-@media (min-width: 900px) {
-  .nav-cta { display: inline-flex; }
+@media (min-width: 980px) { .nav-cta { display: inline-flex; } }
+
+/* ---- MATCHA mode toggle ---- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial);
 }
+.theme-toggle:hover { background: rgba(var(--ink-rgb), 0.07); border-color: var(--ink); }
+.theme-toggle .theme-dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  flex: 0 0 auto;
+  transition: background var(--dur-fast) var(--ease-editorial);
+}
+.theme-toggle[aria-pressed="true"] .theme-dot { background: currentColor; }
+@media (max-width: 979px) { .site-header .theme-toggle { display: none; } }
 
 .hamburger {
   display: flex;
@@ -217,30 +251,22 @@
 .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (min-width: 900px) {
-  .hamburger { display: none; }
-}
-@media (max-width: 899px) {
-  .nav-links { display: none; }
-}
+@media (min-width: 980px) { .hamburger { display: none; } }
+@media (max-width: 979px) { .nav-links { display: none; } }
 
-/* Fullscreen mobile drawer. Deep-ink surface, generous confident type,
-   deliberate stagger-fade on open (each row transitions independently, see
-   nth-child delays below) — matches the deck of the site rather than a
-   generic hamburger dropdown. Structure: brand row, primary IA links, a
-   set-apart Franchise CTA row, then a quiet secondary row (Contact /
-   Instagram) pinned to the bottom. */
+/* ---- Fullscreen mobile drawer ---- */
 .mobile-nav {
   position: fixed;
   inset: 0;
   z-index: 600;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(250,247,240,0.06), transparent 55%),
-    var(--ink);
-  color: var(--paper);
+    radial-gradient(120% 90% at 100% 0%, rgba(var(--inverse-fg-rgb), 0.06), transparent 55%),
+    var(--inverse-bg);
+  color: var(--inverse-fg);
   display: flex;
   flex-direction: column;
   padding: var(--space-3) var(--container-pad) var(--space-4);
+  overflow-y: auto;
   visibility: hidden;
   opacity: 0;
   transition: opacity var(--dur-med) var(--ease-editorial), visibility 0s linear var(--dur-med);
@@ -256,72 +282,58 @@
   justify-content: space-between;
   align-items: center;
   padding-block: var(--space-2);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px solid rgba(250,247,240,0.14);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(var(--inverse-fg-rgb), 0.14);
 }
-.mobile-nav-top .brand-mark img { height: 20px; }
-.mobile-nav-close {
-  width: 30px; height: 30px;
-  position: relative;
-}
+.mobile-nav-top .brand-mark img { height: 30px; }
+.mobile-nav-close { width: 34px; height: 34px; position: relative; flex: 0 0 auto; }
 .mobile-nav-close::before, .mobile-nav-close::after {
   content: "";
-  position: absolute; left: 3px; top: 50%;
-  width: calc(100% - 6px); height: 1.5px;
-  background: var(--paper);
+  position: absolute; left: 4px; top: 50%;
+  width: calc(100% - 8px); height: 1.5px;
+  background: var(--inverse-fg);
 }
 .mobile-nav-close::before { transform: rotate(45deg); }
 .mobile-nav-close::after { transform: rotate(-45deg); }
 
-.mobile-nav-links {
-  display: flex;
-  flex-direction: column;
-}
+.mobile-nav-links { display: flex; flex-direction: column; }
 .mobile-nav-links a {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 11vw, 3rem);
+  font-size: clamp(1.75rem, 9vw, 2.6rem);
   font-weight: 500;
   letter-spacing: -0.01em;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(250,247,240,0.12);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(var(--inverse-fg-rgb), 0.12);
   position: relative;
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
-}
-.mobile-nav-links a[aria-current="page"] {
-  color: var(--paper);
+  transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
 }
 .mobile-nav-links a[aria-current="page"]::after {
   content: "";
   display: inline-block;
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--inverse-fg);
   margin-left: 0.6rem;
   vertical-align: middle;
   opacity: 0.8;
 }
-.mobile-nav.is-open .mobile-nav-links a {
-  opacity: 1;
-  transform: translateY(0);
-}
-.mobile-nav.is-open .mobile-nav-links a:nth-child(1) { transition-delay: 90ms; }
-.mobile-nav.is-open .mobile-nav-links a:nth-child(2) { transition-delay: 140ms; }
-.mobile-nav.is-open .mobile-nav-links a:nth-child(3) { transition-delay: 190ms; }
-.mobile-nav.is-open .mobile-nav-links a:nth-child(4) { transition-delay: 240ms; }
+.mobile-nav.is-open .mobile-nav-links a { opacity: 1; transform: translateY(0); }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(1) { transition-delay: 80ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(2) { transition-delay: 120ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(3) { transition-delay: 160ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(4) { transition-delay: 200ms; }
+.mobile-nav.is-open .mobile-nav-links a:nth-child(5) { transition-delay: 240ms; }
 
-/* Franchise: treated as a set-apart CTA row, not another list item —
-   distinct type scale + a quiet leading marker, sitting just below the
-   primary IA with its own breathing room. */
 .mobile-nav-franchise {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   margin-top: var(--space-3);
-  padding: 0.85rem 1.1rem;
-  border: 1px solid rgba(250,247,240,0.3);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(var(--inverse-fg-rgb), 0.3);
   border-radius: 999px;
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -331,30 +343,50 @@
   transform: translateY(16px);
   transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial), background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
 }
-.mobile-nav-franchise:hover { background: var(--paper); color: var(--ink); }
+.mobile-nav-franchise:hover { background: var(--inverse-fg); color: var(--inverse-bg); }
 .mobile-nav-franchise svg { width: 14px; height: 14px; flex: 0 0 auto; }
-.mobile-nav.is-open .mobile-nav-franchise { opacity: 1; transform: translateY(0); transition-delay: 290ms; }
+.mobile-nav.is-open .mobile-nav-franchise { opacity: 1; transform: translateY(0); transition-delay: 280ms; }
+
+/* MATCHA mode toggle inside the drawer — full-width row, thumb-reachable. */
+.mobile-nav-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(var(--inverse-fg-rgb), 0.22);
+  border-radius: 999px;
+  color: var(--inverse-fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+.mobile-nav-theme .theme-state { font-size: var(--fs-caption); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+.mobile-nav-theme[aria-pressed="true"] { border-color: rgba(var(--inverse-fg-rgb), 0.6); }
 
 .mobile-nav-foot {
   margin-top: auto;
   padding-top: var(--space-4);
   font-size: var(--fs-small);
-  color: rgba(250,247,240,0.5);
   display: flex;
   align-items: center;
   gap: var(--space-3);
   opacity: 0;
   transition: opacity var(--dur-med) var(--ease-editorial);
 }
-.mobile-nav.is-open .mobile-nav-foot { opacity: 1; transition-delay: 340ms; }
-.mobile-nav-foot a { color: rgba(250,247,240,0.72); }
-.mobile-nav-foot a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.mobile-nav.is-open .mobile-nav-foot { opacity: 1; transition-delay: 330ms; }
+.mobile-nav-foot a { color: rgba(var(--inverse-fg-rgb), 0.72); }
+.mobile-nav-foot a:hover { color: var(--inverse-fg); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav, .mobile-nav-links a, .mobile-nav-franchise, .mobile-nav-foot {
     transition: opacity var(--dur-fast) linear !important;
     transform: none !important;
   }
+  .site-header { transition: none !important; }
 }
 
 /* ================================================== HERO */
@@ -365,65 +397,33 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  color: var(--paper);
+  color: var(--on-scrim);
 }
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
+.hero-media { position: absolute; inset: 0; z-index: 0; }
 .hero-media img {
   width: 100%; height: 100%;
   object-fit: cover;
   transform: scale(1.08);
   animation: hero-zoom 18s var(--ease-editorial) forwards;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-media img { animation: none; transform: scale(1); }
-}
-@keyframes hero-zoom {
-  from { transform: scale(1.08); }
-  to   { transform: scale(1); }
-}
+@media (prefers-reduced-motion: reduce) { .hero-media img { animation: none; transform: scale(1); } }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(4,38,21,0.15) 0%, rgba(4,38,21,0.05) 40%, rgba(4,38,21,0.72) 100%);
+  background: linear-gradient(180deg, rgba(var(--scrim-rgb),0.15) 0%, rgba(var(--scrim-rgb),0.05) 40%, rgba(var(--scrim-rgb),0.74) 100%);
   z-index: 1;
 }
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding-bottom: var(--space-6);
-  width: 100%;
-}
-.hero-eyebrow {
-  display: inline-block;
-  font-size: var(--fs-eyebrow);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: var(--space-2);
-  color: var(--paper);
-  opacity: 0.9;
-}
-.hero h1 {
-  color: var(--paper);
-  max-width: 16ch;
-  margin-bottom: var(--space-2);
-}
-.hero .lede {
-  color: rgba(250,247,240,0.92);
-  font-size: var(--fs-lede);
-  margin-bottom: var(--space-3);
-}
-.hero-actions {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-/* Scroll indicator — bouncing chevron centered at the base of the hero,
-   adapted from Ace Hotel's full-bleed hero affordance (not V2's eyebrow +
-   filling-line indicator). */
+.hero-content { position: relative; z-index: 2; padding-bottom: var(--space-6); width: 100%; }
+.hero h1 { color: var(--on-scrim); max-width: 16ch; margin-bottom: var(--space-2); }
+.hero .lede { color: rgba(var(--on-scrim-rgb), 0.92); margin-bottom: var(--space-3); }
+
+/* One primary action and one restrained text link — the same decision at
+   every width. Full-width stacked pills on mobile are not used anywhere
+   on this site. */
+.hero-actions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.hero-actions .btn { flex: 0 0 auto; }
+
 .scroll-indicator {
   position: absolute;
   bottom: var(--space-3);
@@ -431,12 +431,12 @@
   transform: translateX(-50%);
   z-index: 2;
   width: 34px; height: 34px;
-  border: 1px solid rgba(250,247,240,0.55);
+  border: 1px solid rgba(var(--on-scrim-rgb), 0.55);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--paper);
+  color: var(--on-scrim);
   animation: chevron-bounce 2.2s ease-in-out infinite;
 }
 .scroll-indicator svg { width: 12px; height: 12px; }
@@ -444,11 +444,10 @@
   0%, 100% { transform: translate(-50%, 0); }
   50% { transform: translate(-50%, 6px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-indicator { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .scroll-indicator { animation: none; } }
+@media (max-width: 640px) { .scroll-indicator { display: none; } }
 
-/* ================================================== SECTION HEAD */
+/* ================================================== BANDS */
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -457,32 +456,28 @@
   margin-bottom: var(--space-4);
   flex-wrap: wrap;
 }
-.section-head h2 { margin-bottom: 0; }
+.section-head h2, .section-head .h-major { margin-bottom: 0; }
 
 section.band { padding-block: var(--space-6); }
 section.band-tight { padding-block: var(--space-5); }
+section.band-close { padding-block: var(--space-4); }
 .band-dim { background: var(--paper-dim); }
-.band-ink { background: var(--ink); color: var(--paper); }
-.band-ink .eyebrow { color: rgba(250,247,240,0.75); }
-.band-ink h2, .band-ink h3 { color: var(--paper); }
-.band-ink p { color: rgba(250,247,240,0.82); }
 
-/* ================================================== BRAND INTRO
-   Was an equal 3-column numbered grid — the numbering carried no order or
-   ranking, and three even columns is the generic "we have 3 features"
-   template. Rebuilt as one lead statement (matcha sourcing, the thing that
-   actually differentiates the product) running larger and full-width,
-   followed by two shorter notes set side by side underneath — asymmetric,
-   read in sequence rather than scanned as interchangeable cards. */
-.pillars-lead {
-  max-width: 52ch;
-  margin-top: var(--space-3);
-}
-.pillars-lead h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  font-weight: 500;
-}
+/* An inverse band reverses against the page in BOTH themes. */
+.inverse { background: var(--inverse-bg); color: var(--inverse-fg); }
+.inverse h1, .inverse h2, .inverse h3, .inverse h4,
+.inverse .h-display, .inverse .h-major, .inverse .h-minor { color: var(--inverse-fg); }
+.inverse p { color: rgba(var(--inverse-fg-rgb), 0.82); }
+.inverse .eyebrow { color: rgba(var(--inverse-fg-rgb), 0.7); }
+.inverse .link-arrow { color: var(--inverse-fg); border-color: rgba(var(--inverse-fg-rgb), 0.4); }
+.inverse .link-arrow:hover { border-color: var(--inverse-fg); }
+.inverse hr, .inverse .rule { border-color: rgba(var(--inverse-fg-rgb), 0.18); }
+/* legacy alias */
+.band-ink { background: var(--inverse-bg); color: var(--inverse-fg); }
+
+/* ================================================== BRAND INTRO */
+.pillars-lead { max-width: 52ch; margin-top: var(--space-3); }
+.pillars-lead .h-major-sm { margin-bottom: var(--space-2); }
 .pillars-lead p { font-size: var(--fs-lede); }
 
 .pillars-notes {
@@ -493,32 +488,68 @@ section.band-tight { padding-block: var(--space-5); }
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
-@media (max-width: 700px) {
-  .pillars-notes { grid-template-columns: 1fr; gap: var(--space-3); }
-}
-.pillars-notes h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+@media (max-width: 700px) { .pillars-notes { grid-template-columns: 1fr; gap: var(--space-3); } }
 .pillars-notes p { font-size: var(--fs-small); margin-bottom: 0; }
+.pillars-notes h3 { margin-bottom: 0.35rem; }
 
 /* ================================================== SPLIT (media + text) */
-.split {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: var(--space-5);
-  align-items: center;
-}
+.split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-5); align-items: center; }
 .split.reverse { grid-template-columns: 0.9fr 1.1fr; }
 .split.reverse .split-media { order: 2; }
 .split.reverse .split-text { order: 1; }
 @media (max-width: 860px) {
-  .split, .split.reverse {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-  .split.reverse .split-media,
-  .split.reverse .split-text { order: initial; }
+  .split, .split.reverse { grid-template-columns: 1fr; gap: var(--space-3); }
+  .split.reverse .split-media, .split.reverse .split-text { order: initial; }
 }
 .split-media { border-radius: var(--radius-m); overflow: hidden; }
 .split-media img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+/* ================================================== EDITORIAL FLOW (home lower half)
+   The old home page ran three consecutive text-left/image-right blocks at
+   one max-width and went slack. These four patterns give the lower half
+   real variation: a full-bleed claim, an offset image-led passage, a
+   quiet indented note, and a wide-image text-led passage. They
+   deliberately do NOT share one measure or one image size. */
+
+/* 1 — a claim that owns the screen, image full width of the viewport */
+.flow-bleed { position: relative; }
+.flow-bleed-media { width: 100%; }
+.flow-bleed-media img { width: 100%; height: clamp(360px, 62vh, 640px); object-fit: cover; display: block; }
+.flow-bleed-text {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-4) var(--container-pad) 0;
+}
+.flow-bleed-text .h-major { max-width: 18ch; }
+.flow-bleed-text p { max-width: 44ch; }
+/* the offset variant pushes the text off centre rather than centring it */
+.flow-bleed-text.offset-right { display: flex; justify-content: flex-end; }
+.flow-bleed-text.offset-right > div { max-width: 46ch; }
+
+/* 2 — image-led, image large and pushed to one edge, text small beside it */
+.flow-offset {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(var(--space-3), 5vw, var(--space-6));
+  align-items: end;
+}
+.flow-offset.text-first { grid-template-columns: 1fr 1.55fr; }
+.flow-offset.text-first .flow-offset-media { order: 2; }
+.flow-offset.text-first .flow-offset-text { order: 1; }
+.flow-offset-media img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: var(--radius-m); }
+.flow-offset-media.tall img { aspect-ratio: 3/4; }
+.flow-offset-text { padding-bottom: var(--space-2); }
+.flow-offset-text p { max-width: 38ch; font-size: var(--fs-small); }
+@media (max-width: 860px) {
+  .flow-offset, .flow-offset.text-first { grid-template-columns: 1fr; gap: var(--space-3); }
+  .flow-offset.text-first .flow-offset-media, .flow-offset.text-first .flow-offset-text { order: initial; }
+  .flow-offset-media.tall img { aspect-ratio: 4/3; }
+}
+
+/* 3 — a quiet passage: narrow column, indented, no image at all. The
+   page needs somewhere to breathe that is not just more padding. */
+.flow-quiet { max-width: 40ch; margin-left: clamp(0px, 22vw, 340px); }
+.flow-quiet p { font-size: var(--fs-lede); }
 
 /* ================================================== PRODUCT SCROLLER */
 .hscroll-wrap { position: relative; }
@@ -530,117 +561,44 @@ section.band-tight { padding-block: var(--space-5); }
   padding-bottom: var(--space-2);
   scrollbar-width: thin;
 }
-.hscroll-item {
-  flex: 0 0 clamp(220px, 32vw, 320px);
-  scroll-snap-align: start;
-}
-.hscroll-media {
-  aspect-ratio: 3/4;
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  margin-bottom: var(--space-2);
-}
+.hscroll-item { flex: 0 0 clamp(220px, 32vw, 320px); scroll-snap-align: start; }
+.hscroll-media { aspect-ratio: 3/4; border-radius: var(--radius-m); overflow: hidden; margin-bottom: var(--space-2); }
 .hscroll-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-med) var(--ease-editorial); }
 .hscroll-item:hover .hscroll-media img { transform: scale(1.04); }
-.hscroll-item h3 { margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.15rem; }
+.hscroll-item h3 { margin-bottom: 0.25rem; }
 .hscroll-item p { font-size: var(--fs-small); margin-bottom: 0; }
 
-.hscroll-controls {
-  display: flex;
-  gap: 0.5rem;
-  position: absolute;
-  top: -4.2rem;
-  right: 0;
-}
+.hscroll-controls { display: flex; gap: 0.5rem; position: absolute; top: -4.2rem; right: 0; }
 .hscroll-btn {
   width: 40px; height: 40px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   transition: background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
 }
 .hscroll-btn:hover { background: var(--ink); color: var(--paper); }
-@media (max-width: 640px) {
-  .hscroll-controls { position: static; margin-bottom: var(--space-2); justify-content: flex-end; }
-}
+@media (max-width: 640px) { .hscroll-controls { position: static; margin-bottom: var(--space-2); justify-content: flex-end; } }
 
-/* ================================================== EDITORIAL FULL-BLEED
-   Full-bleed image with a minimal bottom-left caption overlay — structural
-   pattern adapted from Aesop's homepage story cards (small eyebrow + short
-   line + link, no heavy text block over the image). */
-.editorial-band {
-  position: relative;
-  height: 72vh;
-  min-height: 420px;
-  overflow: hidden;
-}
-.editorial-band img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover;
-}
+/* ================================================== EDITORIAL FULL-BLEED */
+.editorial-band { position: relative; height: 72vh; min-height: 420px; overflow: hidden; }
+.editorial-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .editorial-band::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(0deg, rgba(4,38,21,0.7) 0%, rgba(4,38,21,0) 45%);
+  background: linear-gradient(0deg, rgba(var(--scrim-rgb),0.72) 0%, rgba(var(--scrim-rgb),0) 45%);
 }
 .editorial-band-cap {
   position: absolute;
   left: var(--container-pad);
   bottom: var(--space-4);
   z-index: 1;
-  color: var(--paper);
-  max-width: 46ch;
+  color: var(--on-scrim);
+  max-width: 42ch;
 }
-.editorial-band-cap .eyebrow { color: rgba(250,247,240,0.8); }
-.editorial-band-cap p { color: rgba(250,247,240,0.92); font-size: var(--fs-lede); margin-bottom: 0; }
+.editorial-band-cap p { color: rgba(var(--on-scrim-rgb), 0.94); font-size: var(--fs-lede); margin-bottom: 0; }
 
-/* ================================================== TEASER GRID (locations/business) */
-.teaser-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-}
-@media (max-width: 760px) {
-  .teaser-grid { grid-template-columns: 1fr; }
-}
-.teaser-card {
-  position: relative;
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  aspect-ratio: 5/4;
-  color: var(--paper);
-  display: flex;
-  align-items: flex-end;
-}
-.teaser-card img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-editorial);
-}
-.teaser-card:hover img { transform: scale(1.05); }
-.teaser-card::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(4,38,21,0) 40%, rgba(4,38,21,0.82) 100%);
-}
-.teaser-card-body {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-3);
-  width: 100%;
-}
-.teaser-card .eyebrow { color: rgba(250,247,240,0.8); }
-.teaser-card h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--paper); font-weight: 500; }
-.teaser-card p { color: rgba(250,247,240,0.88); font-size: var(--fs-small); margin-bottom: var(--space-2); }
-
-/* ================================================== FRANCHISE MENTION
-   Franchise is not the home page's protagonist, so this is written as a
-   single quiet line at the foot of the partnership section rather than a
-   dark full-width banner with its own eyebrow/heading/two-button template.
-   One sentence, one arrow link. */
+/* ================================================== FRANCHISE MENTION */
 .franchise-mention {
   display: flex;
   align-items: baseline;
@@ -652,25 +610,16 @@ section.band-tight { padding-block: var(--space-5); }
 }
 .franchise-mention p { margin: 0; max-width: 46ch; }
 
-/* ================================================== CTA BAND (franchise page close)
-   The one place on the franchise page where a direct ask is appropriate —
-   still just one heading, one line, one real button, one plain link.
-   No eyebrow, no duplicate pill pair. */
-.cta-band {
-  background: var(--ink);
-  color: var(--paper);
-  padding: var(--space-5) var(--space-4);
-  border-radius: var(--radius-m);
-  text-align: center;
-}
-.cta-band h2 { color: var(--paper); max-width: 26ch; margin-inline: auto; }
-.cta-band p { color: rgba(250,247,240,0.82); max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-3); }
+/* ================================================== CTA BAND */
+.cta-band { padding: var(--space-5) var(--space-4); border-radius: var(--radius-m); text-align: center; }
+.cta-band h2, .cta-band .h-major { max-width: 26ch; margin-inline: auto; }
+.cta-band p { max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-3); }
 .cta-band-actions { display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
 
 /* ================================================== FOOTER */
 .site-footer {
-  background: var(--ink);
-  color: rgba(250,247,240,0.85);
+  background: var(--inverse-bg);
+  color: rgba(var(--inverse-fg-rgb), 0.85);
   padding-block: var(--space-5) var(--space-3);
 }
 .footer-top {
@@ -678,152 +627,190 @@ section.band-tight { padding-block: var(--space-5); }
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: var(--space-4);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid rgba(250,247,240,0.14);
+  border-bottom: 1px solid rgba(var(--inverse-fg-rgb), 0.14);
 }
-@media (max-width: 800px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 480px) {
-  .footer-top { grid-template-columns: 1fr; }
-}
-.footer-brand img { height: 30px; margin-bottom: var(--space-2); }
-.footer-brand p { color: rgba(250,247,240,0.7); font-size: var(--fs-small); max-width: 32ch; }
-/* The brand's real tagline mark ("Thank you so matcha!") — used once,
-   quietly, rather than adding another line of written brand copy. */
-.footer-brand .footer-tagline-mark { height: 15px; width: auto; margin-top: var(--space-2); opacity: 0.55; }
+@media (max-width: 800px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+.footer-brand > img { height: 40px; width: auto; margin-bottom: var(--space-2); }
+.footer-brand p { color: rgba(var(--inverse-fg-rgb), 0.7); font-size: var(--fs-small); max-width: 34ch; }
+/* The brand's real script mark. At 15px it read as a smudge rather than
+   as words; at 34px "Thank you so matcha!" is legible, which is the only
+   reason to use it at all. */
+.footer-brand .footer-tagline-mark { height: 34px; width: auto; margin-top: var(--space-3); opacity: 0.8; }
 .footer-col h4 {
-  font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(250,247,240,0.55);
+  color: rgba(var(--inverse-fg-rgb), 0.55);
   margin-bottom: var(--space-2);
+  font-weight: 600;
 }
 .footer-col ul { display: flex; flex-direction: column; gap: 0.55rem; }
-.footer-col a { font-size: var(--fs-small); color: rgba(250,247,240,0.88); }
+.footer-col a { font-size: var(--fs-small); color: rgba(var(--inverse-fg-rgb), 0.88); }
 .footer-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.footer-col address { font-style: normal; font-size: var(--fs-small); line-height: var(--lh-body); }
+.footer-col address { font-style: normal; font-size: var(--fs-small); line-height: var(--lh-body); color: rgba(var(--inverse-fg-rgb), 0.85); }
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding-top: var(--space-3);
-  font-size: 0.78rem;
-  color: rgba(250,247,240,0.55);
+  font-size: var(--fs-caption);
+  color: rgba(var(--inverse-fg-rgb), 0.55);
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-/* ================================================== GALLERY / MASONRY */
-.masonry {
-  columns: 3 220px;
-  column-gap: var(--space-2);
-}
-@media (max-width: 700px) { .masonry { columns: 2 160px; } }
-.masonry figure {
-  break-inside: avoid;
-  margin: 0 0 var(--space-2);
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  cursor: zoom-in;
-  position: relative;
-}
-.masonry img { width: 100%; display: block; transition: transform var(--dur-med) var(--ease-editorial); }
-.masonry figure:hover img { transform: scale(1.03); }
-.masonry figcaption {
-  position: absolute; inset-inline: 0; bottom: 0;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.75rem;
-  color: var(--paper);
-  background: linear-gradient(0deg, rgba(4,38,21,0.78), rgba(4,38,21,0));
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-editorial);
-}
-.masonry figure:hover figcaption,
-.masonry figure:focus-within figcaption { opacity: 1; }
+/* ================================================== GALLERY
+   One gallery component, two uses (real photography / concept
+   renderings). No card frame, no border, no rounded box around the
+   thumbnail — the photograph is the object. The trigger is a real
+   <button> so it is keyboard operable. */
+.gallery { --gal-gap: var(--space-2); }
 
-.concept-note {
-  margin-top: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-m);
-  font-size: var(--fs-small);
-  color: var(--ink-soft);
-}
+.gallery-masonry { columns: 3 240px; column-gap: var(--gal-gap); }
+@media (max-width: 700px) { .gallery-masonry { columns: 2 150px; } }
+.gallery-masonry .gallery-item { break-inside: avoid; margin: 0 0 var(--gal-gap); width: 100%; }
 
-/* ---- Store Concepts ----
-   Identification as concept renderings is carried by the section intro
-   copy (see franchise.html), not a badge stamped on every tile — a plain
-   caption line below each image is enough. */
-.concept-grid {
+.gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+  gap: var(--gal-gap);
 }
-@media (max-width: 900px) { .concept-grid { grid-template-columns: repeat(2, 1fr); } }
-.concept-tile figure { margin: 0; }
-.concept-tile img {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: var(--radius-m);
-}
-.concept-caption {
+@media (max-width: 1080px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px)  { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.gallery-item {
   display: block;
-  margin-top: 0.5rem;
-  font-size: 0.78rem;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: zoom-in;
+  color: inherit;
+  width: 100%;
+}
+.gallery-item img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-s);
+  transition: opacity var(--dur-fast) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
+}
+.gallery-grid .gallery-item img { aspect-ratio: 4/5; object-fit: cover; }
+/* Hover feedback without a frame: the image lifts a hair and settles. */
+@media (hover: hover) {
+  .gallery-item:hover img { opacity: 0.88; }
+}
+.gallery-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Format label under a concept rendering. This is functional
+   information for a franchise prospect judging what fits their site —
+   it is not a decorative eyebrow, which is why it survives when the
+   decorative ones do not. */
+.gallery-label {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
   color: var(--ink-faint);
 }
+.gallery-masonry .gallery-label { margin-bottom: 0.2rem; }
 
-/* ---- lightbox ---- */
+.gallery-more { margin-top: var(--space-3); display: flex; justify-content: center; }
+.gallery-item[hidden] { display: none; }
+
+/* ---- Lightbox ---- */
 .lightbox {
   position: fixed; inset: 0; z-index: 900;
-  background: rgba(4,38,21,0.94);
-  display: flex; align-items: center; justify-content: center;
-  padding: var(--space-3);
+  background: rgba(var(--scrim-rgb), 0.95);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: clamp(0.75rem, 3vw, var(--space-3));
   opacity: 0; pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-editorial);
 }
 .lightbox.is-open { opacity: 1; pointer-events: auto; }
-.lightbox img { max-width: min(90vw, 1100px); max-height: 84vh; object-fit: contain; border-radius: var(--radius-m); }
-.lightbox-cap { color: var(--paper); font-size: var(--fs-small); text-align: center; margin-top: var(--space-2); max-width: 60ch; }
+.lightbox-stage {
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 100%;
+  /* leave room for the controls at both breakpoints */
+  max-height: 100%;
+}
+.lightbox img {
+  max-width: min(94vw, 1180px);
+  max-height: 72svh;
+  width: auto; height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-s);
+}
+.lightbox-meta { text-align: center; margin-top: var(--space-2); max-width: 60ch; }
+.lightbox-cap { color: var(--on-scrim); font-size: var(--fs-small); margin: 0; }
+/* Store Concepts say "Concept rendering"; the Photo Library never does. */
+.lightbox-kind {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--on-scrim-rgb), 0.6);
+}
+.lightbox-kind:empty { display: none; }
+.lightbox-count {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: var(--fs-caption);
+  color: rgba(var(--on-scrim-rgb), 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
 .lightbox-close, .lightbox-prev, .lightbox-next {
   position: absolute;
-  color: var(--paper);
-  font-size: 1.6rem;
-  width: 48px; height: 48px;
+  color: var(--on-scrim);
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
+  width: 48px; height: 48px;
+  background: rgba(var(--scrim-rgb), 0.55);
+  transition: background var(--dur-fast) var(--ease-editorial);
 }
-.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: rgba(250,247,240,0.12); }
+.lightbox-close svg, .lightbox-prev svg, .lightbox-next svg { width: 20px; height: 20px; }
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: rgba(var(--on-scrim-rgb), 0.22); }
 .lightbox-close { top: var(--space-2); right: var(--space-2); }
 .lightbox-prev { left: var(--space-2); top: 50%; transform: translateY(-50%); }
 .lightbox-next { right: var(--space-2); top: 50%; transform: translateY(-50%); }
 
-/* ================================================== PAGE INTRO (franchise page) */
-.page-intro { padding-top: calc(var(--nav-h) + var(--space-5)); padding-bottom: var(--space-5); }
+/* Mobile: image close to full width, prev/next moved OFF the image to a
+   bar under it, close button large and within thumb reach. */
+@media (max-width: 720px) {
+  .lightbox img { max-width: 100vw; max-height: 62svh; border-radius: 0; }
+  .lightbox-prev, .lightbox-next {
+    position: static; transform: none;
+    width: 56px; height: 56px;
+    background: rgba(var(--on-scrim-rgb), 0.14);
+  }
+  .lightbox-nav { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
+  .lightbox-close { width: 44px; height: 44px; top: var(--space-2); right: var(--space-2); }
+}
+@media (min-width: 721px) { .lightbox-nav { display: contents; } }
+
+/* ================================================== PAGE INTRO */
+.page-intro { padding-top: calc(var(--nav-h) + var(--space-5)); padding-bottom: var(--space-4); }
 .page-intro h1 { max-width: 20ch; }
 
-/* ================================================== 20 BENEFITS — EDITORIAL SEQUENCE
-   Replaces a uniform 20-cell card grid (spec-sheet/sales-deck reading) with
-   four grouped clusters that reflect what the copy actually says (product
-   & brand strength / day-to-day operations / how the money works / market
-   & growth). Inside each group, the single most concrete benefit runs as a
-   lead paragraph (optionally paired with a real store photo); the rest of
-   the group follows as a plain, read-in-order list separated by hairlines
-   — no per-item box, no repeated icon, no per-item number badge. The
-   "Benefit NN" label is kept only inline, small, next to its own title —
-   it is a reference count (20 of them, as promised), not a decorative
-   ranking system. */
+/* ================================================== 20 BENEFITS
+   Grouped by what the copy actually covers. No "Benefit NN" label: a
+   jumping, non-sequential number reads as a data-loading bug, and the
+   count is already promised in the heading. Inside a group the most
+   concrete item runs as a lead (paired with real store photography where
+   there is one), the rest follow as a plain list on hairlines — no card,
+   no icon, no badge. */
 .benefit-group { margin-top: var(--space-6); }
-.benefit-group:first-child { margin-top: var(--space-4); }
+.benefit-group:first-of-type { margin-top: var(--space-4); }
 .benefit-group-name {
   font-size: var(--fs-small);
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: var(--ink-faint);
   margin-bottom: var(--space-2);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .benefit-lead {
@@ -833,76 +820,251 @@ section.band-tight { padding-block: var(--space-5); }
   align-items: center;
   margin-bottom: var(--space-3);
 }
-.benefit-lead.no-media { grid-template-columns: 1fr; max-width: 62ch; }
-@media (max-width: 760px) {
-  .benefit-lead { grid-template-columns: 1fr; gap: var(--space-2); }
-}
+.benefit-lead.no-media { grid-template-columns: 1fr; max-width: 60ch; }
+.benefit-lead.wide-media { grid-template-columns: 1.25fr 1fr; }
+@media (max-width: 760px) { .benefit-lead, .benefit-lead.wide-media { grid-template-columns: 1fr; gap: var(--space-2); } }
 .benefit-lead-media { border-radius: var(--radius-m); overflow: hidden; }
 .benefit-lead-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-.benefit-lead h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-.benefit-lead .benefit-tag { font-size: 0.78rem; color: var(--ink-faint); font-weight: 600; margin-right: 0.5em; }
+.benefit-lead-media.tall img { aspect-ratio: 3/4; }
+.benefit-lead .h-major-sm { margin-bottom: 0.5rem; }
 .benefit-lead p { font-size: var(--fs-lede); color: var(--ink-soft); margin-bottom: 0; }
 
-.benefit-list-plain {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 var(--space-4);
-}
+.benefit-list-plain { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); }
 @media (max-width: 760px) { .benefit-list-plain { grid-template-columns: 1fr; } }
-.benefit-row-plain {
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--line);
-}
-.benefit-row-plain h4 {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin: 0 0 0.3rem;
-}
-.benefit-row-plain .benefit-tag { font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; margin-right: 0.5em; }
+.benefit-row-plain { padding-block: var(--space-2); border-top: 1px solid var(--line); }
+.benefit-row-plain h4 { margin: 0 0 0.3rem; }
 .benefit-row-plain p { font-size: var(--fs-small); margin: 0; }
 
 /* ================================================== VALUES / SUPPORT LIST */
 .value-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
 @media (max-width: 700px) { .value-list { grid-template-columns: 1fr; } }
 .value-row { border-top: 1px solid var(--line-strong); padding-top: var(--space-2); }
-.value-row h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.4rem; }
+.value-row h3 { margin-bottom: 0.4rem; }
 .value-row p { font-size: var(--fs-small); }
 
-/* ================================================== JOIN / CLOSING BAND */
-.join-band { text-align: center; }
-.join-band h2 { max-width: 26ch; margin-inline: auto; }
-.join-band p { max-width: 60ch; margin-inline: auto; }
+/* ================================================== GLOBAL FOOTPRINT (franchise page)
+   No eyebrow, no 01/02/03, no grid of identical country cards, no flag
+   row, no invented statistics. The country information IS the design:
+   one line of plain arithmetic drawn from the data file, then the
+   markets set as a reading list with their cities. */
+.footprint-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+}
+.footprint-lead b { font-weight: 500; }
 
-/* ================================================== RESOURCE LIST
-   Three items that don't need to look like product cards — a plain list,
-   separated by rules, name/description/link running left to right. No
-   border box per item. */
-.resource-list { margin-top: var(--space-3); }
-.resource-row {
+.footprint-markets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); }
+@media (max-width: 760px) { .footprint-markets { grid-template-columns: 1fr; } }
+.footprint-market {
   display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  gap: var(--space-3);
+  grid-template-columns: minmax(7.5rem, auto) 1fr;
+  gap: var(--space-2) var(--space-3);
   align-items: baseline;
   padding-block: var(--space-2);
   border-top: 1px solid var(--line);
 }
-.resource-row:last-child { border-bottom: 1px solid var(--line); }
-.resource-row h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0; }
-.resource-row p { font-size: var(--fs-small); margin: 0; }
-@media (max-width: 700px) {
-  .resource-row { grid-template-columns: 1fr; gap: 0.4rem; }
+.footprint-market .country {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.footprint-market .detail { font-size: var(--fs-small); color: var(--ink-soft); }
+.footprint-market .detail .cities { display: block; color: var(--ink-faint); margin-top: 0.15rem; }
+.footprint-actions { margin-top: var(--space-4); }
+
+/* ================================================== LOCATIONS PAGE */
+.locations-hero { padding-top: calc(var(--nav-h) + var(--space-4)); padding-bottom: var(--space-3); }
+.locations-hero h1 { max-width: 16ch; }
+.locations-hero .lede { margin-top: var(--space-2); }
+
+/* Counts, stated plainly. Not a statistics strip — no icons, no boxes,
+   no invented figures; every number is computed from data/locations.js. */
+.locations-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.locations-count b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; margin-right: 0.35rem; letter-spacing: -0.01em; color: var(--ink); }
+.locations-count span { display: inline-flex; align-items: baseline; }
+
+/* Map + directory. Desktop: a large map on the left carrying the page,
+   the directory as an editorial column on the right — not a card deck. */
+.locations-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 980px) { .locations-layout { grid-template-columns: 1fr; } }
+
+.map-frame {
+  position: relative;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--map-ground);
+  border: 1px solid var(--line);
+}
+#mt-map {
+  width: 100%;
+  height: clamp(420px, 66vh, 720px);
+  background: var(--map-ground);
+}
+@media (max-width: 980px) { #mt-map { height: clamp(360px, 52vh, 460px); } }
+
+/* Restrained map: the OSM raster is desaturated so the brand-green pins
+   are the only saturated thing on it. */
+.leaflet-tile-pane { filter: saturate(0.42) contrast(0.94) brightness(1.03); }
+:root[data-theme="matcha"] .leaflet-tile-pane { filter: var(--map-tile-filter); }
+.leaflet-container { font-family: var(--font-body); background: var(--map-ground); }
+.leaflet-container a { color: var(--ink); }
+.leaflet-control-attribution {
+  background: rgba(var(--paper-rgb), 0.85) !important;
+  color: var(--ink-soft) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: var(--ink) !important; }
+.leaflet-bar a {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--line) !important;
+}
+.leaflet-bar a:hover { background: var(--paper-dim) !important; }
+
+/* Brand-colour pin. The emblem is not legible at marker size, so the
+   marker is a plain brand-green pin with a contrasting ring instead. */
+.mt-pin {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--map-pin);
+  border: 3px solid var(--map-pin-ring);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+.mt-pin-wrap:focus-visible { outline: 2px solid var(--map-pin); outline-offset: 3px; }
+.mt-marker.is-active .mt-pin { transform: scale(1.45); }
+/* A grouped marker standing for more than one store in one place. */
+.mt-pin.is-cluster {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  color: var(--map-pin-ring);
+  font-family: var(--font-body);
 }
 
-/* ================================================== FC MODAL */
+.leaflet-popup-content-wrapper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-hard);
+}
+.leaflet-popup-tip { background: var(--paper); }
+.leaflet-popup-content { margin: 0.9rem 1rem; font-size: var(--fs-small); line-height: 1.55; }
+.leaflet-popup-content .pop-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; display: block; margin-bottom: 0.15rem; }
+.leaflet-popup-content .pop-place { color: var(--ink-faint); font-size: var(--fs-caption); letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+.leaflet-popup-content .pop-addr { color: var(--ink-soft); margin: 0 0 0.5rem; }
+.leaflet-popup-content .pop-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.leaflet-popup-content .pop-links a { font-weight: 600; border-bottom: 1px solid var(--line-strong); }
+.leaflet-popup-close-button { color: var(--ink-faint) !important; }
+
+/* Country / city / store directory. Reachable entirely without the map. */
+.directory { max-height: clamp(420px, 66vh, 720px); overflow-y: auto; padding-right: 0.25rem; }
+@media (max-width: 980px) { .directory { max-height: none; overflow: visible; } }
+
+.country-filter {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+.country-chip {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+.country-chip:hover { border-color: var(--ink); color: var(--ink); }
+.country-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.dir-country { margin-bottom: var(--space-4); }
+.dir-country-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.dir-country-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  background: none; border: none; padding: 0; text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dir-country-name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.dir-country-meta { font-size: var(--fs-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.dir-country-note { font-size: var(--fs-small); color: var(--ink-soft); margin: 0.35rem 0 var(--space-2); max-width: 42ch; }
+
+.dir-city { margin-top: var(--space-2); }
+.dir-city-name {
+  font-size: var(--fs-caption);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: none; border: none; padding: 0 0 0.4rem; text-align: left;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dir-city-name:hover { color: var(--ink); }
+
+.dir-store {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: padding-left var(--dur-fast) var(--ease-editorial);
+}
+.dir-store:hover { padding-left: 0.4rem; }
+.dir-store .name { display: block; font-weight: 600; font-size: 0.95rem; }
+.dir-store .addr { display: block; font-size: var(--fs-caption); color: var(--ink-faint); margin-top: 0.15rem; line-height: 1.5; }
+.dir-store .hours { display: block; font-size: var(--fs-caption); color: var(--ink-soft); margin-top: 0.2rem; }
+.dir-store.is-active { padding-left: 0.4rem; }
+.dir-store.is-active .name { text-decoration: underline; text-underline-offset: 4px; }
+
+.dir-pending {
+  font-size: var(--fs-small);
+  color: var(--ink-faint);
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  margin: 0;
+}
+
+.dir-links { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2); }
+.dir-links a { font-size: var(--fs-small); font-weight: 600; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+.dir-links a:hover { border-color: var(--ink); }
+
+/* ================================================== FC QUICK VIEW
+   An excerpt whose whole job is "understand the franchise in under a
+   minute": heading, four points, one ask. No numbering. */
 .fc-overlay {
   position: fixed; inset: 0; z-index: 800;
-  background: rgba(4,38,21,0.6);
+  background: rgba(var(--scrim-rgb), 0.62);
   opacity: 0; pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-editorial);
 }
@@ -921,77 +1083,89 @@ section.band-tight { padding-block: var(--space-5); }
   box-shadow: var(--shadow-soft);
 }
 .fc-modal.is-open { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .fc-modal { transition: none; }
+}
 
 .fc-modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--container-pad);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--container-pad);
   border-bottom: 1px solid var(--line);
   flex: 0 0 auto;
 }
-.fc-modal-head .eyebrow { margin: 0; }
-.fc-modal-close {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  position: relative;
-  flex: 0 0 auto;
-}
+.fc-modal-title { font-size: var(--fs-caption); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+.fc-modal-close { width: 44px; height: 44px; border-radius: 50%; position: relative; flex: 0 0 auto; }
 .fc-modal-close::before, .fc-modal-close::after {
   content: "";
-  position: absolute; left: 20%; top: 50%;
-  width: 60%; height: 1.5px;
+  position: absolute; left: 25%; top: 50%;
+  width: 50%; height: 1.5px;
   background: var(--ink);
 }
 .fc-modal-close::before { transform: rotate(45deg); }
 .fc-modal-close::after { transform: rotate(-45deg); }
 .fc-modal-close:hover { background: var(--paper-dim); }
 
-.fc-modal-media {
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  margin: 0 calc(-1 * var(--container-pad)) var(--space-3);
-}
+.fc-modal-media { aspect-ratio: 16/10; overflow: hidden; margin: 0 calc(-1 * var(--container-pad)) var(--space-3); }
 .fc-modal-media img { width: 100%; height: 100%; object-fit: cover; }
 
-.fc-modal-body {
-  overflow-y: auto;
-  padding: var(--space-3) var(--container-pad) var(--space-5);
-  flex: 1 1 auto;
-}
+.fc-modal-body { overflow-y: auto; padding: var(--space-3) var(--container-pad) var(--space-5); flex: 1 1 auto; -webkit-overflow-scrolling: touch; }
 .fc-modal-body h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 0.5rem; }
 .fc-modal-body > .lede { margin-bottom: var(--space-4); font-size: 1rem; }
 
-.fc-benefit-list {
-  margin-bottom: var(--space-4);
-}
-.fc-benefit-row {
-  padding: var(--space-2) 0;
-  border-top: 1px solid var(--line);
-}
+.fc-benefit-list { margin-bottom: var(--space-4); }
+.fc-benefit-row { padding: var(--space-2) 0; border-top: 1px solid var(--line); }
 .fc-benefit-row:last-child { border-bottom: 1px solid var(--line); }
-.fc-benefit-row .n { font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; letter-spacing: 0.04em; }
-.fc-benefit-row h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0.2rem 0 0.3rem; }
+.fc-benefit-row h4 { margin: 0 0 0.3rem; }
 .fc-benefit-row p { font-size: 0.9rem; margin: 0; color: var(--ink-soft); }
 
 .fc-join {
-  background: var(--ink);
-  color: var(--paper);
-  padding: var(--space-3) 0;
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  padding: var(--space-3) var(--container-pad);
+  margin-inline: calc(-1 * var(--container-pad));
   margin-bottom: var(--space-4);
 }
-.fc-join h3 { font-family: var(--font-display); color: var(--paper); font-size: 1.3rem; font-weight: 500; }
-.fc-join p { color: rgba(250,247,240,0.85); font-size: 0.9rem; margin-bottom: 0; }
-/* .fc-join sits inside fc-modal-body's padded column already; give it its
-   own full-bleed dark band so it reads as a pause, not another card. */
-.fc-modal-body .fc-join {
-  margin-inline: calc(-1 * var(--container-pad));
-  padding-inline: var(--container-pad);
+.fc-join h3 { color: var(--inverse-fg); margin-bottom: 0.4rem; }
+.fc-join p { color: rgba(var(--inverse-fg-rgb), 0.85); font-size: 0.9rem; margin-bottom: 0; }
+
+.fc-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.fc-actions .btn-block { justify-content: center; }
+
+@media (max-width: 640px) {
+  .fc-modal { width: 100%; }
+  .fc-actions .btn-block { width: 100%; }
 }
 
-.fc-actions { display: flex; flex-direction: column; gap: 0.7rem; }
-.fc-actions .btn-block { justify-content: center; width: 100%; }
-.fc-actions .link-arrow { justify-content: center; }
+/* ================================================== PHOTO LIBRARY NOTE
+   Was a dashed box that read like an admin panel. Photographs are the
+   star; the note is prose. */
+.library-note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--ink-faint);
+  max-width: 60ch;
+}
 
-/* ================================================== FOCUS TRAP HELPERS */
+/* ================================================== RESOURCES
+   Three distinct things (photography / renderings / the PDF), told
+   apart by type and rules rather than by three identical cards. */
+.resource-list { margin-top: var(--space-3); }
+.resource-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.8fr) 2fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.resource-row:last-child { border-bottom: 1px solid var(--line); }
+.resource-row h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+.resource-row p { font-size: var(--fs-small); margin: 0; }
+@media (max-width: 760px) { .resource-row { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+/* ================================================== UTIL */
 [hidden] { display: none !important; }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }

@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Theme applied before first paint so MATCHA mode never flashes the
+     default paper ground on load. Must stay above the stylesheets. -->
+<script>(function(){try{if(localStorage.getItem("mt-theme")==="matcha")document.documentElement.setAttribute("data-theme","matcha");}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MATCHA TIMES — Matcha, made for every day.</title>
-<meta name="description" content="Authentic Japanese matcha, made for everyday life. Discover MATCHA TIMES drinks, sweets, and stores across Cambodia and Thailand, expanding across Asia.">
+<meta name="description" content="Authentic Japanese matcha, made for everyday life. MATCHA TIMES stores in Japan, Cambodia, Thailand, Indonesia and Pakistan.">
 <link rel="canonical" href="https://matcha-times.com/v3/en/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MATCHA TIMES — Matcha, made for every day.">
-<meta property="og:description" content="Rooted in Japan. Made to be enjoyed everywhere. Discover MATCHA TIMES drinks, sweets, and stores.">
+<meta property="og:description" content="Rooted in Japan. Made to be enjoyed everywhere.">
 <meta property="og:image" content="../assets/images/store/storefront-evening-customers.jpg">
 <meta property="og:url" content="https://matcha-times.com/v3/en/index.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,39 +31,40 @@
 
 <header class="site-header site-header--on-hero" data-site-header>
   <div class="container">
-    <a class="brand-mark" href="index.html" aria-label="MATCHA TIMES home">
+    <a class="brand-mark" href="index.html" aria-label="MATCHA TIMES — home">
       <img src="../assets/img/brand/mt-horizontal-dark.svg" alt="MATCHA TIMES">
     </a>
     <nav class="nav-primary" aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="index.html#matcha" aria-current="page">Our Matcha</a></li>
-        <li><a href="index.html#locations">Locations</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="franchise.html">Business</a></li>
+        <li><a href="index.html#matcha">Our Matcha</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="index.html#about" aria-current="page">About</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
       </ul>
-      <a class="nav-cta" href="franchise.html">Franchise</a>
-      <button class="hamburger" data-hamburger aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="theme-dot" aria-hidden="true"></span>Matcha mode
+      </button>
+      <button class="hamburger" type="button" data-hamburger aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </div>
 </header>
 
-<div class="mobile-nav" id="mobile-nav" data-mobile-nav>
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
   <div class="mobile-nav-top">
     <span class="brand-mark"><img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES"></span>
-    <button class="mobile-nav-close" data-mobile-nav-close aria-label="Close menu"></button>
+    <button class="mobile-nav-close" type="button" data-mobile-nav-close aria-label="Close menu"></button>
   </div>
   <nav class="mobile-nav-links" aria-label="Mobile">
-    <a href="index.html#matcha" aria-current="page">Our Matcha</a>
-    <a href="index.html#locations">Locations</a>
-    <a href="index.html#about">About</a>
-    <a href="franchise.html">Business</a>
+    <a href="index.html#matcha">Our Matcha</a>
+    <a href="locations.html">Locations</a>
+    <a href="index.html#about" aria-current="page">About</a>
+    <a href="franchise.html">Franchise</a>
   </nav>
-  <a class="mobile-nav-franchise" href="franchise.html">
-    Franchise
-    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
+  <button class="mobile-nav-theme" type="button" data-theme-toggle aria-pressed="false">
+    Matcha mode <span class="theme-state" data-theme-state>Off</span>
+  </button>
   <div class="mobile-nav-foot">
     <a href="mailto:info@matcha-times.com">Contact</a>
     <a href="https://instagram.com/matchatimes.jp" target="_blank" rel="noopener">Instagram</a>
@@ -71,14 +75,16 @@
 
   <section class="hero">
     <div class="hero-media">
-      <img src="../assets/images/store/storefront-evening-customers.jpg" alt="MATCHA TIMES storefront glowing at dusk, with customers stepping in for a drink." width="2400" height="3200">
+      <img src="../assets/images/store/storefront-evening-customers.jpg" alt="Four guests standing under the illuminated MATCHA TIMES sign at a store entrance at night." width="2400" height="3200">
     </div>
     <div class="container hero-content">
       <h1>Matcha, made for every day.</h1>
       <p class="lede">Rooted in Japan. Made to be enjoyed everywhere.</p>
+      <!-- One primary action, one restrained text link. The same
+           decision at every width — no stacked full-width pills. -->
       <div class="hero-actions">
-        <a class="btn btn-primary btn-on-dark magnetic" href="#about">Discover MATCHA TIMES</a>
-        <a class="btn btn-ghost btn-on-dark magnetic" href="#locations">Find a Store</a>
+        <a class="btn btn-primary btn-on-dark" href="locations.html">Find a store</a>
+        <a class="link-arrow btn-on-dark" href="#about">What we're about<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
     <span class="scroll-indicator" aria-hidden="true">
@@ -86,18 +92,19 @@
     </span>
   </section>
 
-  <!-- ============================================= BRAND INTRODUCTION -->
+  <!-- ============================================= BRAND — the thinking.
+       Sourcing belongs to Our Matcha, and one short line belongs to the
+       footer. It used to appear in all three. -->
   <section class="band" id="about">
     <div class="container">
-      <h2>Tradition on the inside. Freedom on the outside.</h2>
+      <h2 class="measure-wide">Tradition on the inside. Freedom on the outside.</h2>
       <div class="pillars-lead reveal-up">
-        <h3>Matcha selected from Japan's noted tea-growing regions.</h3>
-        <p>Chosen for origin and method, so the same quality shows up in every cup — whether that's a latte, a taiyaki, or a tin to take home.</p>
+        <p>Matcha in Japan is bound up with ceremony. MATCHA TIMES keeps the part that matters — the leaf, the care, the making of it in front of you — and lets go of the part that keeps people out.</p>
       </div>
       <div class="pillars-notes reveal-stagger">
         <div>
           <h3>Built to be shared</h3>
-          <p>Matcha Taiyaki and matcha soft serve sit next to the lattes — a menu made for a table, not just a cup in hand.</p>
+          <p>Matcha taiyaki and matcha soft serve sit next to the lattes — a menu made for a table, not just a cup in hand.</p>
         </div>
         <div>
           <h3>An everyday price</h3>
@@ -107,122 +114,119 @@
     </div>
   </section>
 
-  <!-- ============================================= MATCHA / PRODUCT EXPERIENCE -->
+  <!-- ============================================= OUR MATCHA — the product. -->
   <section class="band band-dim" id="matcha">
     <div class="container">
       <div class="split reveal-up">
         <div class="split-media">
-          <img src="../assets/images/live/cup-closeup-hand.jpg" alt="A MATCHA TIMES matcha drink and a Matcha Lover tin displayed together on a store counter." loading="lazy">
+          <img src="../assets/images/live/ceremonial-tins-label-detail.jpg" alt="Two MATCHA TIMES ceremonial matcha tins in deep green and gold, labelled Shizuoka and Uji." loading="lazy">
         </div>
         <div class="split-text">
           <h2>One leaf, chosen by region.</h2>
-          <p class="lede">We select matcha from Japan's noted tea-growing regions for aroma, umami, and depth — the same standard behind every drink, every can, every cup.</p>
+          <p class="lede">Shizuoka and Uji are not interchangeable. We choose by region for aroma, umami and depth, and sell the tins under their own names rather than blending them into one house matcha.</p>
+          <p>The same leaf goes into the drinks, the sweets and the tin you take home — there is no second-grade matcha behind the counter.</p>
         </div>
       </div>
 
       <div class="section-head reveal-up" style="margin-top:var(--space-6);">
-        <div>
-          <h2>A few places to start</h2>
-        </div>
+        <div><h3>A few things to start with</h3></div>
       </div>
       <div class="hscroll-wrap reveal-up">
         <div class="hscroll-controls">
-          <button class="hscroll-btn" data-hscroll="prev" aria-label="Scroll menu left">‹</button>
-          <button class="hscroll-btn" data-hscroll="next" aria-label="Scroll menu right">›</button>
+          <button class="hscroll-btn" type="button" data-hscroll="prev" aria-label="Scroll left">‹</button>
+          <button class="hscroll-btn" type="button" data-hscroll="next" aria-label="Scroll right">›</button>
         </div>
-        <div class="hscroll" tabindex="0" role="group" aria-label="Signature menu, scroll horizontally">
+        <div class="hscroll" tabindex="0" role="group" aria-label="A few things to start with — scroll horizontally">
           <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/franchise/photo-library/IMG_0415.jpg" alt="Iced matcha drinks topped with taiyaki, lined up on a MATCHA TIMES counter." loading="lazy"></div>
+            <div class="hscroll-media"><img src="../assets/images/live/tote-bags-product.jpg" alt="Close-up of a MATCHA TIMES cup, the brand emblem printed on the side, matcha settling over milk." loading="lazy"></div>
             <h3>Matcha Latte</h3>
-            <p>Aromatic matcha and milk, perfectly balanced.</p>
+            <p>Aromatic matcha and milk, balanced rather than sweetened into submission.</p>
           </div>
           <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/live/product-red-bean-latte-graphic.jpg" alt="Matcha Red Bean Latte, a real MATCHA TIMES product photo." loading="lazy"></div>
-            <h3>Azuki Matcha Latte</h3>
-            <p>A traditional cup balancing plump azuki bean sweetness with matcha.</p>
-          </div>
-          <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/live/storefront-glass-signage.jpg" alt="Matcha Taiyaki, a fish-shaped Japanese sweet with matcha cream filling." loading="lazy"></div>
+            <div class="hscroll-media"><img src="../assets/images/live/storefront-glass-signage.jpg" alt="Close-up of freshly pressed taiyaki, fish-shaped and golden." loading="lazy"></div>
             <h3>Matcha Taiyaki</h3>
-            <p>Crispy outside, melty matcha cream inside.</p>
+            <p>Crisp outside, matcha cream inside. Also the thing that sits on top of the drinks.</p>
           </div>
           <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/images/store/retail-shelf-matcha-goods.jpg" alt="A retail shelf displaying matcha tins, bamboo whisks, and gift items." loading="lazy"></div>
-            <h3>Ceremonial Matcha Can</h3>
-            <p>Take a region's matcha home with you.</p>
+            <div class="hscroll-media"><img src="../assets/images/live/two-drinks-taiyaki-topper.jpg" alt="A bowl of finely shaved matcha ice topped with two white dango and a spoon of red bean." loading="lazy"></div>
+            <h3>Sweets, too</h3>
+            <p>Shaved matcha ice with dango and red bean — the counter is not only drinks.</p>
           </div>
           <div class="hscroll-item">
-            <div class="hscroll-media"><img src="../assets/franchise/photo-library/IMG_1788.jpg" alt="MATCHA TIMES staff members preparing drinks together at the counter." loading="lazy"></div>
+            <div class="hscroll-media"><img src="../assets/images/store/retail-shelf-matcha-goods.jpg" alt="A store shelf of MATCHA TIMES matcha tins, tote bags, caps and gift items." loading="lazy"></div>
+            <h3>Take a tin home</h3>
+            <p>The same ceremonial matcha we serve, plus whisks, bowls and gift sets.</p>
+          </div>
+          <div class="hscroll-item">
+            <div class="hscroll-media"><img src="../assets/franchise/photo-library/IMG_1788.jpg" alt="Two MATCHA TIMES staff in green aprons behind a compact store counter." loading="lazy"></div>
             <h3>Made in the moment</h3>
-            <p>Measured, whisked, and handed to you fresh.</p>
+            <p>Measured, whisked and handed over fresh, at a counter small enough to watch.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================= EDITORIAL FULL-BLEED -->
+  <!-- ============================================= EDITORIAL FULL-BLEED
+       No eyebrow. "A small happiness" labelled the photograph without
+       explaining anything; the line underneath already does that. -->
   <section class="editorial-band reveal-fade">
-    <img src="../assets/images/gallery/team-group-indoor.jpg" alt="Guests in kimono holding MATCHA TIMES drinks by a window, inside a store." loading="lazy">
+    <img src="../assets/images/gallery/team-group-indoor.jpg" alt="Three guests in kimono holding matcha drinks beside a shoji window inside a MATCHA TIMES store." loading="lazy">
     <div class="editorial-band-cap">
-      <span class="eyebrow">A small happiness</span>
-      <p>A cup that fits into an ordinary afternoon, wherever you happen to be.</p>
+      <p>A cup that fits into an ordinary afternoon, wherever the afternoon happens to be.</p>
     </div>
   </section>
 
-  <!-- ============================================= LOCATIONS TEASER -->
-  <section class="band" id="locations">
-    <div class="container">
-      <div class="section-head reveal-up">
+  <!-- =============================================================
+       LOWER HALF — one editorial flow, not three identical blocks.
+       1 Locations: full-bleed photograph, the biggest claim on the page
+       2 Business:  offset, medium image, small text — a quieter passage
+       3 Franchise: no image at all, a narrow indented column
+       Deliberately three different structures at three different
+       photo scales, and not one shared max-width.
+       ============================================================= -->
+
+  <section class="band-close" id="locations">
+    <div class="flow-bleed reveal-fade">
+      <div class="flow-bleed-media">
+        <img src="../assets/images/live/two-cups-taiyaki-topper.jpg" alt="A crowd of customers waiting at a street-side MATCHA TIMES kiosk under its lit menu boards." loading="lazy">
+      </div>
+      <div class="flow-bleed-text offset-right">
         <div>
-          <h2>From Japan, into new cities.</h2>
+          <h2>From one Tokyo counter to <span data-mt-markets-word>five</span> countries.</h2>
+          <p><span data-mt-stores-word>Eight</span> stores listed across <span data-mt-cities-word>four</span> cities, and <span data-mt-pending-word>two</span> further markets whose store addresses are still to be published. All of them serve the same matcha.</p>
+          <p style="margin-top:var(--space-3);">
+            <a class="link-arrow" href="locations.html">Explore worldwide locations<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
         </div>
-        <p class="lede">MATCHA TIMES operates today in Cambodia and Thailand, expanding across Asia.</p>
-      </div>
-      <div class="teaser-grid reveal-stagger">
-        <div class="teaser-card">
-          <img src="../assets/images/live/staff-portrait-smiling.jpg" alt="A branded MATCHA TIMES kiosk food cart, parked streetside." loading="lazy">
-          <div class="teaser-card-body">
-            <span class="eyebrow">Operating now</span>
-            <h3>Cambodia &amp; Thailand</h3>
-            <p>Directly and through franchise partners, serving matcha in two markets today.</p>
-          </div>
-        </div>
-        <div class="teaser-card">
-          <img src="../assets/images/live/two-cups-taiyaki-topper.jpg" alt="A crowd of customers gathered around a MATCHA TIMES kiosk counter." loading="lazy">
-          <div class="teaser-card-body">
-            <span class="eyebrow">Growing</span>
-            <h3>Expanding across Asia</h3>
-            <p>New cities and new partners are on the way — the details, when they're ready.</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero-actions" style="margin-top:var(--space-3);">
-        <a class="btn btn-primary" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Find%20a%20Store">Find a Store</a>
       </div>
     </div>
   </section>
 
-  <!-- ============================================= PARTNERSHIP, MEDIA & FRANCHISE -->
-  <section class="band band-dim">
+  <section class="band">
     <div class="container">
-      <div class="split reverse reveal-up">
-        <div class="split-media">
-          <img src="../assets/images/store/retail-shelf-matcha-goods.jpg" alt="A retail shelf of MATCHA TIMES matcha goods and products." loading="lazy">
+      <div class="flow-offset text-first reveal-up">
+        <div class="flow-offset-text">
+          <h3>Partnership &amp; media</h3>
+          <p>Press, collaborations, wholesale and events — MATCHA TIMES works with people who want to put matcha somewhere it hasn't been.</p>
+          <p style="margin-top:var(--space-2);">
+            <a class="link-arrow" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; partnership<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
         </div>
-        <div class="split-text">
-          <h2>Partnership &amp; media.</h2>
-          <p>From franchise partnerships to press and collaboration inquiries, MATCHA TIMES works with people who want to bring matcha to more places.</p>
-          <div class="hero-actions">
-            <a class="btn btn-ghost" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; Partnership</a>
-          </div>
-          <div class="franchise-mention" style="margin-top:var(--space-4);">
-            <p>Franchise partners run MATCHA TIMES stores in their own cities under simple, hands-on operations — no prior food-service experience required.</p>
-            <span style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
-              <button class="link-arrow" data-fc-trigger style="background:none;border-bottom:1px solid var(--line-strong);">Quick view<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <a class="link-arrow" href="franchise.html">Franchise details<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </span>
-          </div>
+        <div class="flow-offset-media">
+          <img src="../assets/images/live/staff-portrait-smiling.jpg" alt="A dark green MATCHA TIMES mobile store, built into a small truck, parked on a street." loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-close" style="padding-bottom:var(--space-6);">
+    <div class="container">
+      <div class="flow-quiet reveal-up">
+        <p>Franchise partners run MATCHA TIMES stores in their own cities. Simple operations, no large kitchen, and no prior food-service experience required.</p>
+        <div class="hero-actions" style="margin-top:var(--space-3);">
+          <a class="link-arrow" href="franchise.html">The franchise, in full<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="link-underline" type="button" data-fc-trigger>Quick view</button>
         </div>
       </div>
     </div>
@@ -235,7 +239,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES">
-        <p>Matcha selected from Japan's noted tea-growing regions. Operating in Cambodia and Thailand, expanding across Asia.</p>
+        <p>Japanese matcha, served daily in <span data-mt-markets-word>five</span> countries.</p>
         <img class="footer-tagline-mark" src="../assets/img/brand/mt-script-white.svg" alt="Thank you so matcha!">
       </div>
       <div class="footer-col">
@@ -243,7 +247,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="index.html#matcha">Our Matcha</a></li>
-          <li><a href="index.html#locations">Locations</a></li>
+          <li><a href="locations.html">Locations</a></li>
           <li><a href="index.html#about">About</a></li>
         </ul>
       </div>
@@ -251,7 +255,7 @@
         <h4>Business</h4>
         <ul>
           <li><a href="franchise.html">Franchise</a></li>
-          <li><a href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; Partnership</a></li>
+          <li><a href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; partnership</a></li>
           <li><a href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener">Franchise PDF</a></li>
         </ul>
       </div>
@@ -268,61 +272,62 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 MATCHA TIMES Co., Ltd.</span>
-      <span>Design v3 — Phase 1</span>
+      <span>Design v3</span>
     </div>
   </div>
 </footer>
 
-<!-- ============================================= FRANCHISE MODAL -->
+<!-- ============================================= FRANCHISE QUICK VIEW -->
 <div class="fc-overlay" data-fc-overlay hidden></div>
-<div class="fc-modal" data-fc-modal role="dialog" aria-modal="true" aria-label="MATCHA TIMES franchise overview" aria-hidden="true">
+<div class="fc-modal" data-fc-modal role="dialog" aria-modal="true" aria-labelledby="fc-heading" aria-hidden="true">
   <div class="fc-modal-head">
-    <span class="eyebrow" style="margin:0;">MATCHA TIMES Master Franchise</span>
-    <button class="fc-modal-close" data-fc-close aria-label="Close franchise overview"></button>
+    <span class="fc-modal-title">Franchise — quick view</span>
+    <button class="fc-modal-close" type="button" data-fc-close aria-label="Close quick view"></button>
   </div>
   <div class="fc-modal-body">
     <div class="fc-modal-media">
-      <img src="../assets/franchise/photo-library/IMG_0415.jpg" alt="MATCHA TIMES drinks topped with taiyaki, lined up on a store counter." loading="lazy">
+      <img src="../assets/franchise/photo-library/IMG_0415.jpg" alt="Three MATCHA TIMES iced matcha drinks topped with taiyaki, lined up on a store counter." loading="lazy">
     </div>
-    <h2>20 reasons to grow with us.</h2>
-    <p class="lede">Five, to start. The rest — plus store examples and support details — are on the Franchise page.</p>
+    <h2 id="fc-heading">The franchise in one minute.</h2>
+    <p class="lede">Four of the twenty reasons partners sign. The rest are on the Franchise page.</p>
 
+    <!-- No "Benefit 01 / 07 / 11 / 16". A jumping, non-sequential number
+         reads as a data-loading bug, and this is an excerpt — the count
+         is already promised in the heading it links to. -->
     <div class="fc-benefit-list">
       <div class="fc-benefit-row">
-        <span class="n">Benefit 01</span>
-        <h4>The World's First Customizable Matcha Concept</h4>
-        <p>Customers choose matcha grade, milk type, sweetness level, and toppings to build a personalized matcha drink.</p>
+        <h4>A customizable matcha concept</h4>
+        <p>Customers choose matcha grade, milk, sweetness and toppings, and build the drink themselves.</p>
       </div>
       <div class="fc-benefit-row">
-        <span class="n">Benefit 07</span>
-        <h4>Lower Initial Investment for Store Opening</h4>
-        <p>No large kitchen or heavy cooking equipment is required, reducing startup costs compared with cafés or restaurants.</p>
+        <h4>A lower opening investment</h4>
+        <p>No large kitchen and no heavy cooking equipment, so the build-out costs less than a café or restaurant.</p>
       </div>
       <div class="fc-benefit-row">
-        <span class="n">Benefit 11</span>
-        <h4>Multiple Revenue Streams from 4 Sources</h4>
-        <p>Store sales, sub-franchise fees, royalties, and matcha supply profits create several income opportunities.</p>
+        <h4>Four ways the business earns</h4>
+        <p>Store sales, sub-franchise fees, royalties and matcha supply.</p>
       </div>
       <div class="fc-benefit-row">
-        <span class="n">Benefit 16</span>
-        <h4>Authentic Japanese Brand Value with Premium Appeal</h4>
-        <p>Japanese matcha is associated with quality, trust, and craftsmanship — a strong premium brand position.</p>
+        <h4>Japanese matcha, as the position</h4>
+        <p>Quality, trust and craftsmanship are already attached to the category — the brand starts from there.</p>
       </div>
     </div>
 
     <div class="fc-join">
       <h3>Join the future of matcha.</h3>
-      <p>MATCHA TIMES is built to bring authentic Japanese matcha culture to the world, inviting Master Franchise Partners to lead its growth in their own countries.</p>
+      <p>MATCHA TIMES invites Master Franchise Partners to lead its growth in their own countries.</p>
     </div>
 
     <div class="fc-actions">
-      <a class="btn-block" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20Franchise%20Inquiry">Contact by Email</a>
-      <a class="link-arrow" href="franchise.html">View the full franchise page<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="link-arrow" href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener noreferrer">Download Franchise PDF<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn-block" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20Franchise%20Inquiry">Start a conversation</a>
+      <a class="link-arrow" href="franchise.html">The full franchise page<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-underline" href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener noreferrer">Download the franchise PDF (PDF)</a>
     </div>
   </div>
 </div>
 
+<script src="../data/locations.js"></script>
 <script src="../js/main.js"></script>
+<script src="../js/counts.js"></script>
 </body>
 </html>

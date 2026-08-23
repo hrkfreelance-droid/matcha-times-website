@@ -5,6 +5,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Anchor links must not land underneath the fixed header. */
+  scroll-padding-top: calc(var(--nav-h-shrink) + var(--space-2));
+  background: var(--paper);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -20,6 +23,7 @@ body {
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background var(--dur-fast) linear, color var(--dur-fast) linear;
 }
 
 img, picture, video { max-width: 100%; display: block; }
@@ -27,18 +31,53 @@ img { height: auto; }
 
 a { color: inherit; text-decoration: none; }
 
+/* =========================================================================
+   TYPE HIERARCHY — four steps that are visibly different, not four sizes
+   of the same voice.
+
+   DISPLAY  .h-display / h1   Fraunces, huge. Once per page.
+   MAJOR    .h-major  / h2    Fraunces. Opens a new argument.
+   MINOR    .h-minor  / h3    INTER, uppercase-free, small and confident.
+                              Continues an argument or heads a list. The
+                              change of typeface is the point: a minor
+                              heading should not look like a shrunken
+                              major one.
+   SUB      .h-sub    / h4    Inter, small, semibold. Item titles.
+   ========================================================================= */
 h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  line-height: var(--lh-tight);
+}
+
+h1, h2, .h-display, .h-major {
   font-family: var(--font-display);
   font-optical-sizing: auto;
   font-weight: 500;
-  line-height: var(--lh-tight);
-  margin: 0 0 var(--space-2);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-h1 { font-size: var(--fs-hero); }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); font-weight: 600; font-family: var(--font-body); }
+h1, .h-display { font-size: var(--fs-display); }
+h2, .h-major   { font-size: var(--fs-major); }
+
+/* A MAJOR heading that has to sit in a narrow column keeps the serif
+   voice but steps down in size — still clearly above minor. */
+.h-major-sm { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.01em; }
+
+h3, .h-minor {
+  font-family: var(--font-body);
+  font-size: var(--fs-minor);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: var(--lh-snug);
+}
+
+h4, .h-sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: var(--lh-snug);
+}
 
 p { margin: 0 0 var(--space-2); color: var(--ink-soft); }
 
@@ -65,6 +104,11 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   margin-inline: auto;
   padding-inline: var(--container-pad);
 }
+
+/* A measure narrower than the container, used to stop text blocks from
+   all sharing one max-width down the page. */
+.measure     { max-width: 46ch; }
+.measure-wide{ max-width: 62ch; }
 
 .eyebrow {
   display: inline-block;
@@ -94,6 +138,13 @@ select:focus-visible,
   border-radius: var(--radius-s);
 }
 
+/* On photographs and inverse bands the ink outline can vanish. */
+.on-scrim:focus-visible,
+.inverse :focus-visible,
+.lightbox :focus-visible,
+.mobile-nav :focus-visible,
+.site-footer :focus-visible { outline-color: var(--on-scrim); }
+
 .skip-link {
   position: fixed;
   top: -100%;
@@ -106,9 +157,7 @@ select:focus-visible,
   transition: top var(--dur-fast) var(--ease-editorial);
 }
 
-.skip-link:focus {
-  top: var(--space-2);
-}
+.skip-link:focus { top: var(--space-2); }
 
 .visually-hidden {
   position: absolute !important;

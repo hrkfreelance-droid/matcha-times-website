@@ -1,55 +1,81 @@
 /*
   MATCHA TIMES — v3 Design Tokens
-  Brand green carried forward from the established palette
-  (css/tokens.css on main: --mt-ink #042615). Off-white paper,
-  no added accent colors, per the redesign brief.
+
+  Two grounds, one palette. The brand green (#042615, carried forward from
+  css/tokens.css on main) is the only hue on the site. The default theme
+  sets it as ink on warm paper; MATCHA mode makes the same green the
+  ground and the paper the ink. No second accent hue is introduced —
+  see [data-theme="matcha"] at the foot of this file.
+
+  Naming convention, because it is what makes the theme swap possible:
+    --ink        the FIGURE colour (text, buttons, rules)
+    --paper      the GROUND colour (page background)
+    --inverse-*  a band that deliberately reverses against the page
+    --scrim-*    darkening laid over PHOTOGRAPHY — fixed in both themes,
+                 because a photo needs a dark scrim regardless of theme
+  Any colour that sits on a photograph must use the scrim tokens, never
+  --ink / --paper, or it inverts with the theme and stops being legible.
 */
 
 :root {
+  color-scheme: light;
+
   /* ---- Core brand ---- */
   --ink: #042615;              /* brand deep matcha green */
-  --ink-soft: #123826;         /* secondary ink, softened */
-  --ink-faint: #3f5a4c;        /* tertiary text on paper */
+  --ink-rgb: 4, 38, 21;
+  --ink-soft: #123826;         /* secondary ink */
+  --ink-faint: #3f5a4c;        /* tertiary text */
   --paper: #faf7f0;            /* warm off-white */
+  --paper-rgb: 250, 247, 240;
   --paper-dim: #f1ece0;        /* section alternation */
   --cream: #fffdf8;
   --white: #ffffff;
 
+  /* ---- Inverse band (footer, CTA band, mobile drawer, quick view) ---- */
+  --inverse-bg: #042615;
+  --inverse-bg-rgb: 4, 38, 21;
+  --inverse-fg: #faf7f0;
+  --inverse-fg-rgb: 250, 247, 240;
+
+  /* ---- Scrim: fixed in BOTH themes. Always dark, always over a photo. */
+  --scrim-rgb: 4, 38, 21;
+  --on-scrim: #faf7f0;
+  --on-scrim-rgb: 250, 247, 240;
+
   /* ---- Line & structure ---- */
-  --line: rgba(4, 38, 21, 0.14);
-  --line-strong: rgba(4, 38, 21, 0.30);
-  --shadow-soft: 0 24px 64px rgba(4, 38, 21, 0.14);
-  --shadow-hard: 0 12px 28px rgba(4, 38, 21, 0.22);
+  --line: rgba(var(--ink-rgb), 0.14);
+  --line-strong: rgba(var(--ink-rgb), 0.30);
+  --shadow-soft: 0 24px 64px rgba(var(--scrim-rgb), 0.14);
+  --shadow-hard: 0 12px 28px rgba(var(--scrim-rgb), 0.22);
+
+  /* ---- Map (Leaflet) ---- */
+  --map-pin: #0d5c30;          /* operating store marker */
+  --map-pin-ring: #faf7f0;
+  --map-tile-filter: none;
+  --map-ground: #e8e3d6;
 
   /* ---- Type ----
-     Display: Fraunces (variable-optical-size editorial serif with real
-     character — soft ink-trap detailing, not a thin luxury serif).
-     Body/UI: Inter (clean contemporary grotesk, high legibility at UI sizes).
-     Chosen over Zen Old Mincho + Zen Kaku Gothic New: this is an English-only
-     global lifestyle site, not a JP-market page, so a font pairing selected
-     for "looks Japanese" was the wrong signal — Fraunces + Inter reads as
-     premium editorial food/lifestyle brand, matching the Assembly Specialty
-     Coffee reference's confident, contemporary tone. See v3/NOTES.md for the
-     full comparison against Instrument Serif + General Sans and Newsreader
-     + Work Sans. */
+     Display: Fraunces (variable-optical-size editorial serif).
+     Body/UI: Inter (contemporary grotesk, high legibility at UI sizes). */
   --font-display: "Fraunces", "Georgia", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 
   /* ---- Type scale: four visible steps ----
-     1 DISPLAY  — the hero line and the one chapter opener per page.
-     2 MAJOR    — a section that begins a new argument. Serif, but clearly
-                  a step down from display.
-     3 MINOR    — a section that continues an argument, or organises a
-                  list. Set in Inter, not Fraunces, so the difference is
-                  a change of voice and not just a change of size.
-     4 BODY / CAPTION.
-     Previously almost every heading on the site rendered at --fs-h2 in
-     Fraunces, which is why nothing read as more important than anything
-     else. */
+     1 DISPLAY — the hero line, and the one chapter opener per page.
+     2 MAJOR   — a section that begins a new argument. Fraunces, clearly
+                 a step down from display.
+     3 MINOR   — a section that CONTINUES an argument, or organises a
+                 list. Set in Inter, not Fraunces, so the step down is a
+                 change of voice and not merely a change of size.
+     4 SUB / BODY / CAPTION.
+     Previously almost every heading rendered at --fs-h2 in Fraunces,
+     which is why nothing read as more important than anything else.
+     See .h-major / .h-minor / .h-sub in base.css for how these are
+     actually applied. */
   --fs-display: clamp(2.6rem, 6.2vw, 5rem);
   --fs-major: clamp(1.9rem, 3.4vw, 2.9rem);
-  --fs-minor: clamp(1.15rem, 1.5vw, 1.35rem);
-  --fs-sub: 1.05rem;
+  --fs-minor: clamp(1.05rem, 1.35vw, 1.2rem);
+  --fs-sub: 0.95rem;
   --fs-lede: clamp(1.05rem, 1.5vw, 1.25rem);
   --fs-body: 1rem;
   --fs-small: 0.875rem;
@@ -86,6 +112,53 @@
   --dur-med: 420ms;
   --dur-slow: 900ms;
 
-  --nav-h: 84px;
-  --nav-h-shrink: 62px;
+  /* Header: sized around the official horizontal lockup, whose descriptor
+     line ("100% PREMIUM JAPANESE MATCHA") is roughly 1/6 of the mark's
+     height. At 28px the descriptor rendered ~3px tall and was an
+     illegible smudge; at 40px it reads. Nav height follows the mark
+     rather than the other way round. */
+  --logo-h: 40px;
+  --logo-h-shrink: 32px;
+  --nav-h: 92px;
+  --nav-h-shrink: 68px;
+}
+
+/* =========================================================================
+   MATCHA MODE — the same brand green, promoted from ink to ground.
+
+   Applied as data-theme on <html> by the pre-paint snippet in each page
+   head, so there is no flash of the default theme. This is a token swap:
+   not one component rule is duplicated below.
+   ========================================================================= */
+:root[data-theme="matcha"] {
+  color-scheme: dark;
+
+  --ink: #eef4ea;              /* the figure is now paper-coloured */
+  --ink-rgb: 238, 244, 234;
+  --ink-soft: #ccdcc6;
+  --ink-faint: #9db396;
+  --paper: #05200f;            /* the ground is now the brand green */
+  --paper-rgb: 5, 32, 15;
+  --paper-dim: #072a15;
+  --cream: #05200f;
+  --white: #0a3319;
+
+  /* An inverse band on a dark ground has to go deeper, not lighter,
+     or it stops reading as a separate surface. */
+  --inverse-bg: #021309;
+  --inverse-bg-rgb: 2, 19, 9;
+  --inverse-fg: #eef4ea;
+  --inverse-fg-rgb: 238, 244, 234;
+
+  --line: rgba(var(--ink-rgb), 0.16);
+  --line-strong: rgba(var(--ink-rgb), 0.34);
+  --shadow-soft: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-hard: 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  /* Map: darken the OSM raster so it sits on the green ground, and
+     brighten the pin so it never disappears into it. */
+  --map-pin: #7fd6a0;
+  --map-pin-ring: #05200f;
+  --map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.88) saturate(0.55);
+  --map-ground: #0a2c17;
 }
