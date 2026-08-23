@@ -142,12 +142,14 @@
 
 ---
 
-## 7. git log（最新3コミット）
+## 7. git log（最新5コミット）
 
 ```
+33dcf6a Add HANDOFF.md: session handoff documentation for next Claude Code chat
 ef631d1 Ten ways: equal ten-item shelf (no hero cup); split counter shelf into Desserts and Gifts & take home sections
 762a174 Locations page: map as full-width hero, directory as normal page flow (no internal scroll), Asakusa folded into ordinary Japan entry
 47fce23 Hero rework: two-image random product shot, calmer ground, tighter height, icon-only Matcha mode button
+961be11 Break up the last uniform grid, and record the build in NOTES
 ```
 
 **全コミット履歴**: `git log --oneline` で 20+ コミット、`main` との分岐点は `d240bf1 V2: full renewal grounded in...`
@@ -177,6 +179,49 @@ ef631d1 Ten ways: equal ten-item shelf (no hero cup); split counter shelf into D
 ---
 
 **作成者**: Claude Code エージェント  
-**最終 commit hash**: ef631d1  
+**最終 commit hash**: 33dcf6a (HANDOFF.md コミット)  
 **作業セッション**: 2026-08-23  
-**次セッションへの引き継ぎ完了**: ✅
+**次セッションへの引き継ぎ完了**: ✅  
+
+---
+
+## 補足：次のセッション最初の実装指示（Home後半4ブロック再編成）
+
+**Home後半の全面再編集**（Desserts/Gifts 以降 ~ Footer 前）
+
+新しい流れ：
+```
+Lifestyle / Everyday Matcha
+         ↓
+    Worldwide
+         ↓
+Partnership & Media
+         ↓
+  Franchise
+         ↓
+    Footer
+```
+
+**主な修正内容**:
+1. 着物3人写真を巨大Hero級表示からEditorialサイズへ縮小（60-70vh程度）
+2. 大写真→大写真の単調な連続を解消、役割分離（Lifestyle / Worldwide で別々の意味を持たせる）
+3. Worldwide写真：実店舗・5カ国展開を主役に、Locationsへの導線明確化
+4. Cambodiaの緑カート画像：用途明確化（Worldwide? Events/Pop-up? ）して統合
+5. Partnership & Media：孤立配置を作り直し、Business block化（Press/Collab/Wholesale等）
+6. Franchise：Home最後の自然なBusiness導線として整理（強く売り込まない）
+7. 写真サイズに明確なHierarchy（Hero > Medium/Editorial > Small support > Typography-led）
+8. Mobileで巨大写真が延々続く構造を解消
+9. AI的な要素（eyebrow小文字 / 01/02/03番号 / 同じカード反復 / 巨大Serif / Pill乱発 / 抽象的journey/timeless等）を追加しない
+
+**使用禁止画像**：
+- `SUSPECT-wrong-wordmark-3cups.png` ← ブランドロゴが誤表記（「Thank you so matcha」ではなく「Treat you so matcha」）、絶対使用禁止
+- 丸久小山園の缶6点 ← 第三者製品、自社ブランドで十分だったため未使用
+- `atmosphere-whisking-bowl.png` ← 雰囲気カット、用途明確でないため未使用
+
+**変更禁止（前セッション完成版）**:
+- main / 公開V2
+- Hero / MATCHA Mode / How MATCHA TIMES Works / Ten ways / Desserts/Gifts
+- Worldwide Locations Map / 店舗データ / Country連動
+- Franchise full page
+- Store Concepts / Photo Library / Lightbox
+- locations.json / main.js (MATCHA Mode logic)
