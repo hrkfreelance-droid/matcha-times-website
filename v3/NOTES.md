@@ -219,3 +219,62 @@ it is entirely real photography.
   completely untouched.
 - The franchise inquiry path is mailto-only (`info@matcha-times.com`), per
   brief.
+
+---
+
+# v3 — Phase 2 (2026-08-23)
+
+## What this pass added
+
+**Locations** — a new page, `en/locations.html`, with a Leaflet +
+OpenStreetMap map and a country/city/store directory. Leaflet 1.9.4 is
+vendored into `js/vendor/leaflet` (BSD-2-Clause): no CDN, no API key, no
+billing, and OSM is attributed as its tile policy requires. Everything
+the map shows is reachable in the directory without touching the map.
+
+**One data source.** `data/locations.js` holds every market and store.
+The Locations map, the Franchise Global Footprint and the Home locations
+claim all read from it, and every count on the site is computed from it
+by `js/counts.js`. Adding a store means editing one file.
+`LOCATION_SOURCES.md` records where each address and coordinate came
+from — no coordinate on the map is estimated.
+
+**MATCHA mode** — a second ground for the same palette, implemented as a
+token swap in `tokens.css` (`:root[data-theme="matcha"]`). Not one
+component rule is duplicated. Applied before first paint by an inline
+snippet in each page head, persisted in `localStorage`, toggleable from
+the header and from the mobile drawer. Contrast checked in both themes:
+everything passes AA.
+
+**How it works / What we serve** — the four choices printed on the
+brand's own A5 menu, and the ten real flavour names. The cup is the
+visual and changes as the steps advance; the ring positions were
+measured off the product image rather than guessed.
+
+**Hero** — five explicit layers, with the product's clear dome cut out
+separately and laid back over the base image at measured coordinates.
+Background chosen at random from five, all the same dimensions so the
+choice cannot shift the layout.
+
+## Rules this build follows
+
+- **Nothing looks clickable and does nothing.** No `href="#"`, no empty
+  href, no `javascript:void(0)`. Leaflet's own zoom controls ship as
+  `<a href="#">` and are converted to real buttons in `map.js`.
+- **Alt text is written from the image, not the filename.** The
+  filenames in `assets/images/` are systematically shuffled —
+  `staff-portrait-smiling.jpg` is a food truck, `tote-bags-product.jpg`
+  is a close-up of a cup, `storefront-glass-signage.jpg` is a taiyaki.
+  Every image on the site was opened and looked at.
+- **Three things stay distinct**: the map is real presence, the Photo
+  Library is real photography, Store Concepts are renderings. A
+  rendering never stands in for a store.
+- **Colours over photography use the scrim tokens**, which are fixed in
+  both themes. Using `--ink`/`--paper` there would invert with the theme
+  and stop being legible.
+
+## Still open for the client
+
+See `LOCATION_SOURCES.md` — four Pakistan listings resolve under the
+HaoChi name (the two brands share those sites), and Cambodia and
+Thailand publish no street numbers at all.

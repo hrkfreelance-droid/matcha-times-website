@@ -831,6 +831,9 @@ section.band-close { padding-block: var(--space-4); }
 
 .benefit-list-plain { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); }
 @media (max-width: 760px) { .benefit-list-plain { grid-template-columns: 1fr; } }
+/* A single trailing item should not sit in a two-column grid leaving
+   half a screen of empty paper beside it. */
+.benefit-list-plain.one-up { grid-template-columns: 1fr; max-width: 62ch; }
 .benefit-row-plain { padding-block: var(--space-2); border-top: 1px solid var(--line); }
 .benefit-row-plain h4 { margin: 0 0 0.3rem; }
 .benefit-row-plain p { font-size: var(--fs-small); margin: 0; }
@@ -1507,7 +1510,14 @@ section.band-close { padding-block: var(--space-4); }
   border-top: 1px solid var(--line);
 }
 @media (max-width: 760px) { .counter-row { grid-template-columns: 1fr; gap: var(--space-4); } }
+/* Three parallel things, but not three identical tiles: the middle one
+   drops and runs taller, so the row reads as a shelf rather than a grid. */
 .counter-row img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-s); margin-bottom: var(--space-2); }
+@media (min-width: 761px) {
+  .counter-row > div:nth-child(2) { transform: translateY(var(--space-4)); }
+  .counter-row > div:nth-child(2) img { aspect-ratio: 3/4; }
+  .counter-row > div:nth-child(3) img { aspect-ratio: 1/1; }
+}
 .counter-row h3 { margin-bottom: 0.3rem; }
 .counter-row p { font-size: var(--fs-small); margin: 0; }
 
