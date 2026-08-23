@@ -35,14 +35,31 @@
   --font-display: "Fraunces", "Georgia", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 
-  --fs-hero: clamp(2.6rem, 6.2vw, 5.4rem);
-  --fs-h1: clamp(2.1rem, 4.4vw, 3.6rem);
-  --fs-h2: clamp(1.7rem, 3vw, 2.6rem);
-  --fs-h3: clamp(1.15rem, 1.6vw, 1.4rem);
-  --fs-lede: clamp(1.05rem, 1.6vw, 1.3rem);
+  /* ---- Type scale: four visible steps ----
+     1 DISPLAY  — the hero line and the one chapter opener per page.
+     2 MAJOR    — a section that begins a new argument. Serif, but clearly
+                  a step down from display.
+     3 MINOR    — a section that continues an argument, or organises a
+                  list. Set in Inter, not Fraunces, so the difference is
+                  a change of voice and not just a change of size.
+     4 BODY / CAPTION.
+     Previously almost every heading on the site rendered at --fs-h2 in
+     Fraunces, which is why nothing read as more important than anything
+     else. */
+  --fs-display: clamp(2.6rem, 6.2vw, 5rem);
+  --fs-major: clamp(1.9rem, 3.4vw, 2.9rem);
+  --fs-minor: clamp(1.15rem, 1.5vw, 1.35rem);
+  --fs-sub: 1.05rem;
+  --fs-lede: clamp(1.05rem, 1.5vw, 1.25rem);
   --fs-body: 1rem;
   --fs-small: 0.875rem;
+  --fs-caption: 0.78rem;
   --fs-eyebrow: 0.8rem;
+
+  /* legacy aliases, still referenced by a few components */
+  --fs-hero: var(--fs-display);
+  --fs-h2: var(--fs-major);
+  --fs-h3: var(--fs-minor);
 
   --lh-tight: 1.08;
   --lh-snug: 1.3;
