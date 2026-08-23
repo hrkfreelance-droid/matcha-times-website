@@ -5,6 +5,31 @@
 <!-- Theme applied before first paint so MATCHA mode never flashes the
      default paper ground on load. Must stay above the stylesheets. -->
 <script>(function(){try{if(localStorage.getItem("mt-theme")==="matcha")document.documentElement.setAttribute("data-theme","matcha");}catch(e){}})();</script>
+<!-- Pick both independent Hero layers before the stylesheets paint. Every
+     background has the same 1800x1013 dimensions, so the choice cannot
+     change the composition's geometry. The product choice remains separate
+     from the background choice. -->
+<script>(function(){
+  var backgrounds = [
+    "../assets/menu/bg-asakusa-1.webp",
+    "../assets/menu/bg-asakusa-2.webp",
+    "../assets/menu/bg-asakusa-3.webp",
+    "../assets/menu/bg-asakusa-4.webp",
+    "../assets/menu/bg-asakusa-5.webp"
+  ];
+  var products = ["a", "b"];
+  var background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+  var product = products[Math.floor(Math.random() * products.length)];
+  document.documentElement.dataset.heroBackground = background.split("/").pop();
+  document.documentElement.dataset.heroProduct = product;
+  document.documentElement.style.setProperty("--mt-hero-bg", "url(\"" + background + "\")");
+  var preload = document.createElement("link");
+  preload.rel = "preload";
+  preload.as = "image";
+  preload.href = background;
+  preload.fetchPriority = "high";
+  document.head.appendChild(preload);
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MATCHA TIMES — Matcha, made for every day.</title>
 <meta name="description" content="Authentic Japanese matcha, made for everyday life. MATCHA TIMES stores in Japan, Cambodia, Thailand, Indonesia and Pakistan.">
@@ -83,17 +108,16 @@
        matcha shots (hero-main-a / hero-main-b, both transparent-ground
        with the MATCHA TIMES logo printed on the cup), picked at random
        per page load and held fixed for the view. The photographic
-       ground is calm and quiet on purpose — it never competes with the
-       product or the wordmark.
+       ground is also picked once per page load from the five prepared
+       backgrounds, then held fixed for the view. It never auto-rotates
+       or competes with the product or the wordmark.
          1  .hero-media      the calm ground photograph
          2  .hero::after     the readability scrim
          3  .hero-product-shot  the product photo (random a/b pick)
          4  .hero-copy       the words
          5  .hero-actions    the CTAs -->
   <section class="hero hero-product">
-    <div class="hero-media">
-      <img src="../assets/menu/bg-asakusa-5.webp" alt="" role="presentation" width="1800" height="1013" fetchpriority="high">
-    </div>
+    <div class="hero-media" aria-hidden="true"></div>
     <div class="container hero-content">
       <div class="hero-copy">
         <h1>Matcha, made for every day.</h1>
@@ -104,8 +128,8 @@
         </div>
       </div>
       <div class="hero-cup">
-        <img class="hero-product-shot" data-hero-shot src="../assets/menu/hero-main-a.webp" alt="A MATCHA TIMES iced matcha in a glass, the logo printed on the cup." width="1122" height="1402" fetchpriority="high">
-        <script>(function(){var pick=Math.random()<0.5?"a":"b";var i=document.querySelector("[data-hero-shot]");if(i)i.src="../assets/menu/hero-main-"+pick+".webp";})();</script>
+        <img class="hero-product-shot" data-hero-shot alt="A MATCHA TIMES iced matcha in a glass, the logo printed on the cup." width="1122" height="1402" fetchpriority="high">
+        <script>(function(){var pick=document.documentElement.dataset.heroProduct||(Math.random()<0.5?"a":"b");var i=document.querySelector("[data-hero-shot]");if(i)i.src="../assets/menu/hero-main-"+pick+".webp";})();</script>
       </div>
     </div>
     <span class="scroll-indicator" aria-hidden="true">
@@ -291,16 +315,37 @@
        photo scales, and not one shared max-width.
        ============================================================= -->
 
-  <section class="band-tight" id="locations">
-    <div class="flow-bleed reveal-fade">
-      <div class="flow-bleed-media">
-        <img src="../assets/images/live/two-cups-taiyaki-topper.jpg" alt="A crowd of customers waiting at a street-side MATCHA TIMES kiosk under its lit menu boards." loading="lazy">
+  <!-- ============================================= LIFESTYLE / EVERYDAY
+       Real-life moments: people enjoying matcha as part of their day,
+       not as an occasion. The three-person photo is smaller and editorial,
+       not a hero-scale banner. -->
+  <section class="lifestyle-block">
+    <div class="container">
+      <div class="lifestyle-grid">
+        <div class="lifestyle-image">
+          <img src="../assets/images/gallery/team-group-table.jpg" alt="Three MATCHA TIMES staff members sitting together at a wooden table, enjoying drinks and conversation." loading="lazy">
+        </div>
+        <div class="lifestyle-content">
+          <h2>Everyday in three cities.</h2>
+          <p>Matcha in Japan is a ceremony. MATCHA TIMES keeps the leaf, the precision, and the ritual — then serves it as a small habit. A drink you reach for on an ordinary morning, between friends, or on a weekday break.</p>
+        </div>
       </div>
-      <div class="flow-bleed-text offset-right">
-        <div>
-          <h2>From one Tokyo counter to <span data-mt-markets-word>five</span> countries.</h2>
-          <p><span data-mt-stores-word>Fourteen</span> stores across <span data-mt-cities-word>seven</span> cities, from a counter in Asakusa to a service area on the Lahore–Islamabad motorway. All of them serve the same matcha.</p>
-          <p style="margin-top:var(--space-3);">
+    </div>
+  </section>
+
+  <!-- ============================================= WORLDWIDE
+       Store presence presented simply: real store photograph,
+       typography stating the fact, link to full Locations page. -->
+  <section class="band-tight">
+    <div class="container">
+      <div class="flow-offset text-last reveal-up">
+        <div class="flow-offset-media">
+          <img src="../assets/images/store/storefront-evening-customers.jpg" alt="A MATCHA TIMES storefront in the evening with warm lighting, customers visible through the window." loading="lazy">
+        </div>
+        <div class="flow-offset-text">
+          <h3>Five countries, all the same leaf.</h3>
+          <p>From a counter in Tokyo to storefronts across Southeast Asia and South Asia — the matcha is selected the same way, the menu is built the same way, and the ritual stays intact.</p>
+          <p style="margin-top:var(--space-2);">
             <a class="link-arrow" href="locations.html">Explore worldwide locations<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </p>
         </div>
@@ -308,26 +353,28 @@
     </div>
   </section>
 
-  <section class="band-tight">
+  <!-- ============================================= PARTNERSHIP & MEDIA
+       Business-facing: press, collaborations, wholesale. Clear CTA. -->
+  <section class="band-close">
     <div class="container">
-      <div class="flow-offset text-first reveal-up">
-        <div class="flow-offset-text">
+      <div class="business-block reveal-up">
+        <div class="business-content">
           <h3>Partnership &amp; media</h3>
           <p>Press, collaborations, wholesale and events — MATCHA TIMES works with people who want to put matcha somewhere it hasn't been.</p>
           <p style="margin-top:var(--space-2);">
-            <a class="link-arrow" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Media &amp; partnership<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link-arrow" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">Get in touch<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </p>
-        </div>
-        <div class="flow-offset-media">
-          <img src="../assets/images/live/staff-portrait-smiling.jpg" alt="A dark green MATCHA TIMES mobile store, built into a small truck, parked on a street." loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============================================= FRANCHISE
+       Extension of Business: the growth opportunity. Simple, clear path. -->
   <section class="band-close" style="padding-bottom:var(--space-5);">
     <div class="container">
-      <div class="flow-quiet reveal-up">
+      <div class="franchise-block reveal-up">
+        <h3>Build MATCHA TIMES in your city.</h3>
         <p>Franchise partners run MATCHA TIMES stores in their own cities. Simple operations, no large kitchen, and no prior food-service experience required.</p>
         <div class="hero-actions" style="margin-top:var(--space-3);">
           <a class="link-arrow" href="franchise.html">The franchise, in full<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
