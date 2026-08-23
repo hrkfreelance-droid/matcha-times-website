@@ -1,0 +1,111 @@
+/* MATCHA TIMES V3 — Home media and social data presentation.
+   The source JSON is local and curated. This script never scrapes profiles or
+   embeds external feeds; it only renders verified links from data/*.json. */
+(function () {
+  "use strict";
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (character) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character];
+    });
+  }
+
+  function assetPath(path) {
+    return path && path.indexOf("/") === 0 ? path : "../" + path;
+  }
+
+  function getJson(path) {
+    return fetch(path).then(function (response) {
+      if (!response.ok) throw new Error("Could not load " + path);
+      return response.json();
+    });
+  }
+
+  function renderSocial(data) {
+    var gallery = document.querySelector("[data-social-visuals]");
+    var list = document.querySelector("[data-social-list]");
+    if (!gallery || !list) return;
+
+    gallery.innerHTML = (data.visuals || []).map(function (visual, index) {
+      return '<figure class="social-visual social-visual-' + (index + 1) + '">' +
+        '<img src="' + escapeHtml(assetPath(visual.src)) + '" alt="' + escapeHtml(visual.alt) + '" loading="lazy">' +
+        '<figcaption>' + escapeHtml(visual.caption) + '</figcaption>' +
+        '</figure>';
+    }).join("");
+
+    var activeMarkets = (data.countries || []).filter(function (market) {
+      return market.accounts && market.accounts.length;
+    });
+
+    list.innerHTML = activeMarkets.map(function (market) {
+      var accounts = market.accounts.map(function (account) {
+        var label = account.handle ? account.platform + " " + account.handle : account.platform;
+        return '<a class="social-account" href="' + escapeHtml(account.profileUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="social-account-platform">' + escapeHtml(account.platform) + '</span>' +
+          '<span>' + escapeHtml(label) + '</span>' +
+          '<span class="social-account-arrow" aria-hidden="true">↗</span>' +
+        '</a>';
+      }).join("");
+      return '<div class="social-market">' +
+        '<h3>' + escapeHtml(market.country) + '</h3>' +
+        '<div class="social-account-list">' + accounts + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function typeLabel(type) {
+    return {
+      partner: "Official partner source",
+      "press-release": "Company press release",
+      syndicated: "Syndicated coverage"
+    }[type] || "Source";
+  }
+
+  function renderPress(items) {
+    var list = document.querySelector("[data-press-list]");
+    var distribution = document.querySelector("[data-press-distribution]");
+    if (!list) return;
+
+    list.innerHTML = (items || []).map(function (item) {
+      return '<article class="press-item">' +
+        '<div class="press-item-meta"><span>' + escapeHtml(typeLabel(item.type)) + '</span><time datetime="' + escapeHtml(item.date) + '">' + escapeHtml(item.date) + '</time></div>' +
+        '<h3><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + '<span aria-hidden="true">↗</span></a></h3>' +
+        '<p>' + escapeHtml(item.note) + '</p>' +
+      '</article>';
+    }).join("");
+
+    if (distribution) {
+      var channels = [];
+      (items || []).forEach(function (item) {
+        (item.syndicatedThrough || []).forEach(function (channel) {
+          if (channels.indexOf(channel) === -1) channels.push(channel);
+        });
+      });
+      distribution.innerHTML = channels.length
+        ? '<span>Also distributed through</span> ' + channels.map(escapeHtml).join(" · ") + '<span class="press-distribution-note"> — syndicated distribution, not independent editorial coverage.</span>'
+        : "";
+    }
+  }
+
+  function init() {
+    if (document.querySelector("[data-social-list]")) {
+      getJson("../data/social.json").then(renderSocial).catch(function (error) {
+        console.warn("MATCHA TIMES social data unavailable", error);
+      });
+    }
+    if (document.querySelector("[data-press-list]")) {
+      getJson("../data/press.json").then(renderPress).catch(function (error) {
+        console.warn("MATCHA TIMES press data unavailable", error);
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}());
