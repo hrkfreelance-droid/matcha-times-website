@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Theme applied before first paint so MATCHA mode never flashes the
+     default paper ground on load. Must stay above the stylesheets. -->
+<script>(function(){try{if(localStorage.getItem("mt-theme")==="matcha")document.documentElement.setAttribute("data-theme","matcha");}catch(e){}})();</script>
+<!-- Pick the Hero background before the stylesheets paint. Every background
+     has the same 1800x1013 dimensions, so the choice cannot change the
+     composition's geometry. The craft still-life image remains reserved
+     for the Four Choices section and is not a Hero candidate. -->
+<script>(function(){
+  var backgrounds = [
+    "../assets/menu/bg-asakusa-1.webp",
+    "../assets/menu/bg-asakusa-2.webp",
+    "../assets/menu/bg-asakusa-3.webp",
+    "../assets/menu/bg-asakusa-4.webp",
+    "../assets/img/editorial/tea-fields-mist-a.webp",
+    "../assets/img/editorial/tea-fields-mist-b.webp"
+  ];
+  var background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+  document.documentElement.dataset.heroBackground = background.split("/").pop();
+  document.documentElement.style.setProperty("--mt-hero-bg", "url(\"" + background + "\")");
+  var preload = document.createElement("link");
+  preload.rel = "preload";
+  preload.as = "image";
+  preload.href = background;
+  preload.fetchPriority = "high";
+  document.head.appendChild(preload);
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATCHA TIMES — 毎日に寄り添う、抹茶。</title>
+<meta name="description" content="日本の抹茶を、毎日の暮らしへ。MATCHA TIMESは各地の店舗で抹茶のある時間を届けます。">
+<link rel="canonical" href="https://matcha-times.com/v4/ja/index.html">
+<link rel="alternate" hreflang="ja" href="https://matcha-times.com/v4/ja/index.html">
+<link rel="alternate" hreflang="en" href="https://matcha-times.com/v4/en/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MATCHA TIMES — 毎日に寄り添う、抹茶。">
+<meta property="og:description" content="日本の茶文化を根に、各地の日常へ。">
+<meta property="og:image" content="../assets/images/store/storefront-evening-customers.jpg">
+<meta property="og:url" content="https://matcha-times.com/v4/ja/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/brand/mt-emblem-dark.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/tokens.css?v=ja-type-2">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css?v=v4-art-direction-4">
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/ja.css?v=ja-type-1">
+</head>
+<body>
+<a class="skip-link" href="#main">コンテンツへ移動</a>
+
+<header class="site-header site-header--on-hero" data-site-header>
+  <div class="container">
+    <a class="brand-mark" href="index.html" aria-label="MATCHA TIMES — ホーム">
+      <img src="../assets/img/brand/mt-horizontal-dark.svg" alt="MATCHA TIMES">
+    </a>
+    <nav class="nav-primary" aria-label="メインナビゲーション">
+      <ul class="nav-links">
+        <li><a href="../en/menu.html">抹茶メニュー</a></li>
+        <li><a href="../en/locations.html">店舗</a></li>
+        <li><a href="../en/about.html">私たちについて</a></li>
+        <li><a href="../en/franchise.html">フランチャイズ</a></li>
+      </ul>
+      <button class="theme-toggle theme-toggle-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="MATCHA MODEを切り替え">
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 3.5c-2.6 2.7-3.8 5.1-3.8 7.6a3.8 3.8 0 0 0 7.6 0c0-2.5-1.2-4.9-3.8-7.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M12 21c0-3.4 0-6.4 0-9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12 15.2c-1.6 0-3.4-.8-4.6-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M12 17.6c1.7 0 3.5-.8 4.8-2.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="hamburger" type="button" data-hamburger aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
+  <div class="mobile-nav-top">
+    <span class="brand-mark"><img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES"></span>
+    <button class="mobile-nav-close" type="button" data-mobile-nav-close aria-label="メニューを閉じる"></button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
+    <a href="../en/menu.html">抹茶メニュー</a>
+    <a href="../en/locations.html">店舗</a>
+    <a href="../en/about.html">私たちについて</a>
+    <a href="../en/franchise.html">フランチャイズ</a>
+    <a href="../en/company.html">会社情報</a>
+    <a href="../en/contact.html">お問い合わせ</a>
+  </nav>
+  <button class="mobile-nav-theme mobile-nav-theme-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="MATCHA MODEを切り替え">
+    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 3.5c-2.6 2.7-3.8 5.1-3.8 7.6a3.8 3.8 0 0 0 7.6 0c0-2.5-1.2-4.9-3.8-7.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M12 21c0-3.4 0-6.4 0-9.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M12 15.2c-1.6 0-3.4-.8-4.6-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M12 17.6c1.7 0 3.5-.8 4.8-2.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="mobile-nav-foot">
+    <a href="mailto:info@matcha-times.com">お問い合わせ</a>
+    <a href="https://instagram.com/matchatimes.jp" target="_blank" rel="noopener">Instagram</a>
+    <a href="../en/index.html">English</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================================= HERO
+       A quiet editorial arrival: the photographic ground is picked once
+       per page load from the four prepared backgrounds, then held fixed
+       for the view. The Hero is copy, navigation and CTA only.
+         1  .hero-media      the calm ground photograph
+         2  .hero::after     the readability scrim
+         3  .hero-copy       the words
+         4  .hero-actions    the CTAs -->
+  <section class="hero hero-product">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <h1>毎日に寄り添う、抹茶。</h1>
+        <p class="lede">抹茶、フレーバー、ベース、トッピングを選んで、自分だけの一杯を。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-on-dark" href="../en/menu.html#how">選び方を見る</a>
+          <a class="link-arrow btn-on-dark" href="../en/locations.html">店舗を探す<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-indicator" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5L8 11L14 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </section>
+
+  <!-- ============================================= BRAND — the thinking.
+       Sourcing belongs to What We Serve, and one short line belongs to
+       the footer. It used to appear in all three. -->
+  <section class="band" id="about">
+    <div class="container">
+      <h2 class="measure-wide">丁寧につくる。日常のために。</h2>
+      <div class="pillars-lead reveal-up">
+        <p>茶葉を選び、目の前で抹茶を点てる。その一杯を、いつもの一日に自然になじむかたちで届けます。</p>
+      </div>
+      <div class="pillars-notes reveal-stagger">
+        <div>
+          <h3>みんなで楽しめる</h3>
+          <p>抹茶たい焼きや抹茶スイーツをドリンクの隣に。手にした一杯だけでなく、テーブルを囲むためのメニューです。</p>
+        </div>
+        <div>
+          <h3>毎日にちょうどいい価格</h3>
+          <p>特別な日だけでなく、いつもの平日に手を伸ばせる小さな習慣として楽しめる価格に。</p>
+        </div>
+      </div>
+      <p style="margin-top:var(--space-3);"><a class="link-arrow" href="../en/about.html">ブランドの物語を読む<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ============================================= BRAND IN REAL LIFE
+       Put people and the everyday ritual before the customisation system. -->
+  <section class="lifestyle-block brand-reallife">
+    <div class="container">
+      <div class="lifestyle-grid">
+        <div class="lifestyle-image">
+          <img src="../assets/images/live/customer-holding-drinks.jpg" alt="店舗の外でMATCHA TIMESのドリンクを手にするお客様。" loading="lazy">
+        </div>
+        <div class="lifestyle-content">
+          <h2>あなたのいる場所へ。</h2>
+          <p>仕事へ向かう途中に、友だちと分け合って、街へ持ち出して。抹茶は特別な作法の中だけでなく、リアルな毎日にあるものです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= CRAFT
+       Why the leaf is chosen the way it is — one short chapter, not the
+       full explanation. The depth this teases lives on About. -->
+  <section class="band-tight">
+    <div class="container">
+      <div class="flow-offset reveal-up">
+        <div class="flow-offset-media">
+          <img src="../assets/img/editorial/whisking-matcha-robe.webp" alt="陶器の器で抹茶を手で点てる様子。" loading="lazy" width="1600" height="1067">
+        </div>
+        <div class="flow-offset-text">
+          <h3>選んだ茶葉を、目の前で。</h3>
+          <p>抹茶はつくり置きせず、その場で点てる。日本の茶産地から選んだ茶葉を、ストレートでも、フルーツやミルクと合わせても、丁寧に仕上げます。</p>
+          <p style="margin-top:var(--space-2);">
+            <a class="link-arrow" href="../en/about.html">つくりへのこだわりを見る<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= A GLIMPSE OF WHAT WE SERVE
+       A teaser, not a catalogue: one large drink, two small supporting
+       photographs for desserts and take-home. The full build (matcha,
+       flavour, base, topping), the full flavour range and the full
+       dessert/gift range live on Our Matcha — this section only proves
+       they exist and sends the reader there. -->
+  <section class="band band-dim" id="matcha">
+    <div class="container">
+      <div class="lineup-head reveal-up">
+        <h2>私たちが届けるもの。</h2>
+        <p class="lede">カウンターで一杯ずつつくる抹茶。フレーバー、ベース、トッピングを選び、スイーツや持ち帰り用の缶も一緒に楽しめます。</p>
+      </div>
+
+      <div class="glimpse-grid reveal-stagger">
+        <figure class="glimpse-primary">
+          <img src="../assets/menu/hero-main-a.webp" alt="ストロベリーの層とミニたい焼きを添えたMATCHA TIMESのアイス抹茶。" loading="lazy">
+          <figcaption>抹茶・フレーバー・ベース・トッピングを自由に選ぶドリンク。</figcaption>
+        </figure>
+        <div class="glimpse-secondary">
+          <figure>
+            <img src="../assets/menu/desserts-gifts/dessert-taiyaki-pile.webp" alt="焼きたての抹茶たい焼きが重なる様子。" loading="lazy">
+            <figcaption>テーブルを囲むためのスイーツ。</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/menu/desserts-gifts/gift-box-open-tins.webp" alt="3つの抹茶缶が入ったMATCHA TIMESのギフトボックス。" loading="lazy">
+            <figcaption>持ち帰れる缶とギフトセット。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p style="margin-top:var(--space-3);"><a class="link-arrow" href="../en/menu.html">抹茶メニューを見る<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ============================================= WORLDWIDE
+       Store presence presented simply: real store photograph,
+       typography stating the fact, link to full Locations page. -->
+  <section class="band-tight">
+    <div class="container">
+      <div class="flow-offset text-last reveal-up">
+        <div class="flow-offset-media">
+          <img src="../assets/images/store/storefront-evening-customers.jpg" alt="あたたかな灯りと店内のお客様が見えるMATCHA TIMESの夜の店舗。" loading="lazy">
+        </div>
+        <div class="flow-offset-text">
+          <h3>同じ所作を、各地で。</h3>
+          <p>東京のカウンターから、東南アジアや南アジアの店舗まで。市場に合わせてメニューは変わっても、抹茶を丁寧に仕上げる姿勢は変わりません。</p>
+          <p style="margin-top:var(--space-2);">
+            <a class="link-arrow" href="../en/locations.html">世界の店舗を見る<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= GLOBAL SOCIAL
+       Profile-only social hub. No external feeds or embeds are loaded. -->
+  <section class="band band-dim social-section">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <div>
+          <h2>世界のMATCHA TIMES。</h2>
+          <p class="lede">各地の人々や店舗、毎日の一杯をのぞいてみてください。</p>
+        </div>
+      </div>
+      <div class="social-layout reveal-up">
+        <div class="social-visuals" data-social-visuals aria-label="MATCHA TIMESの活動">
+          <figure class="social-visual social-visual-1"><img src="../assets/images/gallery/team-group-indoor.jpg" alt="店内に集まるMATCHA TIMESのチームメンバー。" loading="lazy"><figcaption>人、店舗、毎日のリズム。</figcaption></figure>
+          <figure class="social-visual social-visual-2"><img src="../assets/images/live/cup-closeup-hand.jpg" alt="カウンターでMATCHA TIMESのドリンクを手にする様子。" loading="lazy"><figcaption>毎日の抹茶。</figcaption></figure>
+          <figure class="social-visual social-visual-3"><img src="../assets/images/store/storefront-evening-customers.jpg" alt="夜のMATCHA TIMES店舗と店内のお客様。" loading="lazy"><figcaption>夜の店舗。</figcaption></figure>
+        </div>
+        <div class="social-list" data-social-list aria-label="確認済みのMATCHA TIMES公式アカウント">
+          <div class="social-market"><h3>日本</h3><div class="social-account-list"><a class="social-account" href="https://www.instagram.com/matchatimes.jp/" target="_blank" rel="noopener noreferrer"><span class="social-account-platform">Instagram</span><span>@matchatimes.jp</span><span class="social-account-arrow" aria-hidden="true">↗</span></a></div></div>
+          <div class="social-market"><h3>カンボジア</h3><div class="social-account-list"><a class="social-account" href="https://www.instagram.com/matchatimes.kh/" target="_blank" rel="noopener noreferrer"><span class="social-account-platform">Instagram</span><span>@matchatimes.kh</span><span class="social-account-arrow" aria-hidden="true">↗</span></a><a class="social-account" href="https://web.facebook.com/profile.php?id=61566270028133" target="_blank" rel="noopener noreferrer"><span class="social-account-platform">Facebook</span><span>MATCHA TIMES カンボジア</span><span class="social-account-arrow" aria-hidden="true">↗</span></a></div></div>
+          <div class="social-market"><h3>タイ</h3><div class="social-account-list"><a class="social-account" href="https://www.instagram.com/matchatimes.thailand/" target="_blank" rel="noopener noreferrer"><span class="social-account-platform">Instagram</span><span>@matchatimes.thailand</span><span class="social-account-arrow" aria-hidden="true">↗</span></a></div></div>
+        </div>
+      </div>
+      <p class="social-footnote">各国サイトで確認できた公式プロフィールのみ掲載しています。</p>
+    </div>
+  </section>
+
+  <!-- ============================================= PRESS & MEDIA
+       A compact editorial record: two primary pieces on Home, with
+       syndicated distribution kept as a small source note. -->
+  <section class="band press-section">
+    <div class="container">
+      <div class="press-closing-grid reveal-up">
+        <div class="press-intro">
+          <h2>プレス＆メディア</h2>
+          <p class="lede">MATCHA TIMESが紹介された記事をご紹介します。</p>
+        </div>
+        <div class="press-list" data-press-list>
+          <article class="press-item press-item-primary"><div class="press-item-meta"><span>東急百貨店</span><time datetime="2026-04-24">2026.04.24</time></div><div class="press-item-content"><h3>渋谷 東急フードショーのMATCHA TIMES</h3><a class="press-item-action" href="https://www.tokyu-dept.co.jp/shibuya_foodshow/event/detail.html?id=102" target="_blank" rel="noopener noreferrer">掲載元を見る <span aria-hidden="true">→</span></a></div></article>
+          <article class="press-item press-item-secondary"><div class="press-item-meta"><span>PR TIMES</span><time datetime="2025-12-24">2025.12.24</time></div><div class="press-item-content"><h3>東京・浅草にMATCHA TIMESがオープン</h3><a class="press-item-action" href="https://prtimes.jp/main/html/rd/p/000000001.000175231.html" target="_blank" rel="noopener noreferrer">リリースを読む <span aria-hidden="true">→</span></a></div></article>
+        </div>
+      </div>
+      <p class="press-distribution" data-press-distribution><span>その他の掲載先</span> 東京新聞 × PR TIMES · STORY · Gourmet Press · Mapion News · JJ · Best Calendar<span class="press-distribution-note"> — 各媒体への配信。</span></p>
+    </div>
+  </section>
+
+  <!-- ============================================= BUSINESS CLOSING
+       Credibility moves into collaboration, then expansion. The two
+       business paths share one dark chapter but not the same weight. -->
+  <section class="business-closing">
+    <div class="container">
+      <div class="business-closing-grid reveal-up">
+        <div class="business-closing-partnership">
+          <h3>MATCHA TIMESとつながる</h3>
+          <p>メディア掲載、コラボレーション、卸売、イベント、ブランドパートナーシップについて。</p>
+          <a class="link-arrow" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">お問い合わせ<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="business-closing-franchise">
+          <h2>あなたの街にMATCHA TIMESを。</h2>
+          <p>MATCHA TIMESを街や市場に展開したいパートナーの方へ。</p>
+          <div class="business-closing-actions">
+            <a class="link-arrow" href="../en/franchise.html">フランチャイズを見る<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button class="link-underline" type="button" data-fc-trigger>概要を見る</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/img/brand/mt-horizontal-white.svg" alt="MATCHA TIMES">
+        <p>日本の抹茶を、5つの市場で毎日。</p>
+        <img class="footer-tagline-mark" src="../assets/img/brand/mt-script-white.svg" alt="Thank you so matcha!">
+      </div>
+      <div class="footer-col">
+        <h4>見る</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="../en/about.html">私たちについて</a></li>
+          <li><a href="../en/menu.html">抹茶メニュー</a></li>
+          <li><a href="../en/locations.html">店舗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ビジネス</h4>
+        <ul>
+          <li><a href="../en/franchise.html">フランチャイズ</a></li>
+          <li><a href="../en/company.html">会社情報</a></li>
+          <li><a href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20%E2%80%94%20Media%20%26%20Partnership%20Inquiry">メディア・パートナーシップ</a></li>
+          <li><a href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener">フランチャイズ資料</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>お問い合わせ</h4>
+        <address>
+          MATCHA TIMES Co., Ltd.<br>
+          東京都中野区本町2-4-11<br>
+          〒164-0012 日本<br>
+          <a href="mailto:info@matcha-times.com">info@matcha-times.com</a><br>
+          <a href="https://instagram.com/matchatimes.jp" target="_blank" rel="noopener">Instagram</a>
+        </address>
+        <a class="link-underline" href="../en/contact.html">お問い合わせフォーム</a>
+        <a class="link-underline" href="../en/index.html">English site</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MATCHA TIMES Co., Ltd.</span>
+      <span>Design v4</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================= FRANCHISE QUICK VIEW -->
+<div class="fc-overlay" data-fc-overlay hidden></div>
+<div class="fc-modal" data-fc-modal role="dialog" aria-modal="true" aria-labelledby="fc-heading" aria-hidden="true">
+  <div class="fc-modal-head">
+    <span class="fc-modal-title">フランチャイズ — 概要</span>
+    <button class="fc-modal-close" type="button" data-fc-close aria-label="概要を閉じる"></button>
+  </div>
+  <div class="fc-modal-body">
+    <div class="fc-modal-media">
+      <img src="../assets/franchise/photo-library/IMG_0415.jpg" alt="店頭に並ぶ、たい焼きを添えたMATCHA TIMESのアイス抹茶3杯。" loading="lazy">
+    </div>
+    <h2 id="fc-heading">1分でわかるフランチャイズ。</h2>
+    <p class="lede">20の理由から4つをご紹介。すべての理由はフランチャイズページでご覧いただけます。</p>
+
+    <!-- No "Benefit 01 / 07 / 11 / 16". A jumping, non-sequential number
+         reads as a data-loading bug, and this is an excerpt — the count
+         is already promised in the heading it links to. -->
+    <div class="fc-benefit-list">
+      <div class="fc-benefit-row">
+        <h4>カスタマイズできる抹茶コンセプト</h4>
+        <p>お客様が抹茶の濃さ、ミルク、甘さ、トッピングを選び、自分の一杯をつくれます。</p>
+      </div>
+      <div class="fc-benefit-row">
+        <h4>初期投資を抑えた出店</h4>
+        <p>大きなキッチンや重い調理設備が不要なため、カフェやレストランより開業コストを抑えられます。</p>
+      </div>
+      <div class="fc-benefit-row">
+        <h4>4つの収益モデル</h4>
+        <p>店舗売上、サブフランチャイズ料、ロイヤリティ、抹茶の供給。</p>
+      </div>
+      <div class="fc-benefit-row">
+        <h4>日本の抹茶を核にしたポジション</h4>
+        <p>品質、信頼、職人性がすでに結びつくカテゴリーから、ブランドを始められます。</p>
+      </div>
+    </div>
+
+    <div class="fc-join">
+      <h3>抹茶の未来を、ともにつくる。</h3>
+      <p>MATCHA TIMESは各国で成長を担うマスターフランチャイズパートナーを迎えています。</p>
+    </div>
+
+    <div class="fc-actions">
+      <a class="btn-block" href="mailto:info@matcha-times.com?subject=MATCHA%20TIMES%20Franchise%20Inquiry">相談を始める</a>
+      <a class="link-arrow" href="../en/franchise.html">フランチャイズページへ<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-underline" href="../assets/franchise/pdf/matcha-times-master-franchise-20-benefits.pdf" target="_blank" rel="noopener noreferrer">フランチャイズ資料をダウンロード（PDF）</a>
+    </div>
+  </div>
+</div>
+
+<script src="../data/locations.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/counts.js"></script>
+<!-- The Japanese page keeps its localized Social / Press fallback in the
+     markup. Omitting the English feed renderer prevents it from overwriting
+     the translated copy when data fetching is unavailable. -->
+</body>
+</html>
