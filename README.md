@@ -1,36 +1,47 @@
-# MATCHA TIMES — Website
+# MATCHA TIMES V3
 
-**Live preview:** https://hrkfreelance-droid.github.io/matcha-times-website/en/index.html
+Current static MATCHA TIMES website source.
 
-A static, dependency-free MATCHA TIMES website (English). No build step
-is required to host it — the HTML in `/en/` is the deployable output.
+This branch is `redesign-v3`. The current site is under `v3/` and is kept
+separate from the legacy V2 files at the repository root.
+
+## Live preview
+
+- [MATCHA TIMES V3](https://matcha-times-v3.netlify.app/)
+- [Home](https://matcha-times-v3.netlify.app/en/index.html)
+
+## Repository
+
+- [GitHub repository](https://github.com/hrkfreelance-droid/matcha-times-website)
+
+## Version boundaries
+
+- **V3 (current):** `redesign-v3` branch and `v3/` directory. This is the
+  version used by the live preview above.
+- **V2 (legacy):** `main` branch and the repository-root `en/`, `css/`,
+  `js/`, and `assets/` directories. These files are retained for reference
+  and are not the V3 deployment source.
+
+No build step is required. Netlify publishes the `v3/` directory directly.
 
 ## Structure
 
 ```
-en/                 Deployable pages (Home, Menu, Story, Locations, Franchise, Contact)
-en/about.html       Legacy URL → redirects to story.html
-en/gallery.html     Legacy URL → redirects to story.html#photo-story
-css/                tokens.css, base.css, components.css, motion.css, pages.css
-js/                 main.js (nav, filters, lightbox, forms), motion.js (reveals, etc.)
-assets/images/      Photography (see IMAGE_SOURCES.md for provenance)
-assets/img/brand/   Logo assets, rasterized from the brand's own .ai file
-build.py            One-time local script that assembles en/*.html from pages_content.py
-pages_content.py    All page copy/markup, imported by build.py
+v3/en/index.html        Home
+v3/company.html         Company
+v3/en/locations.html    Locations
+v3/en/franchise.html    Franchise
+v3/assets/              Local images and brand assets
+v3/css/                 Styles
+v3/js/                  Page behavior
 ```
 
 ## Editing content
 
-Page copy and layout live in `pages_content.py`. After editing, rebuild
-the static HTML:
+Preview locally from the V3 directory:
 
 ```bash
-python3 build.py
-```
-
-Then preview locally:
-
-```bash
+cd v3
 python3 -m http.server 8000
 # open http://localhost:8000/en/index.html
 ```
@@ -43,7 +54,5 @@ python3 -m http.server 8000
 
 ## Deployment
 
-GitHub Pages is enabled on `main` (root), serving this repo directly —
-that's the live preview link above. Any other static host (Netlify,
-Vercel, Cloudflare Pages, or the existing matcha-times.com hosting)
-works the same way: point it at the repo root, no build command needed.
+Deploy the `v3/` directory as the Netlify publish directory with no build
+command. The production site is the live preview URL above.

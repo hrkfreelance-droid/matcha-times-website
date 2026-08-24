@@ -234,12 +234,10 @@
 .theme-toggle[aria-pressed="true"] .theme-dot { background: currentColor; }
 @media (max-width: 979px) { .site-header .theme-toggle { display: none; } }
 
-/* ---- MATCHA mode toggle, icon-only (Desktop header) ----
+/* ---- MATCHA mode toggle, icon-only ----
    No visible text label — state is shown by the icon's fill/colour,
    not a word. The underlying data-theme-toggle / aria-pressed wiring
-   in main.js is unchanged; only the Desktop header's markup and style
-   change here. The mobile drawer's "Matcha mode / Off" text row keeps
-   its own .mobile-nav-theme styling untouched below. */
+   in main.js is unchanged for both the Desktop header and mobile drawer. */
 .theme-toggle.theme-toggle-icon {
   width: 36px;
   height: 36px;
@@ -284,7 +282,7 @@
 .mobile-nav {
   position: fixed;
   inset: 0;
-  z-index: 600;
+  z-index: 1100;
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(var(--inverse-fg-rgb), 0.06), transparent 55%),
     var(--inverse-bg);
@@ -392,6 +390,24 @@
 }
 .mobile-nav-theme .theme-state { font-size: var(--fs-caption); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
 .mobile-nav-theme[aria-pressed="true"] { border-color: rgba(var(--inverse-fg-rgb), 0.6); }
+.mobile-nav-theme.mobile-nav-theme-icon {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  align-self: flex-start;
+  justify-content: center;
+  margin-top: var(--space-3);
+  padding: 0;
+  border-radius: 50%;
+  border-color: rgba(var(--inverse-fg-rgb), 0.42);
+  background: transparent;
+  transition: background var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+.mobile-nav-theme.mobile-nav-theme-icon:hover,
+.mobile-nav-theme.mobile-nav-theme-icon:focus-visible { background: rgba(var(--inverse-fg-rgb), 0.08); border-color: var(--inverse-fg); }
+.mobile-nav-theme.mobile-nav-theme-icon .theme-icon { width: 20px; height: 20px; color: currentColor; }
+.mobile-nav-theme.mobile-nav-theme-icon[aria-pressed="true"] { border-color: currentColor; }
+.mobile-nav-theme.mobile-nav-theme-icon[aria-pressed="true"] .theme-icon path:first-child { fill: currentColor; fill-opacity: 0.18; }
 
 .mobile-nav-foot {
   margin-top: auto;
@@ -999,21 +1015,25 @@ section.band-close { padding-block: var(--space-4); }
 .leaflet-container { font-family: var(--font-body); background: var(--map-ground); }
 .leaflet-container a { color: var(--ink); }
 .leaflet-control-attribution {
-  background: rgba(var(--paper-rgb), 0.85) !important;
-  color: var(--ink-soft) !important;
+  background: rgba(250, 247, 240, 0.9) !important;
+  color: var(--map-popup-soft) !important;
   font-size: 10px !important;
 }
-.leaflet-control-attribution a { color: var(--ink) !important; }
+.leaflet-control-attribution a { color: var(--map-popup-fg) !important; }
 .leaflet-bar a {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border-bottom-color: var(--line) !important;
+  background: var(--map-popup-bg) !important;
+  color: var(--map-popup-fg) !important;
+  border-bottom-color: var(--map-popup-line) !important;
 }
-.leaflet-bar a:hover { background: var(--paper-dim) !important; }
+.leaflet-bar a:hover { background: #f1ece0 !important; }
 
 /* Brand-colour pin. The emblem is not legible at marker size, so the
    marker is a plain brand-green pin with a contrasting ring instead. */
 .mt-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 26px; height: 26px;
   border-radius: 50%;
   background: var(--map-pin);
@@ -1033,19 +1053,19 @@ section.band-close { padding-block: var(--space-4); }
 }
 
 .leaflet-popup-content-wrapper {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--map-popup-bg);
+  color: var(--map-popup-fg);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-hard);
 }
-.leaflet-popup-tip { background: var(--paper); }
+.leaflet-popup-tip { background: var(--map-popup-bg); }
 .leaflet-popup-content { margin: 0.9rem 1rem; font-size: var(--fs-small); line-height: 1.55; }
 .leaflet-popup-content .pop-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; display: block; margin-bottom: 0.15rem; }
-.leaflet-popup-content .pop-place { color: var(--ink-faint); font-size: var(--fs-caption); letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
-.leaflet-popup-content .pop-addr { color: var(--ink-soft); margin: 0 0 0.5rem; }
+.leaflet-popup-content .pop-place { color: var(--map-popup-soft); font-size: var(--fs-caption); letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+.leaflet-popup-content .pop-addr { color: var(--map-popup-soft); margin: 0 0 0.5rem; }
 .leaflet-popup-content .pop-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
-.leaflet-popup-content .pop-links a { font-weight: 600; border-bottom: 1px solid var(--line-strong); }
-.leaflet-popup-close-button { color: var(--ink-faint) !important; }
+.leaflet-popup-content .pop-links a { color: var(--map-popup-fg); font-weight: 600; border-bottom: 1px solid var(--map-popup-line); }
+.leaflet-popup-close-button { color: var(--map-popup-soft) !important; }
 
 /* Country / city / store directory. Normal page-flow content below the
    map — no internal scroll container anywhere in it. Reachable entirely
@@ -1126,10 +1146,34 @@ section.band-close { padding-block: var(--space-4); }
   background: none;
   color: inherit;
   cursor: pointer;
+  padding: 0.05rem 0 0.15rem;
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+.dir-store-focus:hover,
+.dir-store-focus:focus-visible { transform: translateX(0.35rem); }
+.dir-store-focus:active { transform: translateX(0.55rem); }
+.dir-store-focus:focus-visible {
+  outline: 2px solid var(--map-pin);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 .dir-store-focus .name { display: block; font-weight: 600; font-size: 0.95rem; }
 .dir-store-focus .addr { display: block; font-size: var(--fs-caption); color: var(--ink-faint); margin-top: 0.15rem; line-height: 1.5; }
 .dir-store-focus .hours { display: block; font-size: var(--fs-caption); color: var(--ink-soft); margin-top: 0.2rem; }
+.dir-store-focus .map-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+.dir-store-focus:hover .map-hint,
+.dir-store-focus:focus-visible .map-hint,
+.dir-store-focus:active .map-hint { color: var(--ink); border-color: var(--ink); }
 .dir-store-focus.is-active .name { text-decoration: underline; text-underline-offset: 4px; }
 .dir-store-link {
   display: inline-flex;
@@ -1279,10 +1323,8 @@ section.band-close { padding-block: var(--space-4); }
     linear-gradient(180deg, rgba(var(--scrim-rgb),0.42) 0%, rgba(var(--scrim-rgb),0) 26%);
 }
 .hero-product .hero-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  align-items: end;
-  gap: var(--space-4);
+  display: flex;
+  align-items: flex-end;
   padding-bottom: var(--space-5);
   height: 100%;
 }
@@ -1349,43 +1391,25 @@ html[data-hero-product="b"] .hero-product-shot {
 @media (prefers-reduced-motion: reduce) { .hero-product-shot { animation: none; } }
 
 @media (max-width: 860px) {
-  /* On narrow screens the copy leads and the product follows it in the
-     same column. This keeps the cup from hovering above the headline. */
+  /* On narrow screens the copy remains anchored as one block above the
+     bottom edge, leaving the responsive Hero height unchanged. */
   .hero-product .hero-content {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    align-content: end;
-    align-items: end;
-    gap: var(--space-2);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
     padding-top: calc(var(--nav-h) + var(--space-1));
     padding-bottom: var(--space-3);
     height: 100%;
   }
-  .hero-cup {
-    width: auto;
-    height: clamp(180px, 26vh, 220px);
-    max-height: none;
-    margin: 0 0.25rem 0 auto;
-    justify-self: end;
-    align-self: end;
-  }
-  .hero-copy { order: 1; align-self: end; }
-  .hero-cup { order: 2; }
   .hero-product .hero-actions { gap: var(--space-2); }
-  .hero-product-shot { --hero-shot-y: 0px; }
-  html[data-hero-product="b"] .hero-product-shot { --hero-shot-y: 0px; }
   .hero-product h1 { max-width: 14ch; }
   .hero-product .lede { max-width: 30ch; }
-}
-@media (max-width: 600px) {
-  .hero-cup { height: clamp(180px, 26vh, 220px); }
 }
 @media (max-width: 400px) {
   /* The copy becomes four lines on the narrowest phones. Keep enough
      composition height for the CTA to remain inside the hero instead of
      clipping it behind the section's overflow boundary. */
   .hero { height: clamp(600px, 72svh, 680px); }
-  .hero-cup { height: clamp(190px, 28vh, 220px); }
 }
 @media (max-width: 380px) {
   .hero-product .hero-actions { gap: var(--space-1); }
@@ -1581,8 +1605,16 @@ html[data-hero-product="b"] .hero-product-shot {
   .lineup-item { flex: 1 1 calc(33.333% - var(--space-3)); min-width: 100px; }
 }
 @media (max-width: 560px) {
-  .lineup { gap: var(--space-3) var(--space-2); }
-  .lineup-item { flex: 1 1 calc(50% - var(--space-2)); min-width: 0; max-width: none; }
+  .lineup {
+    justify-content: center;
+    gap: var(--space-3) var(--space-2);
+    padding-top: var(--space-2);
+  }
+  .lineup-item {
+    flex: 0 1 calc(50% - var(--space-2));
+    min-width: 0;
+    max-width: 150px;
+  }
 }
 
 /* Desserts / Gifts — two plain categories, not a mixed shelf. Same
@@ -1776,4 +1808,129 @@ html[data-hero-product="b"] .hero-product-shot {
   .press-item { display: block; padding-block: var(--space-3); }
   .press-item-meta { flex-direction: row; justify-content: space-between; margin-bottom: 0.65rem; }
   .press-item h3 { margin-bottom: 0.65rem; }
+}
+
+/* ================================================== HOME CLOSING CHAPTER
+   Press is credibility, then one dark business chapter carries the two
+   different ways to work with the brand into the footer. These rules sit
+   after the older media list styles so Home can use an editorial treatment
+   without changing the data or the Franchise page's resource lists. */
+.press-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem) !important;
+}
+.press-closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(var(--space-4), 7vw, var(--space-6));
+  align-items: start;
+}
+.press-intro h2 { margin-bottom: var(--space-2); }
+.press-intro .lede { max-width: 27ch; }
+.press-section .press-list { border-top: 1px solid var(--line-strong); }
+.press-section .press-item {
+  grid-template-columns: minmax(145px, 0.6fr) minmax(0, 1.4fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+.press-section .press-item-meta {
+  gap: 0.25rem;
+  font-size: var(--fs-small);
+}
+.press-section .press-item-meta span {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.press-section .press-item-meta time {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.press-section .press-item h3 {
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  margin: 0 0 0.65rem;
+}
+.press-section .press-item-secondary h3 {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+}
+.press-item-action {
+  display: inline-block;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.12rem;
+}
+.press-item-action:hover { color: var(--ink); border-color: var(--ink); }
+.press-section .press-distribution {
+  max-width: 92ch;
+  margin-top: var(--space-3);
+}
+
+.business-closing {
+  background: var(--business-bg);
+  color: var(--business-fg);
+  border-top: 1px solid rgba(var(--business-fg-rgb), 0.16);
+}
+.business-closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  gap: clamp(var(--space-4), 7vw, var(--space-6));
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+.business-closing-partnership {
+  padding-top: 0.4rem;
+}
+.business-closing-partnership h3 {
+  color: var(--business-fg);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  margin-bottom: var(--space-2);
+}
+.business-closing p {
+  color: rgba(var(--business-fg-rgb), 0.78);
+  line-height: 1.6;
+}
+.business-closing-partnership p {
+  max-width: 30ch;
+  margin-bottom: var(--space-3);
+}
+.business-closing .link-arrow {
+  color: var(--business-fg);
+  border-color: rgba(var(--business-fg-rgb), 0.42);
+}
+.business-closing .link-arrow:hover { border-color: var(--business-fg); }
+.business-closing-franchise {
+  border-left: 1px solid rgba(var(--business-fg-rgb), 0.22);
+  padding-left: clamp(var(--space-4), 5vw, var(--space-6));
+}
+.business-closing-franchise h2 {
+  max-width: 14ch;
+  color: var(--business-fg);
+  font-size: clamp(2rem, 4.8vw, 4rem);
+  margin-bottom: var(--space-2);
+}
+.business-closing-franchise p {
+  max-width: 42ch;
+  margin-bottom: var(--space-3);
+}
+.business-closing-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.business-closing .link-underline { color: rgba(var(--business-fg-rgb), 0.7); }
+
+@media (max-width: 900px) {
+  .press-closing-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .press-intro .lede { max-width: 42ch; }
+}
+@media (max-width: 640px) {
+  .press-section { padding-block: var(--space-5) !important; }
+  .press-section .press-item { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+  .press-section .press-item-meta { flex-direction: row; justify-content: space-between; margin-bottom: 0.1rem; }
+  .press-section .press-item h3,
+  .press-section .press-item-secondary h3 { margin-bottom: 0.45rem; }
+  .business-closing-grid { grid-template-columns: 1fr; gap: 0; padding-block: var(--space-5); }
+  .business-closing-partnership { padding: 0 0 var(--space-4); }
+  .business-closing-franchise { border-left: 0; border-top: 1px solid rgba(var(--business-fg-rgb), 0.22); padding: var(--space-4) 0 0; }
+  .business-closing-franchise h2 { font-size: clamp(2rem, 10vw, 3rem); }
+  .business-closing-actions { gap: var(--space-2) var(--space-3); }
 }

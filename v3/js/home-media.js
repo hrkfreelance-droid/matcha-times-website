@@ -59,24 +59,25 @@
     }).join("");
   }
 
-  function typeLabel(type) {
-    return {
-      partner: "Official partner source",
-      "press-release": "Company press release",
-      syndicated: "Syndicated coverage"
-    }[type] || "Source";
-  }
-
   function renderPress(items) {
     var list = document.querySelector("[data-press-list]");
     var distribution = document.querySelector("[data-press-distribution]");
     if (!list) return;
 
-    list.innerHTML = (items || []).map(function (item) {
-      return '<article class="press-item">' +
-        '<div class="press-item-meta"><span>' + escapeHtml(typeLabel(item.type)) + '</span><time datetime="' + escapeHtml(item.date) + '">' + escapeHtml(item.date) + '</time></div>' +
-        '<h3><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + '<span aria-hidden="true">↗</span></a></h3>' +
-        '<p>' + escapeHtml(item.note) + '</p>' +
+    var homeItems = (items || []).filter(function (item) {
+      return item.type !== "syndicated";
+    });
+
+    list.innerHTML = homeItems.map(function (item, index) {
+      var action = item.type === "partner" ? "View source" : "Read release";
+      var source = item.source === "TOKYU DEPARTMENT STORE"
+        ? "TOKYU Department Store"
+        : item.source;
+      var date = String(item.date || "").replace(/-/g, ".");
+      return '<article class="press-item press-item-' + (index === 0 ? "primary" : "secondary") + '">' +
+        '<div class="press-item-meta"><span>' + escapeHtml(source) + '</span><time datetime="' + escapeHtml(item.date) + '">' + escapeHtml(date) + '</time></div>' +
+        '<div class="press-item-content"><h3>' + escapeHtml(item.title) + '</h3>' +
+        '<a class="press-item-action" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(action) + ' <span aria-hidden="true">→</span></a></div>' +
       '</article>';
     }).join("");
 
@@ -88,7 +89,7 @@
         });
       });
       distribution.innerHTML = channels.length
-        ? '<span>Also distributed through</span> ' + channels.map(escapeHtml).join(" · ") + '<span class="press-distribution-note"> — syndicated distribution, not independent editorial coverage.</span>'
+        ? '<span>Also distributed through</span> ' + channels.map(escapeHtml).join(" · ") + '<span class="press-distribution-note"> — syndicated distribution.</span>'
         : "";
     }
   }

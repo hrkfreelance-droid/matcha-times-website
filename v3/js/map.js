@@ -132,7 +132,7 @@
       title: s.storeName + " — " + s.city + ", " + s.country,
       alt: s.storeName
     });
-    m.bindPopup(popupHtml(s), { maxWidth: 280, autoPanPadding: [24, 24] });
+    m.bindPopup(popupHtml(s), { maxWidth: 280, autoPan: false });
     m.addTo(storeLayer);
     storeMarkers[s.storeName] = m;
   });
@@ -189,6 +189,14 @@
     return markets.filter(function (m) { return m.country === name; })[0];
   }
 
+  function revealMap() {
+    el.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "center",
+      inline: "nearest"
+    });
+  }
+
   function focusCountry(name) {
     var m = marketByCountry(name);
     if (!m) return;
@@ -201,6 +209,7 @@
     if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.5), { animate: !reduceMotion });
     else if (pts.length === 1) map.setView(pts[0], 13, { animate: !reduceMotion });
     else if (m.view) map.setView([m.view.latitude, m.view.longitude], m.view.zoom, { animate: !reduceMotion });
+    revealMap();
     announce(name + " selected." + (pts.length ? "" : " No store pins — addresses not published yet."));
   }
 
@@ -213,6 +222,7 @@
     if (!pts.length) return;
     if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.6), { animate: !reduceMotion, maxZoom: 14 });
     else map.setView(pts[0], 15, { animate: !reduceMotion });
+    revealMap();
     announce(city + ", " + country + " — " + pts.length + (pts.length === 1 ? " store." : " stores."));
   }
 
@@ -220,7 +230,14 @@
     var m = storeMarkers[storeName];
     if (!m) return;
     map.setView(m.getLatLng(), 16, { animate: !reduceMotion });
-    map.once("moveend", function () { m.openPopup(); });
+    revealMap();
+    map.once("moveend", function () {
+      m.openPopup();
+      document.querySelectorAll(".leaflet-marker-icon.is-active").forEach(function (icon) {
+        icon.classList.remove("is-active");
+      });
+      if (m.getElement()) m.getElement().classList.add("is-active");
+    });
     if (map.getZoom() >= 16) m.openPopup();
     document.querySelectorAll(".dir-store-focus").forEach(function (b) {
       b.classList.toggle("is-active", b.dataset.store === storeName);
@@ -331,7 +348,8 @@
           b.setAttribute("aria-label", "Show " + s.storeName + " on the map");
           b.innerHTML =
             '<span class="name"></span><span class="addr"></span>' +
-            (s.hours ? '<span class="hours"></span>' : "");
+            (s.hours ? '<span class="hours"></span>' : "") +
+            '<span class="map-hint">View on map <span aria-hidden="true">→</span></span>';
           b.querySelector(".name").textContent = s.storeName;
           b.querySelector(".addr").textContent = s.address;
           if (s.hours) b.querySelector(".hours").textContent = s.hours;

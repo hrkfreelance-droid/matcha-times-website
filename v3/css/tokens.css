@@ -37,6 +37,13 @@
   --inverse-fg: #faf7f0;
   --inverse-fg-rgb: 250, 247, 240;
 
+  /* Business closing chapter: lighter than the footer in light mode,
+     still clearly part of the same matcha-green family. */
+  --business-bg: #0a3319;
+  --business-bg-rgb: 10, 51, 25;
+  --business-fg: #faf7f0;
+  --business-fg-rgb: 250, 247, 240;
+
   /* ---- Scrim: fixed in BOTH themes. Always dark, always over a photo. */
   --scrim-rgb: 4, 38, 21;
   --on-scrim: #faf7f0;
@@ -53,6 +60,10 @@
   --map-pin-ring: #faf7f0;
   --map-tile-filter: none;
   --map-ground: #e8e3d6;
+  --map-popup-bg: #faf7f0;
+  --map-popup-fg: #042615;
+  --map-popup-soft: #3f5a4c;
+  --map-popup-line: rgba(4, 38, 21, 0.30);
 
   /* ---- Type ----
      Display: Fraunces (variable-optical-size editorial serif).
@@ -161,15 +172,24 @@
   --inverse-fg: #eef4ea;
   --inverse-fg-rgb: 238, 244, 234;
 
+  --business-bg: #0a2b17;
+  --business-bg-rgb: 10, 43, 23;
+  --business-fg: #eef4ea;
+  --business-fg-rgb: 238, 244, 234;
+
   --line: rgba(var(--ink-rgb), 0.16);
   --line-strong: rgba(var(--ink-rgb), 0.34);
   --shadow-soft: 0 24px 64px rgba(0, 0, 0, 0.55);
   --shadow-hard: 0 12px 28px rgba(0, 0, 0, 0.5);
 
-  /* Map: darken the OSM raster so it sits on the green ground, and
-     brighten the pin so it never disappears into it. */
-  --map-pin: #7fd6a0;
-  --map-pin-ring: #05200f;
-  --map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.88) saturate(0.55);
-  --map-ground: #0a2c17;
+  /* Keep the map neutral in Matcha Mode. The page can carry the green
+     atmosphere without turning the map and its popup into one dark mass. */
+  --map-pin: #0d5c30;
+  --map-pin-ring: #faf7f0;
+  --map-tile-filter: saturate(0.42) contrast(0.94) brightness(1.03);
+  --map-ground: #e8e3d6;
+  --map-popup-bg: #faf7f0;
+  --map-popup-fg: #042615;
+  --map-popup-soft: #3f5a4c;
+  --map-popup-line: rgba(4, 38, 21, 0.30);
 }
